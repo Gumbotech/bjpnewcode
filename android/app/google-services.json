@@ -1,0 +1,524 @@
+{
+  "project_info": {
+    "project_number": "1006460606645",
+    "project_id": "bjp-poster-92c44",
+    "storage_bucket": "bjp-poster-92c44.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1006460606645:android:6c66ea772f305031ee06fc",
+        "android_client_info": {
+          "package_name": "com.bharatposter.poster"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1006460606645-5pqhk9rriqdrj5o7cfero9ejfn1sgv40.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.bharatposter.poster",
+            "certificate_hash": "82b827ce3b32cedd49cf369005355afcc01bedc3"
+          }
+        },
+        {
+          "client_id": "1006460606645-7gecqjrhjrtlpgond3vutsiq5pb51koo.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.bharatposter.poster",
+            "certificate_hash": "3e4e0a1165594038ae19842124ccbe2ee1739e4a"
+          }
+        },
+        {
+          "client_id": "1006460606645-a627u7l2r097rdhjug3t3alm0ktiapnb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.bharatposter.poster",
+            "certificate_hash": "c329cf257dea554f5063c263c60170dbf9b2d2e8"
+          }
+        },
+        {
+          "client_id": "1006460606645-4nb3i3vuk2okuns77pcq8ft3p3j5bbe9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCON6ivo19WVWDuosmFpEq2w32bIgakSdo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1006460606645-3hup012nv2cej32ad859bf20anvbeq7j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1006460606645:android:98770f05856653a1ee06fc",
+        "android_client_info": {
+          "package_name": "com.campain.myvoterapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1006460606645-0seg5n2ipkq57ugpmae98ianqumevc9a.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.campain.myvoterapp",
+            "certificate_hash": "ef81e3e2e61c3416aa6f030f91b5de14f4ec6a51"
+          }
+        },
+        {
+          "client_id": "1006460606645-70nvptfvj5drtredn2bq0s8as72el0di.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.campain.myvoterapp",
+            "certificate_hash": "ae55f041e1a4eaa6658b9e6a2dc4d25eb214b773"
+          }
+        },
+        {
+          "client_id": "1006460606645-96bde842q5tjhjoqps07681n4c6c65s0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.campain.myvoterapp",
+            "certificate_hash": "82b827ce3b32cedd49cf369005355afcc01bedc3"
+          }
+        },
+        {
+          "client_id": "1006460606645-mk8m7ulb76fj8da1mamu7puf5g30eek0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.campain.myvoterapp",
+            "certificate_hash": "c329cf257dea554f5063c263c60170dbf9b2d2e8"
+          }
+        },
+        {
+          "client_id": "1006460606645-omlt30427e8oohn9fpe5ahcd0vc3lqok.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.campain.myvoterapp",
+            "certificate_hash": "3f9e4f881e79fe7a321d2545ff1b4e6e8bc998a3"
+          }
+        },
+        {
+          "client_id": "1006460606645-4nb3i3vuk2okuns77pcq8ft3p3j5bbe9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCON6ivo19WVWDuosmFpEq2w32bIgakSdo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1006460606645-3hup012nv2cej32ad859bf20anvbeq7j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1006460606645:android:848942a1ba25a864ee06fc",
+        "android_client_info": {
+          "package_name": "com.designbox.BJP_Posters"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1006460606645-ng8b63okoc44teafj70ht48v9718f542.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.designbox.BJP_Posters",
+            "certificate_hash": "82b827ce3b32cedd49cf369005355afcc01bedc3"
+          }
+        },
+        {
+          "client_id": "1006460606645-4nb3i3vuk2okuns77pcq8ft3p3j5bbe9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCON6ivo19WVWDuosmFpEq2w32bIgakSdo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1006460606645-3hup012nv2cej32ad859bf20anvbeq7j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1006460606645:android:78a6e9d0cabefabfee06fc",
+        "android_client_info": {
+          "package_name": "com.designbox.posters"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1006460606645-4nb3i3vuk2okuns77pcq8ft3p3j5bbe9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCON6ivo19WVWDuosmFpEq2w32bIgakSdo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1006460606645-3hup012nv2cej32ad859bf20anvbeq7j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1006460606645:android:54eb4d405e282ca5ee06fc",
+        "android_client_info": {
+          "package_name": "com.designbox.postersB"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1006460606645-3qj50c05h8ejqm6ta5k32bt7tj12ouop.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.designbox.postersB",
+            "certificate_hash": "feee6ae70c5d64a4deebd6d540804eb0b18707d6"
+          }
+        },
+        {
+          "client_id": "1006460606645-4jl93eip32anf1urq2iavlvr6ue4qeme.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.designbox.postersB",
+            "certificate_hash": "ef81e3e2e61c3416aa6f030f91b5de14f4ec6a51"
+          }
+        },
+        {
+          "client_id": "1006460606645-ardtu7bddks1g4abkkma9njc4frcnevu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.designbox.postersB",
+            "certificate_hash": "78428d51fa21ac4a01951475a831de1f5f04a628"
+          }
+        },
+        {
+          "client_id": "1006460606645-djjlmnbmkn0v40n98vqfdelq13q7ht4e.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.designbox.postersB",
+            "certificate_hash": "12a344e046b4d550fbacb4666fafa61ccd3822e5"
+          }
+        },
+        {
+          "client_id": "1006460606645-dtacfmgp5vma33vf8i8187jep8teomh6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.designbox.postersB",
+            "certificate_hash": "82b827ce3b32cedd49cf369005355afcc01bedc3"
+          }
+        },
+        {
+          "client_id": "1006460606645-gso1ttpttgiq14b2699u27r8be3fi4cd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.designbox.postersB",
+            "certificate_hash": "7a0dd951d733ab334a1c76dac4e25344c4793999"
+          }
+        },
+        {
+          "client_id": "1006460606645-mga8u25jabqkcllcqjk4c8sghs7rg783.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.designbox.postersB",
+            "certificate_hash": "f0cef7dfde625c4553dd46dd5cf6cc55bd1666b8"
+          }
+        },
+        {
+          "client_id": "1006460606645-4nb3i3vuk2okuns77pcq8ft3p3j5bbe9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCON6ivo19WVWDuosmFpEq2w32bIgakSdo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1006460606645-3hup012nv2cej32ad859bf20anvbeq7j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1006460606645:android:75933cc993b1cadfee06fc",
+        "android_client_info": {
+          "package_name": "com.govmatter.bjp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1006460606645-4nb3i3vuk2okuns77pcq8ft3p3j5bbe9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCON6ivo19WVWDuosmFpEq2w32bIgakSdo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1006460606645-3hup012nv2cej32ad859bf20anvbeq7j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1006460606645:android:6b09ba63bdee8233ee06fc",
+        "android_client_info": {
+          "package_name": "com.poster.posterbharat"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1006460606645-4tjcgavjah073qpdf7pop7p1qa1cpk9u.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.poster.posterbharat",
+            "certificate_hash": "82b827ce3b32cedd49cf369005355afcc01bedc3"
+          }
+        },
+        {
+          "client_id": "1006460606645-gnvt8opphq23eb7taalqf12b5n08gspc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.poster.posterbharat",
+            "certificate_hash": "f8dc5fd7b7e6672b16d3a5a75107b1e034f81dd9"
+          }
+        },
+        {
+          "client_id": "1006460606645-4nb3i3vuk2okuns77pcq8ft3p3j5bbe9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCON6ivo19WVWDuosmFpEq2w32bIgakSdo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1006460606645-3hup012nv2cej32ad859bf20anvbeq7j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1006460606645:android:edc068c02475a865ee06fc",
+        "android_client_info": {
+          "package_name": "com.postersforb.BB"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1006460606645-35234im3mi7oah24k4pddsspqgi9rhqj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.postersforb.BB",
+            "certificate_hash": "c329cf257dea554f5063c263c60170dbf9b2d2e8"
+          }
+        },
+        {
+          "client_id": "1006460606645-5gav483eus8k8skrjon3dc39sdidot4u.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.postersforb.BB",
+            "certificate_hash": "0961a2913a9b26812ca528193ea89dc318563df2"
+          }
+        },
+        {
+          "client_id": "1006460606645-p733le4sv5uqai2msouig9cdg6f72tf8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.postersforb.BB",
+            "certificate_hash": "82b827ce3b32cedd49cf369005355afcc01bedc3"
+          }
+        },
+        {
+          "client_id": "1006460606645-rqaark5qnr2srhaepi5pqq35gmbigs80.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.postersforb.BB",
+            "certificate_hash": "ae55f041e1a4eaa6658b9e6a2dc4d25eb214b773"
+          }
+        },
+        {
+          "client_id": "1006460606645-sui0m3916324tpg7mi5k4ki6a1jg1tts.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.postersforb.BB",
+            "certificate_hash": "a71b82ed654aa4a18d5caa8c923fe4df0a9a2f98"
+          }
+        },
+        {
+          "client_id": "1006460606645-4nb3i3vuk2okuns77pcq8ft3p3j5bbe9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCON6ivo19WVWDuosmFpEq2w32bIgakSdo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1006460606645-3hup012nv2cej32ad859bf20anvbeq7j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1006460606645:android:6d2f7c2d895b326aee06fc",
+        "android_client_info": {
+          "package_name": "com.secondbjp.bjpnew"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1006460606645-3nt19er7ff40ndov27a25mj0bngonh6e.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.secondbjp.bjpnew",
+            "certificate_hash": "ef81e3e2e61c3416aa6f030f91b5de14f4ec6a51"
+          }
+        },
+        {
+          "client_id": "1006460606645-e7sn90i4p8p3reqfomorcll7jorfavho.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.secondbjp.bjpnew",
+            "certificate_hash": "e14f14ccdd42082e25563a3f032067bbae03eb92"
+          }
+        },
+        {
+          "client_id": "1006460606645-g3arg3oep7rm2g5ohjie2m006p4l590r.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.secondbjp.bjpnew",
+            "certificate_hash": "82b827ce3b32cedd49cf369005355afcc01bedc3"
+          }
+        },
+        {
+          "client_id": "1006460606645-o0naa5u8chqv884qlr57iqgd3qvfpgf4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.secondbjp.bjpnew",
+            "certificate_hash": "3f9e4f881e79fe7a321d2545ff1b4e6e8bc998a3"
+          }
+        },
+        {
+          "client_id": "1006460606645-4nb3i3vuk2okuns77pcq8ft3p3j5bbe9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCON6ivo19WVWDuosmFpEq2w32bIgakSdo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1006460606645-3hup012nv2cej32ad859bf20anvbeq7j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1006460606645:android:2cdf44bd77b95433ee06fc",
+        "android_client_info": {
+          "package_name": "com.postersforb.BB"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1006460606645-ddd8uarqtntrh0d7536578lba6amrnuv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.postersforb.BB",
+            "certificate_hash": "82b827ce3b32cedd49cf369005355afcc01bedc3"
+          }
+        },
+        {
+          "client_id": "1006460606645-4nb3i3vuk2okuns77pcq8ft3p3j5bbe9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCON6ivo19WVWDuosmFpEq2w32bIgakSdo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1006460606645-3hup012nv2cej32ad859bf20anvbeq7j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
