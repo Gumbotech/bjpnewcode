@@ -6,6 +6,7 @@ import 'package:bjpnew/const/platformsdetails.dart';
 import 'package:bjpnew/objects/Birthday.dart';
 import 'package:bjpnew/services/birthday_service.dart';
 import 'package:bjpnew/services/photo_background_removal.dart';
+import 'package:flutter/foundation.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -870,6 +871,10 @@ class HomeViewModel extends BaseViewModel implements Initialisable {
   }
 
   Future<void> checkForUpdate() async {
+      if (kDebugMode) {
+        debugPrint('In-app update check skipped in debug mode.');
+        return;
+      }
     InAppUpdate.checkForUpdate().then((updateInfo) {
       if (updateInfo.updateAvailability == UpdateAvailability.updateAvailable) {
         if (updateInfo.immediateUpdateAllowed) {

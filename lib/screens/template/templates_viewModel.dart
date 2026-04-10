@@ -770,7 +770,7 @@ class TemplatesViewModel extends BaseViewModel {
       //   orElse: () => null,
       // );
       // image = selectedPartyInfo["leadersImgUrls"] ?? "";
-      image = selectedStateInfo["leadersImgUrls"];
+      image = selectedStateInfo?["leadersImgUrls"];
 
       List<File> savedFiles = await updateImages(image);
       List<String> list = [];
