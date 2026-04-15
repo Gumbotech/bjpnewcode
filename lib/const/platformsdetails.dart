@@ -6,7 +6,7 @@ class AppInfoService {
   static String packageName = "com.postersforb.BB";
   static final String clientType = Platform.isAndroid ? 'ANDROID' : 'IOS';
   static const String clientVersion = "42";
-  static const String clientVersionCode = "95";
+  static const String clientVersionCode = "98";
 
 
 //  static String   versionCode = "95";

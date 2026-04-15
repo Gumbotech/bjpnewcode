@@ -80,9 +80,7 @@ class TemplatesViewModel extends BaseViewModel {
     notifyListeners();
   }
 
-  
-
-   int getSocialCount() {
+  int getSocialCount() {
     final socialCount = [_facebookId, _instaId, _twitterId, _number, _address]
         .where((e) => e.isNotEmpty)
         .length;
@@ -254,7 +252,7 @@ class TemplatesViewModel extends BaseViewModel {
     return md5.convert(utf8.encode(videoUrl)).toString();
   }
 
-   Future<String> getCategoryNameById(String categoryId) async {
+  Future<String> getCategoryNameById(String categoryId) async {
     final prefs = await SharedPreferences.getInstance();
     final jsonString = prefs.getString('categorydata');
     //debugPrint('Looking for categoryId: $categoryId');
@@ -301,7 +299,8 @@ class TemplatesViewModel extends BaseViewModel {
       return 'Unknown';
     }
   }
- // Helper function to parse the old .toString() format
+
+  // Helper function to parse the old .toString() format
   List<dynamic> _parseToStringFormat(String stringData) {
     List<dynamic> result = [];
 
@@ -358,11 +357,10 @@ class TemplatesViewModel extends BaseViewModel {
   }) async {
     int? selectedID = await SharedPreferences.getInstance()
         .then((prefs) => prefs.getInt('SelectedID'));
- //if centered image template then use this..
+    //if centered image template then use this..
     bool isCentered = showLeaderPhotos == false &&
         isVideoCategory &&
         selectedNormalIndexVideo == 0;
-
 
     if (selectedID == null) {
       await showPhotoWarning(premiumStatus, context);
@@ -393,8 +391,8 @@ class TemplatesViewModel extends BaseViewModel {
           );
         }
       } else {
-         // For videos
-         try {
+        // For videos
+        try {
           if (premiumStatus) {
             // Make sure loading indicator is visible
             setLoading(true);
@@ -415,7 +413,7 @@ class TemplatesViewModel extends BaseViewModel {
                 videoUrl: imageUrl,
                 uiController: controller,
                 userPhotoController: userController,
-                isCenteredImage: isCentered ,
+                isCenteredImage: isCentered,
                 onProcessingStep: (step) {
                   onProcessingStep?.call(step);
                   setLoading(true);
@@ -434,7 +432,7 @@ class TemplatesViewModel extends BaseViewModel {
                 videoUrl: imageUrl,
                 uiController: controller,
                 userPhotoController: userController,
-                isCenteredImage : isCentered,
+                isCenteredImage: isCentered,
                 onProgress: () {
                   setLoading(true);
                 },
@@ -456,50 +454,50 @@ class TemplatesViewModel extends BaseViewModel {
               processedVideoPath,
               message: 'Check out this video with my photo!',
             );
-        // try {
-        //   // Make sure loading indicator is visible
-        //   setLoading(true);
+            // try {
+            //   // Make sure loading indicator is visible
+            //   setLoading(true);
 
-        //   // Import the VideoProcessorService
-        //   final videoProcessor = VideoProcessorService();
-        //   videoProcessor.clearCache();
+            //   // Import the VideoProcessorService
+            //   final videoProcessor = VideoProcessorService();
+            //   videoProcessor.clearCache();
 
-        //   // Process video with overlay
-        //   final processedVideoPath =
-        //       await videoProcessor.processVideoWithOverlay(
-        //     videoUrl: imageUrl,
-        //     uiController: controller,
-        //     userPhotoController: userController,
-        //     isCenteredImage: isCentered,
-        //     onProgress: () {
-        //       // Show progress indicator or update UI
-        //       //debugPrint('Processing video...');
-        //       // Make sure loading indicator is still visible
-        //       setLoading(true);
-        //     },
-        //     onProcessingStep: (step) {
-        //       // Forward the processing step message
-        //       onProcessingStep?.call(step);
-        //       // Make sure loading indicator is still visible
-        //       setLoading(true);
-        //     },
-        //   );
+            //   // Process video with overlay
+            //   final processedVideoPath =
+            //       await videoProcessor.processVideoWithOverlay(
+            //     videoUrl: imageUrl,
+            //     uiController: controller,
+            //     userPhotoController: userController,
+            //     isCenteredImage: isCentered,
+            //     onProgress: () {
+            //       // Show progress indicator or update UI
+            //       //debugPrint('Processing video...');
+            //       // Make sure loading indicator is still visible
+            //       setLoading(true);
+            //     },
+            //     onProcessingStep: (step) {
+            //       // Forward the processing step message
+            //       onProcessingStep?.call(step);
+            //       // Make sure loading indicator is still visible
+            //       setLoading(true);
+            //     },
+            //   );
 
-        //   // Final processing step message
-        //   onProcessingStep?.call("Processing complete!");
+            //   // Final processing step message
+            //   onProcessingStep?.call("Processing complete!");
 
-        //   // Keep the loading indicator visible for a moment so user can see the completion message
-        //   await Future.delayed(Duration(milliseconds: 500));
+            //   // Keep the loading indicator visible for a moment so user can see the completion message
+            //   await Future.delayed(Duration(milliseconds: 500));
 
-        //   // Now hide the loading indicator
-        //   setLoading(false);
+            //   // Now hide the loading indicator
+            //   setLoading(false);
 
-        //   if (premiumStatus) {
-        //     // Share the processed video
-        //     await videoProcessor.shareProcessedVideo(
-        //       processedVideoPath,
-        //       message: 'Check out this video with my photo!',
-        //     );
+            //   if (premiumStatus) {
+            //     // Share the processed video
+            //     await videoProcessor.shareProcessedVideo(
+            //       processedVideoPath,
+            //       message: 'Check out this video with my photo!',
+            //     );
           } else {
             // For non-premium users, show premium screen
             Navigator.push(
@@ -519,7 +517,8 @@ class TemplatesViewModel extends BaseViewModel {
                 ),
               ),
             );
-          }  } catch (e) {
+          }
+        } catch (e) {
           setLoading(false);
           //debugPrint('Error processing video: $e');
 
@@ -582,10 +581,10 @@ class TemplatesViewModel extends BaseViewModel {
         //       ),
         //     ),
         //   );
-        
       }
     }
   }
+
   Future<bool> _shouldUseAndroidOptimizedProcessor() async {
     try {
       // Check if we're on Android
@@ -636,6 +635,7 @@ class TemplatesViewModel extends BaseViewModel {
       return false;
     }
   }
+
   void conditionalButtonClick(
       {required ScreenshotController controller,
       required BuildContext context,
@@ -769,8 +769,12 @@ class TemplatesViewModel extends BaseViewModel {
       //   (info) => info["partyId"] == partyName,
       //   orElse: () => null,
       // );
-      // image = selectedPartyInfo["leadersImgUrls"] ?? "";
-      image = selectedStateInfo?["leadersImgUrls"];
+      // if (selectedPartyInfo != null) {
+      //   image = selectedPartyInfo["leadersImgUrls"];
+      // }
+      if (selectedStateInfo != null) {
+        image = selectedStateInfo["leadersImgUrls"];
+      }
 
       List<File> savedFiles = await updateImages(image);
       List<String> list = [];
@@ -1146,7 +1150,7 @@ class TemplatesViewModel extends BaseViewModel {
     'Asset/Nameplates/fifthCustomNameplate.jpg'
   ];
 
-    int? _selectedNormalIndexForVideo;
+  int? _selectedNormalIndexForVideo;
   List<String> _Normalimages = [
     'Asset/Nameplates/firstnormal.png', // Replace with your image URLs
     'Asset/Nameplates/secondNormal.png',
@@ -1194,8 +1198,9 @@ class TemplatesViewModel extends BaseViewModel {
     await prefs.setInt('selectedIndex', index);
     notifyListeners();
   }
- String? selected_cat_id = '';
- bool get isCentered =>
+
+  String? selected_cat_id = '';
+  bool get isCentered =>
       showLeaderPhotos == false &&
       // isVideoCategory &&
       selectedNormalIndexVideo == 0;
@@ -1203,7 +1208,7 @@ class TemplatesViewModel extends BaseViewModel {
   bool get isVideoCategory =>
       selected_cat_id == 'a20073fd-6d51-4ef6-992b-6540d170f489';
 
-      int? get selectedNormalIndexVideo {
+  int? get selectedNormalIndexVideo {
     return _selectedNormalIndexForVideo;
   }
 
@@ -1259,7 +1264,7 @@ class TemplatesViewModel extends BaseViewModel {
                 fontfamily: selectedFontFamily),
           ),
         );
-       case 5:
+      case 5:
         return Screenshot(
           controller: _Stripcontroller,
           child: RepaintBoundary(
@@ -1339,7 +1344,6 @@ class TemplatesViewModel extends BaseViewModel {
   set number(String value) => _number = value;
   set address(String value) => _address = value;
 
-
   Future<void> _loadPreferences() async {
     final prefs = await SharedPreferences.getInstance();
     _facebookId = prefs.getString('facebookId') ?? '';
@@ -1347,7 +1351,7 @@ class TemplatesViewModel extends BaseViewModel {
     _twitterId = prefs.getString('twitterid') ?? '';
     _secondLine = prefs.getString('secondTitle') ?? '';
     _number = prefs.getString('number') ?? "0";
-     _address = prefs.getString('address') ?? "";
+    _address = prefs.getString('address') ?? "";
     notifyListeners();
   }
   // double _imageSizeFactor = 1.0; // Single factor for both width and height

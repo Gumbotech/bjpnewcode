@@ -77,13 +77,16 @@ class PhotoBackgroundRemoval {
           XFile? secondCroppedImage =
               await UserImage().croppedImage(addImageFile);
 
-          await UserImage().addUserImage(secondCroppedImage);
+          if (secondCroppedImage != null) {
+            await UserImage().addUserImage(secondCroppedImage);
 
-          // print('image downloaded success');
-          var processedWidget = Image.file(File(secondCroppedImage.path));
-          sharedPrefs.setString('lastFetchedURL', '');
+            // print('image downloaded success');
+            var processedWidget = Image.file(File(secondCroppedImage.path));
+            sharedPrefs.setString('lastFetchedURL', '');
 
-          controller.add(processedWidget);
+            controller.add(processedWidget);
+          }
+
           controller.close();
         } else {
           sharedPrefs.setString('lastFetchedURL', croppedURL);
@@ -228,19 +231,18 @@ class PhotoBackgroundRemoval {
     final prefs = await SharedPreferences.getInstance();
     final String? token = prefs.getString('token');
     final String? userId = prefs.getString('userId');
-  final String deviceId = prefs.getString('deviceId') ?? '';
+    final String deviceId = prefs.getString('deviceId') ?? '';
     // Add headers
     request.headers.addAll({
       'Content-Type': 'application/json',
       'TOKEN': token ?? '',
-      'app-user-id': userId ??  '',
-      "DEVICE_ID": deviceId ?? '',
-      "CLIENT_VERSION": AppInfoService.clientVersion,
-      "CLIENT_TYPE": "ANDROID",
-       "CLIENT_VERSION_CODE": AppInfoService.clientVersionCode,
+      'app-user-id': userId ?? '',
+       "DEVICE-ID": deviceId ?? '',
+      "CLIENT-VERSION": AppInfoService.clientVersion,
+      "CLIENT-TYPE": "ANDROID",
+      "CLIENT-VERSION-CODE": AppInfoService.clientVersionCode,
       "package-name": AppInfoService.packageName
     });
-     
 
     // Add form field for media type
     request.fields['mediaType'] = 'IMAGE';
@@ -291,13 +293,13 @@ class PhotoBackgroundRemoval {
     final String? deviceId = prefs.getString('deviceId');
 
     request.headers.addAll({
-        'Content-Type': 'application/json',
+      'Content-Type': 'application/json',
       'TOKEN': token ?? '',
       'app-user-id': userId ?? '',
-      "DEVICE_ID": deviceId ?? '',
-      "CLIENT_VERSION": AppInfoService.clientVersion,
-      "CLIENT_TYPE": "ANDROID",
-       "CLIENT_VERSION_CODE": AppInfoService.clientVersionCode,
+      "DEVICE-ID": deviceId ?? '',
+      "CLIENT-VERSION": AppInfoService.clientVersion,
+      "CLIENT-TYPE": "ANDROID",
+      "CLIENT-VERSION-CODE": AppInfoService.clientVersionCode,
       "package-name": AppInfoService.packageName
       // 'TOKEN': token ?? '',
       // 'app-user-id': userId ?? '',
@@ -306,8 +308,6 @@ class PhotoBackgroundRemoval {
       // 'CLIENT_TYPE': 'ANDROID',
       // 'CLIENT_VERSION-CODE': '90',
     });
-
-     
 
     try {
       // Send the request and get the initial response

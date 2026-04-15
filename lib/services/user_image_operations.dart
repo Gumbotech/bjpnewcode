@@ -26,6 +26,7 @@ class UserImage {
             lockAspectRatio: isSquare,
             hideBottomControls: isSquare),
       ]);
+      if(croppedImage == null) return null;
       final XFile newCroppedImage = XFile(croppedImage!.path);
       return newCroppedImage;
     } catch (e) {
@@ -34,7 +35,7 @@ class UserImage {
     }
   }
 
-  Future<XFile> croppedImage(XFile image, {bool isSquare = false}) async {
+  Future<XFile?> croppedImage(XFile image, {bool isSquare = false}) async {
     //initializing image picker, XFile image picks image from gallery
     try {
       final CroppedFile? croppedImage = await ImageCropper().cropImage(
@@ -51,6 +52,7 @@ class UserImage {
                 lockAspectRatio: isSquare,
                 hideBottomControls: isSquare),
           ]);
+      if (croppedImage == null) return null;
       final XFile newCroppedImage = XFile(croppedImage!.path);
       return newCroppedImage;
     } catch (e) {

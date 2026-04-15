@@ -101,6 +101,9 @@ class _Template_right_1State extends State<Template_right_1> {
   ProfileViewModel profileViewModel = ProfileViewModel();
   EditProfileViewModel editprofileViewModel = EditProfileViewModel();
   
+  Future<List<dynamic>>? _imageListFuture;
+  Future<dynamic>? _leaderImageFuture;
+
 
   void setLoading(bool isLoading) {
     setState(() {
@@ -194,10 +197,18 @@ class _Template_right_1State extends State<Template_right_1> {
             viewModelBuilder: () => locator<TemplatesViewModel>(),
             onModelReady: (model) => model.loadStoredName(),
             onViewModelReady: (viewModel) async {
+              _imageListFuture = viewModel.getImageList();
+              _leaderImageFuture = viewModel.leaderImage();
               await viewModel.initialize();
             },
             builder: (context, viewModel, child) => RefreshIndicator(
-                onRefresh: () => viewModel.getImageList(),
+                onRefresh: () async {
+                  setState(() {
+                    _imageListFuture = viewModel.getImageList();
+                    _leaderImageFuture = viewModel.leaderImage();
+                  });
+                  await _imageListFuture;
+                },
                 child: politicalTemplate_id_left1(viewModel, _rebuildUI))),
      
      // Loading overlay - positioned on top with high z-index
@@ -462,8 +473,7 @@ bool _isShareButtonLoading = false;
                                                     top: 5),
                                                 child: FutureBuilder<
                                                     List<dynamic>>(
-                                                  future:
-                                                      viewModel.getImageList(),
+                                                  future: _imageListFuture,
                                                   builder: (context, snapshot) {
                                                     if (snapshot
                                                             .connectionState ==
@@ -716,7 +726,7 @@ bool _isShareButtonLoading = false;
                                         // }
                                       },
                                       child: FutureBuilder(
-                                          future: viewModel.leaderImage(),
+                                          future: _leaderImageFuture,
                                           builder: (context, snapshot) {
                                             //  print(snapshot.data);
 
@@ -2078,8 +2088,10 @@ bool _isShareButtonLoading = false;
                       // await DownloadShareImage().downloadVideoWithToast(imageUrl: processedVideoPath);
                     } else {
                       // For images, use screenshot method
-                      await DownloadShareImage(controller: _controller)
-                          .downloadPremiumScreenshot();
+                      // await DownloadShareImage(controller: _controller)
+                      //     .downloadPremiumScreenshot();
+                        await DownloadShareImage()
+                        .nonPremiumShare(imageUrl: widget.imageUrl);
                     }
                   } else {
                     Navigator.push(
