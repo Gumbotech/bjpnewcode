@@ -1530,13 +1530,13 @@ class _BirthdayTemplateState extends State<BirthdayTemplate> {
                 icon: Icon(Icons.share),
                 label: Text('Share Without Photo'),
                 onPressed: () async {
-                  if (widget.premiumStatus) {
-                    await DownloadShareImage(controller: _controller)
-                        .downloadPremiumScreenshot();
-                  } else {
+                  // if (widget.premiumStatus) {
+                  //   await DownloadShareImage(controller: _controller)
+                  //       .downloadPremiumScreenshot();
+                  // } else {
                     await DownloadShareImage()
                         .nonPremiumShare(imageUrl: widget.imageUrl);
-                  }
+                  // }
                 },
               ),
               ElevatedButton.icon(

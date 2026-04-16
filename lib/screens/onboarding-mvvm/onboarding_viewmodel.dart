@@ -111,7 +111,6 @@ class OnboardingDetailsViewModel extends ChangeNotifier {
     // final prefs = await SharedPreferences.getInstance();
     final String? token = prefs.getString('token');
     final String? userId = prefs.getString('userId');
-     
 
     if (token == null || userId == null) {
       // Handle case when token or userId is null
@@ -130,16 +129,15 @@ class OnboardingDetailsViewModel extends ChangeNotifier {
     //   "CLIENT_TYPE": "ANDROID",
     //   "CLIENT_VERSION-CODE": "94"
     // };
-      
 
-      final headers = <String, String>{
+    final headers = <String, String>{
       'Content-Type': 'application/json',
       'TOKEN': token,
       'app-user-id': userId,
-      "DEVICE_ID": deviceId ?? '',
-      "CLIENT_VERSION": AppInfoService.clientVersion,
-      "CLIENT_TYPE": "ANDROID",
-       "CLIENT_VERSION_CODE": AppInfoService.clientVersionCode,
+      "DEVICE-ID": deviceId ?? '',
+      "CLIENT-VERSION": AppInfoService.clientVersion,
+      "CLIENT-TYPE": "ANDROID",
+      "CLIENT-VERSION-CODE": AppInfoService.clientVersionCode,
       "package-name": AppInfoService.packageName
     };
 
@@ -159,8 +157,8 @@ class OnboardingDetailsViewModel extends ChangeNotifier {
     try {
       final response = await http.put(url, headers: headers, body: body);
       if (response.statusCode == 200) {
-         final userData = jsonDecode(response.body);
-         final success = userData['success'].toString();
+        final userData = jsonDecode(response.body);
+        final success = userData['success'].toString();
         final message = userData['message'];
         if (success == 'false') {
           successSnackbar(context, 'Error : ${message}');
@@ -219,7 +217,6 @@ class OnboardingDetailsViewModel extends ChangeNotifier {
     ));
   }
 
-
   Future<void> getUserDetails() async {
     final prefs = await SharedPreferences.getInstance();
     final String? token = prefs.getString('token');
@@ -229,14 +226,14 @@ class OnboardingDetailsViewModel extends ChangeNotifier {
     print(deviceId.toString());
     ;
 
-     final headers = <String, String>{
+    final headers = <String, String>{
       'Content-Type': 'application/json',
-      'TOKEN': token??'',
+      'TOKEN': token ?? '',
       'app-user-id': userId ?? '',
-      "DEVICE_ID": deviceId ?? '',
-      "CLIENT_VERSION": AppInfoService.clientVersion,
-      "CLIENT_TYPE": "ANDROID",
-       "CLIENT_VERSION_CODE": AppInfoService.clientVersionCode,
+      "DEVICE-ID": deviceId ?? '',
+      "CLIENT-VERSION": AppInfoService.clientVersion,
+      "CLIENT-TYPE": "ANDROID",
+      "CLIENT-VERSION-CODE": AppInfoService.clientVersionCode,
       "package-name": AppInfoService.packageName
     };
 

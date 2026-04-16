@@ -6,6 +6,7 @@ import 'package:bjpnew/const/platformsdetails.dart';
 import 'package:bjpnew/objects/Birthday.dart';
 import 'package:bjpnew/services/birthday_service.dart';
 import 'package:bjpnew/services/photo_background_removal.dart';
+import 'package:flutter/foundation.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -26,12 +27,14 @@ import '../../services/fetch_content.dart';
 import '../../services/user_db_operations.dart';
 import '../../utils/Singletons/prefs_singleton.dart';
 import 'package:http/http.dart' as http;
+
 class PosterApiResult {
   final List<String> urls;
   final String? cursor;
 
   PosterApiResult({required this.urls, this.cursor});
 }
+
 class HomeViewModel extends BaseViewModel implements Initialisable {
   String _name = "No Name";
   String _email = "No Email";
@@ -126,7 +129,7 @@ class HomeViewModel extends BaseViewModel implements Initialisable {
   //   }
   // }
 
-   String? _nextCursor; // Store cursor for next page
+  String? _nextCursor; // Store cursor for next page
   bool _hasMore = true; // Track if more items are available
   bool _isLoadingMore = false; // Track pagination loading state
 
@@ -146,8 +149,7 @@ class HomeViewModel extends BaseViewModel implements Initialisable {
     });
   }
 
-
- Future<void> fetchPosters(String categoryId, {bool loadMore = false}) async {
+  Future<void> fetchPosters(String categoryId, {bool loadMore = false}) async {
     // Don't proceed if already loading or no more items
     if (_isLoadingMore || (loadMore && !_hasMore)) return;
 
@@ -171,10 +173,10 @@ class HomeViewModel extends BaseViewModel implements Initialisable {
       if (loadMore) {
         _posters.addAll(result.urls);
         print(_posters);
-        debugPrint(_posters.length.toString()) ;// Append for pagination
+        debugPrint(_posters.length.toString()); // Append for pagination
       } else {
         _posters = result.urls;
-         debugPrint(_posters.length.toString()) ;// Replace for initial load
+        debugPrint(_posters.length.toString()); // Replace for initial load
       }
 
       // Debug: Print URLs to verify they're valid after cursor update
@@ -200,8 +202,8 @@ class HomeViewModel extends BaseViewModel implements Initialisable {
     }
   }
 
-
-  Future< PosterApiResult> fetchPostersFromApi(String categoryId,{
+  Future<PosterApiResult> fetchPostersFromApi(
+    String categoryId, {
     String? cursor,
   }) async {
     final prefs = await SharedPreferences.getInstance();
@@ -219,26 +221,26 @@ class HomeViewModel extends BaseViewModel implements Initialisable {
 
     final url = Uri.parse(
         'https://backend.designboxconsuting.com/poster/post/v1/post/category?categoryId=$categoryId&party=$party&state=$categorySelection');
-     final headers = <String, String>{
+    final headers = <String, String>{
       'Content-Type': 'application/json',
       'TOKEN': token,
       'app-user-id': userId,
-      "DEVICE_ID": deviceId ?? '',
-      "CLIENT_VERSION": AppInfoService.clientVersion,
-      "CLIENT_TYPE": "ANDROID",
-       "CLIENT_VERSION_CODE": AppInfoService.clientVersionCode,
+      "DEVICE-ID": deviceId ?? '',
+      "CLIENT-VERSION": AppInfoService.clientVersion,
+      "CLIENT-TYPE": "ANDROID",
+      "CLIENT-VERSION-CODE": AppInfoService.clientVersionCode,
       "package-name": AppInfoService.packageName
     };
 
-     try {
+    try {
       final response = await http.get(url, headers: headers);
       if (response.statusCode == 200) {
         final jsonResponse = jsonDecode(response.body);
         final urls = (jsonResponse['posts'] as List<dynamic>)
             .map((post) => (post as Map<String, dynamic>)['url'] as String)
             .toList();
-  
-  debugPrint(urls.toString());
+
+        debugPrint(urls.toString());
 
         return PosterApiResult(
           urls: urls,
@@ -366,7 +368,7 @@ class HomeViewModel extends BaseViewModel implements Initialisable {
     final String token = prefs.getString('token') ?? '';
     final String userId = prefs.getString('userId') ?? '';
     final String? email = prefs.getString('email');
-      final String? deviceId = prefs.getString('deviceId');
+    final String? deviceId = prefs.getString('deviceId');
     final url = Uri.parse(
         'https://backend.designboxconsuting.com/poster/user/v1/user?emailId=$email');
 
@@ -375,14 +377,14 @@ class HomeViewModel extends BaseViewModel implements Initialisable {
     //   'TOKEN': token, // Replace with actual token value
     //   'app-user-id': userId, // Replace with actual user ID value
     // };
-     final headers = <String, String>{
+    final headers = <String, String>{
       'Content-Type': 'application/json',
       'TOKEN': token,
       'app-user-id': userId,
-      "DEVICE_ID": deviceId ?? '',
-      "CLIENT_VERSION": AppInfoService.clientVersion,
-      "CLIENT_TYPE": "ANDROID",
-       "CLIENT_VERSION_CODE": AppInfoService.clientVersionCode,
+      "DEVICE-ID": deviceId ?? '',
+      "CLIENT-VERSION": AppInfoService.clientVersion,
+      "CLIENT-TYPE": "ANDROID",
+      "CLIENT-VERSION-CODE": AppInfoService.clientVersionCode,
       "package-name": AppInfoService.packageName
     };
     print(headers);
@@ -870,27 +872,33 @@ class HomeViewModel extends BaseViewModel implements Initialisable {
   }
 
   Future<void> checkForUpdate() async {
-    InAppUpdate.checkForUpdate().then((updateInfo) {
+    if (kDebugMode) {
+      debugPrint('In-app update check skipped in debug mode.');
+      return;
+    }
+
+    try {
+      final updateInfo = await InAppUpdate.checkForUpdate();
+
       if (updateInfo.updateAvailability == UpdateAvailability.updateAvailable) {
-        if (updateInfo.immediateUpdateAllowed) {
-          // Perform immediate update
-          InAppUpdate.performImmediateUpdate().then((appUpdateResult) {
-            if (appUpdateResult == AppUpdateResult.success) {
-              //App Update successful
-            }
-          });
-        } else if (updateInfo.flexibleUpdateAllowed) {
-          //Perform flexible update
-          InAppUpdate.startFlexibleUpdate().then((appUpdateResult) {
-            if (appUpdateResult == AppUpdateResult.success) {
-              //App Update successful
-              InAppUpdate.completeFlexibleUpdate();
-            }
-          });
+        // 1. Force the Flexible flow for the "Optional Suggestion" (Bottom Sheet)
+        if (updateInfo.flexibleUpdateAllowed) {
+          final result = await InAppUpdate.startFlexibleUpdate();
+
+          if (result == AppUpdateResult.success) {
+            // 2. The update is downloaded, but NOT installed yet.
+          }
+        }
+        // Optional: Fallback to immediate ONLY if flexible isn't allowed for some reason
+        else if (updateInfo.immediateUpdateAllowed) {
+          await InAppUpdate.performImmediateUpdate();
         }
       }
-    });
+    } catch (e) {
+      debugPrint('Update Check Error: $e');
+    }
   }
+
 
   List<Birthday> birthday = [];
   BirthdayService bday = BirthdayService();

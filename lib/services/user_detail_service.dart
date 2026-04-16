@@ -28,10 +28,10 @@ class UserDetailService {
       'Content-Type': 'application/json',
       'TOKEN': token ??  '',
       'app-user-id': userId ??  '',
-      "DEVICE_ID": deviceId ?? '',
-      "CLIENT_VERSION": AppInfoService.clientVersion,
-      "CLIENT_TYPE": "ANDROID",
-       "CLIENT_VERSION_CODE": AppInfoService.clientVersionCode,
+    "DEVICE-ID": deviceId ?? '',
+      "CLIENT-VERSION": AppInfoService.clientVersion,
+      "CLIENT-TYPE": "ANDROID",
+      "CLIENT-VERSION-CODE": AppInfoService.clientVersionCode,
       "package-name": AppInfoService.packageName
     };
 
@@ -95,10 +95,10 @@ class UserDetailService {
       'Content-Type': 'application/json',
       'TOKEN': token ?? '',
       'app-user-id': userId ??  '',
-      "DEVICE_ID": deviceId ?? '',
-      "CLIENT_VERSION": AppInfoService.clientVersion,
-      "CLIENT_TYPE": "ANDROID",
-       "CLIENT_VERSION_CODE": AppInfoService.clientVersionCode,
+    "DEVICE-ID": deviceId ?? '',
+      "CLIENT-VERSION": AppInfoService.clientVersion,
+      "CLIENT-TYPE": "ANDROID",
+      "CLIENT-VERSION-CODE": AppInfoService.clientVersionCode,
       "package-name": AppInfoService.packageName
     };
     final body = jsonEncode(userDetails); // Dynamic body passed as param

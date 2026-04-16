@@ -89,7 +89,7 @@ class _HomeViewState extends State<HomeView> {
   void showPopup(BuildContext context) async {
     final prefs = await SharedPreferences.getInstance();
     var popMessage = await prefs.getString('popupMessage');
-  print(popMessage);
+    print(popMessage);
     if (popMessage != null) {
       showDialog(
         context: context,
@@ -264,7 +264,7 @@ class _HomeViewState extends State<HomeView> {
                         height: 10,
                       ),
                       Text(
-                        'Version- 0.0.4+16',
+                        'Version- 0.0.6+19',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 12,
@@ -648,7 +648,6 @@ class _HomeViewState extends State<HomeView> {
                 ),
               )
             ],
-            
           ),
           body: SafeArea(
             child:
@@ -973,105 +972,108 @@ class _HomeViewState extends State<HomeView> {
       backgroundColor: themeData.colorScheme.background,
       body: Column(
         children: [
-           
           SizedBox(height: 7),
           _buildCategorySegment(context, viewModel, themeData),
           SizedBox(height: 7),
-                   Expanded(
-                      child: LayoutBuilder(
-                        builder: (context, constraints) {
-                          final screenHeight = constraints.maxHeight;
-                          return CustomScrollView(
-        cacheExtent: 700,                         // Cache one full screen height
-        controller: viewModel.scrollController,
-        physics: const PageScrollPhysics(),
-        slivers: [
-          const SliverPadding(padding: EdgeInsets.symmetric(vertical: 7)),
-      
-          // ───────────────────────── LOADING THE INITIAL PAGE ────────────────────────
-          if (viewModel.isBusy)
-            SliverFillRemaining(
-              child: Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: const [
-                    SizedBox(
-                      height: 24,
-                      width: 24,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 3,
-                        valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
-                      ),
-                    ),
-                    SizedBox(height: 12),
-                    Text(
-                      '  Loading...',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.black54,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            )
-      
-          // ──────────────────────── NORMAL LIST + “LOAD-MORE” ROW ───────────────────
-          else
-            SliverList(
-              delegate: SliverChildBuilderDelegate(
-                (context, index) {
-                  // 1️⃣  Handle the extra trailing slot FIRST
-                  if (index >= viewModel.posters.length) {
-                    return viewModel.isLoadingMore
-                        ? const Padding(
-                            padding: EdgeInsets.all(16),
-                            child: Center(
-                              child: CircularProgressIndicator(
-                                strokeWidth: 3,
-                                valueColor:
-                                    AlwaysStoppedAnimation<Color>(Colors.black),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final screenHeight = constraints.maxHeight;
+                return CustomScrollView(
+                  cacheExtent: 700, // Cache one full screen height
+                  controller: viewModel.scrollController,
+                  physics: const PageScrollPhysics(),
+                  slivers: [
+                    const SliverPadding(
+                        padding: EdgeInsets.symmetric(vertical: 7)),
+
+                    // ───────────────────────── LOADING THE INITIAL PAGE ────────────────────────
+                    if (viewModel.isBusy)
+                      SliverFillRemaining(
+                        child: Center(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: const [
+                              SizedBox(
+                                height: 24,
+                                width: 24,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 3,
+                                  valueColor: AlwaysStoppedAnimation<Color>(
+                                      Colors.black),
+                                ),
                               ),
-                            ),
-                          )
-                        : const SizedBox.shrink();
-                  }
-      
-                  // 2️⃣  Safe to access posters[index] from here on
-                  debugPrint('posters.length = ${viewModel.posters.length}');
-                  debugPrint('poster = ${viewModel.posters[index]}');
-                  debugPrint('index = $index');
-      
-                  // Your existing item-builder logic
-                  // if (index == 1) {
-                  //   return Column(
-                  //     children: [
-                  //       _buildPremiumWidget(viewModel, index, screenHeight),
-                  //       _buildTemplateItem(index, context, viewModel, screenHeight),
-                  //     ],
-                  //   );
-                  // }
-      
-                  return _buildTemplateItem(
-                      index, context, viewModel, screenHeight);
-                },
-                // posters + one extra slot if we still have more to load
-                childCount: viewModel.hasMore
-                    ? viewModel.posters.length + 1
-                    : viewModel.posters.length,
-                addAutomaticKeepAlives: true,
-                addRepaintBoundaries: true,
-              ),
-            ),
-      
-          const SliverPadding(padding: EdgeInsets.symmetric(vertical: 36)),
-        ],
-      );
-       
-                        },
+                              SizedBox(height: 12),
+                              Text(
+                                '  Loading...',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Colors.black54,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      )
+
+                    // ──────────────────────── NORMAL LIST + “LOAD-MORE” ROW ───────────────────
+                    else
+                      SliverList(
+                        delegate: SliverChildBuilderDelegate(
+                          (context, index) {
+                            // 1️⃣  Handle the extra trailing slot FIRST
+                            if (index >= viewModel.posters.length) {
+                              return viewModel.isLoadingMore
+                                  ? const Padding(
+                                      padding: EdgeInsets.all(16),
+                                      child: Center(
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 3,
+                                          valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                                  Colors.black),
+                                        ),
+                                      ),
+                                    )
+                                  : const SizedBox.shrink();
+                            }
+
+                            // 2️⃣  Safe to access posters[index] from here on
+                            debugPrint(
+                                'posters.length = ${viewModel.posters.length}');
+                            debugPrint('poster = ${viewModel.posters[index]}');
+                            debugPrint('index = $index');
+
+                            // Your existing item-builder logic
+                            // if (index == 1) {
+                            //   return Column(
+                            //     children: [
+                            //       _buildPremiumWidget(viewModel, index, screenHeight),
+                            //       _buildTemplateItem(index, context, viewModel, screenHeight),
+                            //     ],
+                            //   );
+                            // }
+
+                            return _buildTemplateItem(
+                                index, context, viewModel, screenHeight);
+                          },
+                          // posters + one extra slot if we still have more to load
+                          childCount: viewModel.hasMore
+                              ? viewModel.posters.length + 1
+                              : viewModel.posters.length,
+                          addAutomaticKeepAlives: true,
+                          addRepaintBoundaries: true,
+                        ),
                       ),
-                    ),
+
+                    const SliverPadding(
+                        padding: EdgeInsets.symmetric(vertical: 36)),
+                  ],
+                );
+              },
+            ),
+          ),
           //  _buildLazyLoadedView(viewModel, themeData, isPosters: isPoster),
           // SizedBox(height: 240),
         ],
@@ -1136,14 +1138,14 @@ class _HomeViewState extends State<HomeView> {
       ),
     );
   }
+
   Widget _buildTemplateItem(int index, BuildContext context,
       HomeViewModel viewModel, double screenHeight) {
     String selectedCategoryId = viewModel.selectedCategorypolitics;
     final imageUrl = viewModel.posters[index];
-     String imageUrlOrPath = viewModel.posters[index];
-                      bool isNetworkImage =
-                          imageUrlOrPath.startsWith('https://');
-                      log("IMage CHECKM: " + imageUrlOrPath);
+    String imageUrlOrPath = viewModel.posters[index];
+    bool isNetworkImage = imageUrlOrPath.startsWith('https://');
+    log("IMage CHECKM: " + imageUrlOrPath);
 
     return SizedBox(
       height: screenHeight,
@@ -1152,39 +1154,41 @@ class _HomeViewState extends State<HomeView> {
         fit: BoxFit.contain,
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxWidth: MediaQuery.of(context).size.width,
-            // maxHeight: 700
-          ),
-          child: Template_right_1(
-            imageUrl: imageUrl,
-                        premiumStatus: viewModel.premiumStatus,
-                        showCTA: true,
-                        isPoster: true,
-                        selectedCategoryId: viewModel.selectedCategorypolitics,
-                        isHttp: isNetworkImage,
-                        showLeaderPhotos: true,
-                        isHOme: true,
-                        isBottomsheet: true,
-                        onImageAdded: () {
-                          setState(() {});
-                        },)
-          //   selectedCategoryId: selectedCategoryId,
-          //   imageUrl: imageUrl,
-          //   premiumStatus: viewModel.premiumStatus,
-          //   showCTA: true,
-          //   isHttp: true,
-          //   isHOme: true,
-             
-          //   onImageAdded: () {
-          //     viewModel.rebuildUi();
-          //   },
-          //   isPoster: true,
-          // ),
-        ),
+            constraints: BoxConstraints(
+              maxWidth: MediaQuery.of(context).size.width,
+              // maxHeight: 700
+            ),
+            child: Template_right_1(
+              imageUrl: imageUrl,
+              premiumStatus: viewModel.premiumStatus,
+              showCTA: true,
+              isPoster: true,
+              selectedCategoryId: viewModel.selectedCategorypolitics,
+              isHttp: isNetworkImage,
+              showLeaderPhotos: true,
+              isHOme: true,
+              isBottomsheet: true,
+              onImageAdded: () {
+                setState(() {});
+              },
+            )
+            //   selectedCategoryId: selectedCategoryId,
+            //   imageUrl: imageUrl,
+            //   premiumStatus: viewModel.premiumStatus,
+            //   showCTA: true,
+            //   isHttp: true,
+            //   isHOme: true,
+
+            //   onImageAdded: () {
+            //     viewModel.rebuildUi();
+            //   },
+            //   isPoster: true,
+            // ),
+            ),
       ),
     );
   }
+
   Widget _buildCategorySegment(
       BuildContext context, HomeViewModel viewModel, ThemeData themeData) {
     final categories = viewModel.categories;
@@ -1306,7 +1310,7 @@ class _HomeViewState extends State<HomeView> {
 
                       // bool showLeader = viewModel.selectedCategory ==
                       //     '9af1a16a-7852-4a64-8d67-fd6e3987c9de';
-                      return  Template_right_1(
+                      return Template_right_1(
                         imageUrl: imageUrlOrPath,
                         premiumStatus: viewModel.premiumStatus,
                         showCTA: true,

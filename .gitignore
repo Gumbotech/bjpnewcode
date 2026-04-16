@@ -49,3 +49,41 @@ app.*.map.json
 
 # FVM Version Cache
 .fvm/
+
+# Security & Local Environment
+android/local.properties
+android/key.properties
+*.keystore
+*.jks
+.env*
+
+# IDE - Personal settings (Keep launch.json if you want to share debug configs)
+.vscode/settings.json
+.vscode/extensions.json
+
+# FVM - Ignore the SDK but keep the version config (.fvmrc)
+.fvm/flutter_sdk/
+
+# Platform-specific build noise
+**/generated_plugin_registrant.dart
+**/generated_plugin_registrant.cc
+**/generated_plugin_registrant.h
+**/generated_plugins.cmake
+**/GeneratedPluginRegistrant.swift
+
+# Android metadata
+android/.settings/
+android/bin/
+android/gen/
+
+# Mac/Linux build artifacts
+bin/
+debian/
+
+# Ignore the platform-specific wrapper/generated folders
+linux/flutter/
+macos/Flutter/
+windows/flutter/
+
+# Also ignore the internal Android settings you saw earlier
+android/.settings/
