@@ -5,7 +5,7 @@ import 'package:bjpnew/services/local_notification_manager.dart';
 import 'package:bjpnew/services/referrer_service.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_downloader/flutter_downloader.dart';
+// import 'package:flutter_downloader/flutter_downloader.dart';
 import 'package:http/http.dart' as http;
 import 'package:bjpnew/locator/app.locator.dart';
 
@@ -29,7 +29,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await ThemeManager.initialise();
   await Firebase.initializeApp();
-  await FlutterDownloader.initialize();
+  // await FlutterDownloader.initialize();
   await PushNotificationService().setupInteractedMessage();
   await Prefs.init();
   await FacebookAppEvents().logCompletedRegistration();

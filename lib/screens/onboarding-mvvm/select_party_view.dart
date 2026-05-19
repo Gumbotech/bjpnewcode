@@ -81,6 +81,7 @@ class _SelectPartyViewState extends State<SelectPartyView> {
       child: GestureDetector(
         onTap: () async {
           await _savePartySelection(value);
+          await viewModel.setParty(value);
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text('$title selected successfully!'),

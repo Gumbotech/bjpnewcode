@@ -785,7 +785,7 @@ class TemplatesViewModel extends BaseViewModel {
       }
 
       //new added
-      await prefs.setStringList('my_string_list', list);
+      // await prefs.setStringList('my_string_list', list);
 
       print('list :  $list');
       notifyListeners();
@@ -1170,7 +1170,7 @@ class TemplatesViewModel extends BaseViewModel {
     _loadImageList();
     loadUploadedLogos();
 
-    updateLeaderPhotos();
+    // updateLeaderPhotos();
   }
 
   Future<void> updateLeaderPhotos() async {

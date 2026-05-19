@@ -87,3 +87,8 @@ windows/flutter/
 
 # Also ignore the internal Android settings you saw earlier
 android/.settings/
+
+# Android build artifacts
+android/app/.cxx/
+android/build/
+android/.gradle/

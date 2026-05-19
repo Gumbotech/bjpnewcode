@@ -59,6 +59,7 @@ class Template_right_1 extends StatefulWidget {
   final String? birthdayPhoto;
   final String? birthdayName;
   final String selectedCategoryId;
+  final TemplatesViewModel? viewModel;
 //   final VoidCallback? onLeaderImageAdded;
 //   final VoidCallback? onnamePlateLoaded;
 //  final VoidCallback?  onProfileDetailsChange;
@@ -68,6 +69,7 @@ class Template_right_1 extends StatefulWidget {
     required this.isHttp,
     required this.isHOme,
     required this.imageUrl,
+    this.viewModel,
     required this.isPoster,
     required this.premiumStatus,
     required this.showCTA,
@@ -100,10 +102,9 @@ class _Template_right_1State extends State<Template_right_1> {
   TemplatesViewModel viewm = TemplatesViewModel();
   ProfileViewModel profileViewModel = ProfileViewModel();
   EditProfileViewModel editprofileViewModel = EditProfileViewModel();
-  
+
   Future<List<dynamic>>? _imageListFuture;
   Future<dynamic>? _leaderImageFuture;
-
 
   void setLoading(bool isLoading) {
     setState(() {
@@ -132,6 +133,7 @@ class _Template_right_1State extends State<Template_right_1> {
     super.initState();
     // _loadUploadedLogos();
 
+    viewm = widget.viewModel ?? viewm;
     //birthday image and string load..
     if (widget.birthdayName != null && widget.birthdayName!.isNotEmpty) {
       _nameController.text = widget.birthdayName!;
@@ -194,13 +196,15 @@ class _Template_right_1State extends State<Template_right_1> {
     return Stack(
       children: [
         ViewModelBuilder<TemplatesViewModel>.reactive(
-            viewModelBuilder: () => locator<TemplatesViewModel>(),
+            viewModelBuilder: () =>
+                widget.viewModel ?? locator<TemplatesViewModel>(),
             onModelReady: (model) => model.loadStoredName(),
             onViewModelReady: (viewModel) async {
               _imageListFuture = viewModel.getImageList();
               _leaderImageFuture = viewModel.leaderImage();
               await viewModel.initialize();
             },
+            disposeViewModel: false,
             builder: (context, viewModel, child) => RefreshIndicator(
                 onRefresh: () async {
                   setState(() {
@@ -210,15 +214,15 @@ class _Template_right_1State extends State<Template_right_1> {
                   await _imageListFuture;
                 },
                 child: politicalTemplate_id_left1(viewModel, _rebuildUI))),
-     
-     // Loading overlay - positioned on top with high z-index
-       if (_isLoading)
-            Positioned.fill(
-              child: CustomLoader(
-                message: 'Processing Video..',
-                processingStep: _processingStep,
-              ),
+
+        // Loading overlay - positioned on top with high z-index
+        if (_isLoading)
+          Positioned.fill(
+            child: CustomLoader(
+              message: 'Processing Video..',
+              processingStep: _processingStep,
             ),
+          ),
       ],
     );
   }
@@ -281,8 +285,9 @@ class _Template_right_1State extends State<Template_right_1> {
       print("Error picking bottom-right color: $e");
     }
   }
-bool _isShareButtonLoading = false;
- String _processingStep = "";
+
+  bool _isShareButtonLoading = false;
+  String _processingStep = "";
 
   void setShareButtonLoading(bool isLoading) {
     setState(() {
@@ -295,7 +300,8 @@ bool _isShareButtonLoading = false;
       _processingStep = step;
     });
   }
-   void _handleShare(categoryName) async {
+
+  void _handleShare(categoryName) async {
     try {
       // For videos, we want to show the full-screen loading indicator
       // For images, we just want to show the button loading indicator
@@ -304,7 +310,6 @@ bool _isShareButtonLoading = false;
       // Determine media type and track Mixpanel event
       String mediaType = isVideo ? 'video' : 'image';
       String mediaUrl = widget.imageUrl;
-       
 
       // Show button loading indicator for all content types
       setShareButtonLoading(true);
@@ -386,6 +391,10 @@ bool _isShareButtonLoading = false;
   Widget politicalTemplate_id_left1(
       TemplatesViewModel viewModel, VoidCallback onloaded) {
     log("URL : " + widget.imageUrl);
+    List<dynamic> imageData = viewModel.imageData;
+    String? firstImage = imageData.isNotEmpty ? imageData.first : null;
+    List<dynamic>? remainingImages =
+        imageData.length > 1 ? imageData.sublist(1) : null;
     return !isValidMediaUrl(widget.isPoster, widget.imageUrl)
         ? Container()
         : Container(
@@ -393,8 +402,8 @@ bool _isShareButtonLoading = false;
             child: Column(
               children: [
                 Container(
-                    //  height: isVideoFile(  widget.imageUrl) ? MediaQuery.of(context).size.height *0.:  MediaQuery.of(context).size.height ,
-                 padding: EdgeInsets.symmetric(
+                  //  height: isVideoFile(  widget.imageUrl) ? MediaQuery.of(context).size.height *0.:  MediaQuery.of(context).size.height ,
+                  padding: EdgeInsets.symmetric(
                       horizontal: MediaQuery.of(context).size.height * 0.01),
                   decoration: BoxDecoration(
                     border: Border.all(color: Colors.black),
@@ -419,29 +428,33 @@ bool _isShareButtonLoading = false;
                                       ClipRRect(
                                         clipBehavior: Clip.hardEdge,
                                         child: widget.isPoster
-                                            ? isVideoFile(widget.imageUrl)?TemplateVideo(
-                                                videoUrl: widget.imageUrl,
-                                                premiumStatus: true,
-                                                showCTA: false,
-                                              )
-                                            : widget.isHttp
-                                                ? FadeInImage.memoryNetwork(
-                                                    image: widget.imageUrl,
-                                                    placeholder:
-                                                        kTransparentImage,
+                                            ? isVideoFile(widget.imageUrl)
+                                                ? TemplateVideo(
+                                                    videoUrl: widget.imageUrl,
+                                                    premiumStatus: true,
+                                                    showCTA: false,
                                                   )
-                                                : widget.imageUrl
-                                                        .startsWith('Asset/')
-                                                    ? Image.asset(
-                                                        widget.imageUrl,
-                                                        fit: BoxFit.cover,
+                                                : widget.isHttp
+                                                    ? FadeInImage.memoryNetwork(
+                                                        image: widget.imageUrl,
+                                                        placeholder:
+                                                            kTransparentImage,
                                                       )
-                                                    : TemplateVideo(
-                                                        videoUrl:
+                                                    : widget.imageUrl
+                                                            .startsWith(
+                                                                'Asset/')
+                                                        ? Image.asset(
                                                             widget.imageUrl,
-                                                        premiumStatus: false,
-                                                        showCTA: false,
-                                                      ):ClipRRect(
+                                                            fit: BoxFit.cover,
+                                                          )
+                                                        : TemplateVideo(
+                                                            videoUrl:
+                                                                widget.imageUrl,
+                                                            premiumStatus:
+                                                                false,
+                                                            showCTA: false,
+                                                          )
+                                            : ClipRRect(
                                                 clipBehavior: Clip.hardEdge,
                                                 child:
                                                     FadeInImage.memoryNetwork(
@@ -451,7 +464,7 @@ bool _isShareButtonLoading = false;
                                                 ),
                                               ),
                                       ),
-                                    
+
                                       // child: widget.isPoster
                                       //     ? FadeInImage.memoryNetwork(
                                       //         image: widget.imageUrl,
@@ -465,50 +478,16 @@ bool _isShareButtonLoading = false;
                                               widget.showLeaderPhotos! ||
                                           widget.isBirthDay == false ||
                                           viewModel.showLeaderPhotos)
-                                    isVideoFile(widget.imageUrl)?SizedBox():    Row(
-                                          children: [
-                                          Container(
-                                              child: Padding(
-                                                padding: const EdgeInsets.only(
-                                                    top: 5),
-                                                child: FutureBuilder<
-                                                    List<dynamic>>(
-                                                  future: _imageListFuture,
-                                                  builder: (context, snapshot) {
-                                                    if (snapshot
-                                                            .connectionState ==
-                                                        ConnectionState
-                                                            .waiting) {
-                                                      return SizedBox();
-                                                      // return Center(
-                                                      //     child:
-                                                      //         CircularProgressIndicator());
-                                                    } else if (snapshot
-                                                        .hasError) {
-                                                      return Center(
-                                                          child: Text(
-                                                              'Error: ${snapshot.error}'));
-                                                    } else if (!snapshot
-                                                            .hasData ||
-                                                        snapshot
-                                                            .data!.isEmpty) {
-                                                      return Center(
-                                                          child: Text(''));
-                                                    } else {
-                                                      List<dynamic> imageData =
-                                                          snapshot.data!;
-                                                      matchedData = imageData;
-
-                                                      // Separate first image
-                                                      var firstImage =
-                                                          imageData.first;
-                                                      var remainingImages =
-                                                          imageData.sublist(1);
-                                                      // print("full $imageData");
-                                                      // print("half $firstImage");
-                                                      // print("other $remainingImages");
-
-                                                      return Row(
+                                        isVideoFile(widget.imageUrl)
+                                            ? SizedBox()
+                                            : Row(
+                                                children: [
+                                                  Container(
+                                                    child: Padding(
+                                                      padding:
+                                                          const EdgeInsets.only(
+                                                              top: 5),
+                                                      child: Row(
                                                         crossAxisAlignment:
                                                             CrossAxisAlignment
                                                                 .start,
@@ -517,186 +496,278 @@ bool _isShareButtonLoading = false;
                                                                 .start,
                                                         children: [
                                                           // Display first image separately
-                                                          SizedBox(
-                                                            height: MediaQuery.of(
-                                                                        context)
-                                                                    .size
-                                                                    .height *
-                                                                0.08,
-                                                            child: Container(
-                                                              width: MediaQuery.of(
+                                                          if (firstImage !=
+                                                              null)
+                                                            SizedBox(
+                                                              height: MediaQuery.of(
                                                                           context)
                                                                       .size
-                                                                      .width *
-                                                                  0.133,
-                                                              margin: EdgeInsets
-                                                                  .only(
-                                                                      left: 3),
-                                                              decoration:
-                                                                  BoxDecoration(
-                                                                border: Border.all(
-                                                                    color: Colors
-                                                                        .green),
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .circular(
-                                                                            5.0),
-                                                                image:
-                                                                    DecorationImage(
-                                                                  image: firstImage
-                                                                          .startsWith(
-                                                                              'http')
-                                                                      ? NetworkImage(
-                                                                          firstImage)
-                                                                      : FileImage(
-                                                                              File(firstImage))
-                                                                          as ImageProvider,
-                                                                  fit: BoxFit
-                                                                      .cover,
+                                                                      .height *
+                                                                  0.08,
+                                                              child: Container(
+                                                                width: MediaQuery.of(
+                                                                            context)
+                                                                        .size
+                                                                        .width *
+                                                                    0.133,
+                                                                margin: EdgeInsets
+                                                                    .only(
+                                                                        left: 3,
+                                                                        right:
+                                                                            3),
+                                                                decoration:
+                                                                    BoxDecoration(
+                                                                  border: Border.all(
+                                                                      color: Colors
+                                                                          .green),
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              5.0),
+                                                                  image:
+                                                                      DecorationImage(
+                                                                    image: firstImage.startsWith(
+                                                                            'http')
+                                                                        ? NetworkImage(
+                                                                            firstImage)
+                                                                        : FileImage(File(firstImage))
+                                                                            as ImageProvider,
+                                                                    fit: BoxFit
+                                                                        .cover,
+                                                                  ),
                                                                 ),
                                                               ),
                                                             ),
-                                                          ),
                                                           SizedBox(
                                                             width: 1,
                                                           ),
-                                                          Container(
-                                                            height: getHeight(
-                                                                context,
-                                                                remainingImages),
-                                                            padding:
-                                                                EdgeInsets.zero,
-                                                            width: MediaQuery.of(
-                                                                        context)
-                                                                    .size
-                                                                    .width *
-                                                                0.6,
-                                                            child: Wrap(
-                                                              spacing:
-                                                                  5.0, // Horizontal spacing between images
-                                                              runSpacing:
-                                                                  5.0, // Vertical spacing between rows
-                                                              alignment:
-                                                                  WrapAlignment
-                                                                      .start,
-                                                              children: List.generate(
+                                                          (remainingImages !=
+                                                                      null &&
                                                                   remainingImages
-                                                                      .length,
-                                                                  (index) {
-                                                                return Container(
-                                                                  width: getWidth(
+                                                                      .isNotEmpty)
+                                                              ? Container(
+                                                                  height: getHeight(
                                                                       context,
-                                                                      remainingImages), // Adjust width accordingly
-                                                                  height: MediaQuery.of(
+                                                                      remainingImages),
+                                                                  padding:
+                                                                      EdgeInsets
+                                                                          .zero,
+                                                                  width: MediaQuery.of(
                                                                               context)
                                                                           .size
-                                                                          .height *
-                                                                      0.06, // Adjust height
-                                                                  decoration:
-                                                                      BoxDecoration(
-                                                                    border: Border.all(
-                                                                        color: Colors
-                                                                            .green),
-                                                                    borderRadius:
-                                                                        BorderRadius.circular(
-                                                                            5.0),
-                                                                    image:
-                                                                        DecorationImage(
-                                                                      image: remainingImages[index].startsWith(
-                                                                              'http')
-                                                                          ? NetworkImage(remainingImages[
-                                                                              index])
-                                                                          : FileImage(File(remainingImages[index]))
-                                                                              as ImageProvider,
-                                                                      fit: BoxFit
-                                                                          .cover,
-                                                                    ),
+                                                                          .width *
+                                                                      0.6,
+                                                                  child: Wrap(
+                                                                    spacing:
+                                                                        5.0, // Horizontal spacing between images
+                                                                    runSpacing:
+                                                                        5.0, // Vertical spacing between rows
+                                                                    alignment:
+                                                                        WrapAlignment
+                                                                            .start,
+                                                                    children: List.generate(
+                                                                        remainingImages
+                                                                            .length,
+                                                                        (index) {
+                                                                      return Container(
+                                                                        width: getWidth(
+                                                                            context,
+                                                                            remainingImages), // Adjust width accordingly
+                                                                        height: MediaQuery.of(context).size.height *
+                                                                            0.06, // Adjust height
+                                                                        decoration:
+                                                                            BoxDecoration(
+                                                                          border:
+                                                                              Border.all(color: Colors.green),
+                                                                          borderRadius:
+                                                                              BorderRadius.circular(5.0),
+                                                                          image:
+                                                                              DecorationImage(
+                                                                            image: remainingImages[index].startsWith('http')
+                                                                                ? NetworkImage(remainingImages[index])
+                                                                                : FileImage(File(remainingImages[index])) as ImageProvider,
+                                                                            fit:
+                                                                                BoxFit.cover,
+                                                                          ),
+                                                                        ),
+                                                                      );
+                                                                    }),
                                                                   ),
-                                                                );
-                                                              }),
-                                                            ),
-                                                          ),
-                                                          // // ListView for remaining images
-                                                          // Container(
-                                                          //   height: getHeight(context,
-                                                          //       remainingImages),
-                                                          //   padding: EdgeInsets.zero,
-
-                                                          //   //  remainingImages.length < 5 ?  MediaQuery.of(context).size.height * 0.12:remainingImages.length < 8? MediaQuery.of(context).size.height * 0.11:MediaQuery.of(context).size.height * 0.1  ,
-                                                          //   width:
-                                                          //       MediaQuery.of(context)
-                                                          //               .size
-                                                          //               .width *
-                                                          //           0.7,
-                                                          //   child: ListView.builder(
-                                                          //     itemCount: remainingImages
-                                                          //         .length,
-                                                          //     scrollDirection:
-                                                          //         Axis.horizontal,
-                                                          //     physics:
-                                                          //         NeverScrollableScrollPhysics(),
-                                                          //     itemBuilder:
-                                                          //         (context, index) {
-                                                          //       return Container(
-                                                          //         padding:
-                                                          //             EdgeInsets.zero,
-                                                          //         width: getWidth(
-                                                          //             context,
-                                                          //             remainingImages),
-                                                          //         margin: EdgeInsets.only(
-                                                          //             left: remainingImages
-                                                          //                         .length <
-                                                          //                     8
-                                                          //                 ? 5
-                                                          //                 : 1),
-                                                          //         decoration:
-                                                          //             BoxDecoration(
-                                                          //           border: Border.all(
-                                                          //               color: Colors
-                                                          //                   .green),
-                                                          //           borderRadius:
-                                                          //               BorderRadius
-                                                          //                   .circular(
-                                                          //                       5.0),
-                                                          //           image:
-                                                          //               DecorationImage(
-                                                          //             image: remainingImages[
-                                                          //                         index]
-                                                          //                     .startsWith(
-                                                          //                         'http')
-                                                          //                 ? NetworkImage(
-                                                          //                     remainingImages[
-                                                          //                         index])
-                                                          //                 : FileImage(File(
-                                                          //                         remainingImages[
-                                                          //                             index]))
-                                                          //                     as ImageProvider,
-                                                          //             fit: BoxFit.cover,
-                                                          //           ),
-                                                          //         ),
-                                                          //       );
-                                                          //     },
-                                                          //   ),
-                                                          // )
+                                                                )
+                                                              : SizedBox(
+                                                                  width: firstImage !=
+                                                                          null
+                                                                      ? MediaQuery.of(context)
+                                                                              .size
+                                                                              .width *
+                                                                          0.6
+                                                                      : 0.0),
                                                         ],
-                                                      );
-                                                    }
-                                                  },
-                                                ),
+                                                      ),
+                                                      // child: FutureBuilder<
+                                                      //     List<dynamic>>(
+                                                      //   future:
+                                                      //       _imageListFuture,
+                                                      //   builder: (context,
+                                                      //       snapshot) {
+                                                      //     if (snapshot
+                                                      //             .connectionState ==
+                                                      //         ConnectionState
+                                                      //             .waiting) {
+                                                      //       return SizedBox();
+                                                      //       // return Center(
+                                                      //       //     child:
+                                                      //       //         CircularProgressIndicator());
+                                                      //     } else if (snapshot
+                                                      //         .hasError) {
+                                                      //       return Center(
+                                                      //           child: Text(
+                                                      //               'Error: ${snapshot.error}'));
+                                                      //     } else if (!snapshot
+                                                      //             .hasData ||
+                                                      //         snapshot.data!
+                                                      //             .isEmpty) {
+                                                      //       return Center(
+                                                      //           child:
+                                                      //               Text(''));
+                                                      //     } else {
+                                                      //       List<dynamic>
+                                                      //           imageData =
+                                                      //           viewModel
+                                                      //               .imageData;
+                                                      //       matchedData =
+                                                      //           imageData;
+
+                                                      //       // Separate first image
+                                                      //       var firstImage =
+                                                      //           imageData.first;
+                                                      //       var remainingImages =
+                                                      //           imageData
+                                                      //               .sublist(1);
+                                                      //       // print("full $imageData");
+                                                      //       // print("half $firstImage");
+                                                      //       // print("other $remainingImages");
+
+                                                      //       return Row(
+                                                      //         crossAxisAlignment:
+                                                      //             CrossAxisAlignment
+                                                      //                 .start,
+                                                      //         mainAxisAlignment:
+                                                      //             MainAxisAlignment
+                                                      //                 .start,
+                                                      //         children: [
+                                                      //           // Display first image separately
+                                                      //           SizedBox(
+                                                      //             height: MediaQuery.of(
+                                                      //                         context)
+                                                      //                     .size
+                                                      //                     .height *
+                                                      //                 0.08,
+                                                      //             child:
+                                                      //                 Container(
+                                                      //               width: MediaQuery.of(context)
+                                                      //                       .size
+                                                      //                       .width *
+                                                      //                   0.133,
+                                                      //               margin: EdgeInsets.only(
+                                                      //                   left: 3,
+                                                      //                   right:
+                                                      //                       3),
+                                                      //               decoration:
+                                                      //                   BoxDecoration(
+                                                      //                 border: Border.all(
+                                                      //                     color:
+                                                      //                         Colors.green),
+                                                      //                 borderRadius:
+                                                      //                     BorderRadius.circular(
+                                                      //                         5.0),
+                                                      //                 image:
+                                                      //                     DecorationImage(
+                                                      //                   image: firstImage.startsWith('http')
+                                                      //                       ? NetworkImage(
+                                                      //                           firstImage)
+                                                      //                       : FileImage(File(firstImage))
+                                                      //                           as ImageProvider,
+                                                      //                   fit: BoxFit
+                                                      //                       .cover,
+                                                      //                 ),
+                                                      //               ),
+                                                      //             ),
+                                                      //           ),
+                                                      //           SizedBox(
+                                                      //             width: 1,
+                                                      //           ),
+                                                      //           Container(
+                                                      //             height: getHeight(
+                                                      //                 context,
+                                                      //                 remainingImages),
+                                                      //             padding:
+                                                      //                 EdgeInsets
+                                                      //                     .zero,
+                                                      //             width: MediaQuery.of(
+                                                      //                         context)
+                                                      //                     .size
+                                                      //                     .width *
+                                                      //                 0.6,
+                                                      //             child: Wrap(
+                                                      //               spacing:
+                                                      //                   5.0, // Horizontal spacing between images
+                                                      //               runSpacing:
+                                                      //                   5.0, // Vertical spacing between rows
+                                                      //               alignment:
+                                                      //                   WrapAlignment
+                                                      //                       .start,
+                                                      //               children: List.generate(
+                                                      //                   remainingImages
+                                                      //                       .length,
+                                                      //                   (index) {
+                                                      //                 return Container(
+                                                      //                   width: getWidth(
+                                                      //                       context,
+                                                      //                       remainingImages), // Adjust width accordingly
+                                                      //                   height: MediaQuery.of(context).size.height *
+                                                      //                       0.06, // Adjust height
+                                                      //                   decoration:
+                                                      //                       BoxDecoration(
+                                                      //                     border:
+                                                      //                         Border.all(color: Colors.green),
+                                                      //                     borderRadius:
+                                                      //                         BorderRadius.circular(5.0),
+                                                      //                     image:
+                                                      //                         DecorationImage(
+                                                      //                       image: remainingImages[index].startsWith('http')
+                                                      //                           ? NetworkImage(remainingImages[index])
+                                                      //                           : FileImage(File(remainingImages[index])) as ImageProvider,
+                                                      //                       fit:
+                                                      //                           BoxFit.cover,
+                                                      //                     ),
+                                                      //                   ),
+                                                      //                 );
+                                                      //               }),
+                                                      //             ),
+                                                      //           ),
+                                                      //         ],
+                                                      //       );
+                                                      //     }
+                                                      //   },
+                                                      // ),
+                                                    ),
+                                                  ),
+                                                  CircleAvatar(
+                                                      radius:
+                                                          MediaQuery.of(context)
+                                                                  .size
+                                                                  .height *
+                                                              0.046,
+                                                      backgroundColor:
+                                                          Colors.white,
+                                                      backgroundImage:
+                                                          AssetImage(viewModel
+                                                                  .isBjp
+                                                              ? "Asset/Political Logos/BJP-Logo1.png"
+                                                              : "Asset/Political Logos/Congress-Logo.png")),
+                                                ],
                                               ),
-                                            ),
-                                           CircleAvatar(
-                                                radius: MediaQuery.of(context)
-                                                        .size
-                                                        .height *
-                                                    0.046,
-                                                backgroundColor: Colors.white,
-                                                backgroundImage: AssetImage(viewModel
-                                                        .isBjp
-                                                    ? "Asset/Political Logos/BJP-Logo1.png"
-                                                    : "Asset/Political Logos/Congress-Logo.png")),
-                                          ],
-                                        ),
                                       //new birthday section..
                                       if (widget.isBirthDay != null &&
                                           widget.isBirthDay!)
@@ -726,7 +797,7 @@ bool _isShareButtonLoading = false;
                                         // }
                                       },
                                       child: FutureBuilder(
-                                          future: _leaderImageFuture,
+                                          future: viewModel.leaderImage(),
                                           builder: (context, snapshot) {
                                             //  print(snapshot.data);
 
@@ -1442,7 +1513,7 @@ bool _isShareButtonLoading = false;
   Future<void> _showUploadLogoDialog(BuildContext context, var data,
       TemplatesViewModel viewModel, VoidCallback onloaded) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
-    var imageDatas = await prefs.getStringList('my_string_list');
+    var imageDatas = viewModel.imageData;
 
     print(matchedData);
     showModalBottomSheet(
@@ -1947,7 +2018,7 @@ bool _isShareButtonLoading = false;
                         //   birthdayName: _nameController.text,
                         // );
 
-                         String categoryName = await viewModel
+                        String categoryName = await viewModel
                             .getCategoryNameById(widget.selectedCategoryId);
                         //debugPrint(widget.isBirthDay.toString()) ;
 
@@ -2037,7 +2108,7 @@ bool _isShareButtonLoading = false;
                   //       .nonPremiumShare(imageUrl: widget.imageUrl);
                   // }
 
-                    if (widget.premiumStatus) {
+                  if (widget.premiumStatus) {
                     // Check if it's a video URL and handle accordingly
                     if (widget.imageUrl.startsWith('https://video')) {
                       bool isVideo =
@@ -2048,14 +2119,12 @@ bool _isShareButtonLoading = false;
                       // String mediaUrl = widget.imageUrl;
                       // String categoryName = await viewModel
                       //     .getCategoryNameById(widget.selectedCategoryId);
-                     
-                      
 
                       setLoading(true);
 
                       // Import the VideoProcessorService
                       final videoProcessor = VideoProcessorService();
-              //if centered image template then use this..
+                      //if centered image template then use this..
                       bool isCentered = viewModel.showLeaderPhotos == false &&
                           viewModel.isVideoCategory &&
                           viewModel.selectedNormalIndexVideo == 0;
@@ -2065,7 +2134,7 @@ bool _isShareButtonLoading = false;
                         videoUrl: widget.imageUrl,
                         uiController: !isVideo ? _controller : _Stripcontroller,
                         userPhotoController: _userscreenshotController,
-                       isCenteredImage: isCentered,
+                        isCenteredImage: isCentered,
                         onProgress: () {
                           // Show progress indicator or update UI
                           //debugPrint('Processing video...');
@@ -2090,8 +2159,8 @@ bool _isShareButtonLoading = false;
                       // For images, use screenshot method
                       // await DownloadShareImage(controller: _controller)
                       //     .downloadPremiumScreenshot();
-                        await DownloadShareImage()
-                        .nonPremiumShare(imageUrl: widget.imageUrl);
+                      await DownloadShareImage()
+                          .nonPremiumShare(imageUrl: widget.imageUrl);
                     }
                   } else {
                     Navigator.push(
@@ -2133,7 +2202,7 @@ bool _isShareButtonLoading = false;
                   //   birthdayName: _nameController.text,
                   // );
                   // Implement email functionality here
-                    Navigator.pop(context);
+                  Navigator.pop(context);
                   if (widget.isBirthDay != null) {
                     if (_selectedImagePath == null &&
                         _nameController.text.isEmpty) {
@@ -2159,13 +2228,12 @@ bool _isShareButtonLoading = false;
                       //debugPrint(widget.mixpanelScreenName);
                       //debugPrint(categoryName);
                       // Track the share event with Mixpanel
-                      
 
                       setLoading(true);
 
                       // Import the VideoProcessorService
                       final videoProcessor = VideoProcessorService();
- 
+
                       bool isCentered = viewModel.showLeaderPhotos == false &&
                           viewModel.isVideoCategory &&
                           viewModel.selectedNormalIndexVideo == 0;
@@ -2175,7 +2243,7 @@ bool _isShareButtonLoading = false;
                         videoUrl: widget.imageUrl,
                         uiController: !isVideo ? _controller : _Stripcontroller,
                         userPhotoController: _userscreenshotController,
-                       isCenteredImage: isCentered,
+                        isCenteredImage: isCentered,
                         onProgress: () {
                           // Show progress indicator or update UI
                           //debugPrint('Processing video...');
@@ -2220,7 +2288,6 @@ bool _isShareButtonLoading = false;
                       ),
                     );
                   }
-
                 },
               ),
             ],

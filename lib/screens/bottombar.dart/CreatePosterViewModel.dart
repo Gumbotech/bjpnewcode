@@ -142,7 +142,7 @@ class CreatePosterViewModel extends BaseViewModel {
       'Content-Type': 'application/json',
       'TOKEN': token,
       'app-user-id': userId,
-       "DEVICE-ID": deviceId ?? '',
+      "DEVICE-ID": deviceId ?? '',
       "CLIENT-VERSION": AppInfoService.clientVersion,
       "CLIENT-TYPE": "ANDROID",
       "CLIENT-VERSION-CODE": AppInfoService.clientVersionCode,
@@ -187,13 +187,13 @@ class MakePosterViewModel extends BaseViewModel {
     if (image != null) {
       CroppedFile? croppedImage = await ImageCropper().cropImage(
         sourcePath: image.path,
-        aspectRatioPresets: [
-          CropAspectRatioPreset.square,
-          CropAspectRatioPreset.ratio3x2,
-          CropAspectRatioPreset.original,
-          CropAspectRatioPreset.ratio4x3,
-          CropAspectRatioPreset.ratio16x9,
-        ],
+        // aspectRatioPresets: [
+        //   CropAspectRatioPreset.square,
+        //   CropAspectRatioPreset.ratio3x2,
+        //   CropAspectRatioPreset.original,
+        //   CropAspectRatioPreset.ratio4x3,
+        //   CropAspectRatioPreset.ratio16x9,
+        // ],
         uiSettings: [
           AndroidUiSettings(
             toolbarTitle: 'Crop Image',
@@ -201,6 +201,13 @@ class MakePosterViewModel extends BaseViewModel {
             toolbarWidgetColor: Colors.white,
             initAspectRatio: CropAspectRatioPreset.original,
             lockAspectRatio: false,
+            aspectRatioPresets: [
+              CropAspectRatioPreset.square,
+              CropAspectRatioPreset.ratio3x2,
+              CropAspectRatioPreset.original,
+              CropAspectRatioPreset.ratio4x3,
+              CropAspectRatioPreset.ratio16x9,
+            ],
           ),
         ],
       );

@@ -1,86 +1,14 @@
-# Add project specific ProGuard rules here.
-# By default, the flags in this file are appended to flags specified
-# in /usr/local/Cellar/android-sdk/24.3.3/tools/proguard/proguard-android.txt
-# You can edit the include path and order by changing the proguardFiles
-# directive in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+## ============================================
+## PRODUCTION OPTIMIZATION RULES
+## ============================================
 
-# Add any project specific keep options here:
-
-# OkHttp platform used only on JVM and when Conscrypt dependency is available.
--dontwarn org.bouncycastle.jsse.BCSSLParameters
--dontwarn org.bouncycastle.jsse.BCSSLSocket
--dontwarn org.bouncycastle.jsse.provider.BouncyCastleJsseProvider
--dontwarn org.conscrypt.Conscrypt$Version
--dontwarn org.conscrypt.Conscrypt
--dontwarn org.conscrypt.ConscryptHostnameVerifier
--dontwarn org.openjsse.javax.net.ssl.SSLParameters
--dontwarn org.openjsse.javax.net.ssl.SSLSocket
--dontwarn org.openjsse.net.ssl.OpenJSSE
-
-# Keep OkHttp classes
--keep class okhttp3.** { *; }
--keep interface okhttp3.** { *; }
--dontwarn okhttp3.**
--dontwarn okio.**
-
-# Google Play Core
--keep class com.google.android.play.core.** { *; }
--keep class com.google.android.apps.nbu.paisa.inapp.client.api.** { *; }
-
-# ProGuard annotations
--keep class proguard.annotation.** { *; }
-
-# OkHttp optional dependencies
--dontwarn org.bouncycastle.**
--dontwarn org.conscrypt.**
--dontwarn org.openjsse.**
-
-# Kotlin metadata compatibility
--dontwarn kotlin.**
--keep class kotlin.** { *; }
--keep class kotlin.Metadata { *; }
--dontwarn kotlin.Unit
--dontwarn kotlin.jvm.internal.** 
-
-# Keep Firebase classes
--keep class com.google.firebase.** { *; }
--keep class com.google.android.gms.** { *; }
--dontwarn com.google.firebase.**
--dontwarn com.google.android.gms.**
-
-# Keep Flutter classes
--keep class io.flutter.app.** { *; }
--keep class io.flutter.plugin.**  { *; }
--keep class io.flutter.util.**  { *; }
--keep class io.flutter.view.**  { *; }
--keep class io.flutter.**  { *; }
--keep class io.flutter.plugins.**  { *; }
-
-# Keep native methods
--keepclassmembers class * {
-    native <methods>;
-}
-
-# Keep Play Core classes
--keep class com.google.android.play.core.** { *; }
--dontwarn com.google.android.play.core.**
-
-# Keep Play Store Split Compat
--keep class com.google.android.play.core.splitcompat.** { *; }
--keep class com.google.android.play.core.splitinstall.** { *; }
--dontwarn com.google.android.play.core.splitcompat.**
--dontwarn com.google.android.play.core.splitinstall.**
-
-# FFmpeg Kit optimization
--keep class com.arthenica.ffmpegkit.** { *; }
--keep class com.arthenica.smartexception.** { *; }
-
-
-# Video Player optimization
--keep class io.flutter.plugins.videoplayer.** { *; }
+# Optimization
+-optimizationpasses 5
+-dontusemixedcaseclassnames
+-dontskipnonpubliclibraryclasses
+-allowaccessmodification
+-dontpreverify
+-verbose
 
 # Remove debug logging in release builds
 -assumenosideeffects class android.util.Log {
@@ -92,11 +20,167 @@
     public static int e(...);
 }
 
-# Optimize for smaller APK size
+# Remove unused code selectively
 -optimizations !code/simplification/arithmetic,!code/simplification/cast,!field/*,!class/merging/*
--optimizationpasses 5
--allowaccessmodification
--dontpreverify
 
-# Remove unused resources
+# Remove warnings
 -dontwarn **
+
+# Keep attributes for Gson
+-keepattributes Signature
+-keepattributes *Annotation*
+
+## ============================================
+## FLUTTER
+## ============================================
+-keep class io.flutter.app.** { *; }
+-keep class io.flutter.plugin.** { *; }
+-keep class io.flutter.util.** { *; }
+-keep class io.flutter.view.** { *; }
+-keep class io.flutter.** { *; }
+-keep class io.flutter.plugins.** { *; }
+
+# Flutter Plugin Registrant
+-keep class io.flutter.plugins.GeneratedPluginRegistrant { *; }
+-keep class * implements io.flutter.plugin.common.PluginRegistry$PluginRegistrantCallback { *; }
+-keep class * implements io.flutter.embedding.engine.plugins.FlutterPlugin { *; }
+
+# Flutter Pigeon
+-keep class dev.flutter.pigeon.** { *; }
+-keep class * extends dev.flutter.pigeon.** { *; }
+
+# EventChannel / MethodChannel for plugins
+-keep class io.flutter.plugin.common.EventChannel { *; }
+-keep class io.flutter.plugin.common.EventChannel$StreamHandler { *; }
+-keep class io.flutter.plugin.common.EventChannel$EventSink { *; }
+-keep class io.flutter.plugin.common.MethodChannel { *; }
+-keep class io.flutter.plugin.common.MethodChannel$MethodCallHandler { *; }
+-keep class io.flutter.plugin.common.MethodChannel$Result { *; }
+-keep class io.flutter.plugin.common.BinaryMessenger { *; }
+
+# Video Player plugin
+-keep class io.flutter.plugins.videoplayer.** { *; }
+
+# Shared Preferences
+-keep class io.flutter.plugins.sharedpreferences.** { *; }
+-keep class androidx.sharedpreferences.** { *; }
+
+## ============================================
+## THIRD PARTY LIBRARIES
+## ============================================
+
+# Cashfree
+-keep class com.cashfree.pg.** { *; }
+-keep class com.cashfree.pg.analytics.** { *; }
+
+# PhonePe
+-keep class dev.hassanansari.phone_pe_pg.** { *; }
+-keepclassmembers class dev.hassanansari.phone_pe_pg.** { *; }
+-keep class com.phonepe.** { *; }
+-keepclassmembers class com.phonepe.** { *; }
+
+# Firebase
+-keep class com.google.firebase.** { *; }
+-keep class com.firebase.** { *; }
+
+# Razorpay
+-keep class com.razorpay.** { *; }
+-keepclassmembers class com.razorpay.** { *; }
+
+# Facebook
+-keep class com.facebook.** { *; }
+-keepclassmembers class com.facebook.** { *; }
+
+# Amplitude
+-keep class com.amplitude.** { *; }
+
+# Image Cropper
+-keep class com.yalantis.ucrop.** { *; }
+
+# Google Play Core
+-keep class com.google.android.play.core.** { *; }
+-keep class com.google.android.apps.nbu.paisa.inapp.client.api.** { *; }
+
+# Gson rules
+-dontwarn sun.misc.**
+-keep class * extends com.google.gson.TypeAdapter
+-keep class * implements com.google.gson.TypeAdapterFactory
+-keep class * implements com.google.gson.JsonSerializer
+-keep class * implements com.google.gson.JsonDeserializer
+-keepclassmembers,allowobfuscation class * {
+  @com.google.gson.annotations.SerializedName <fields>;
+}
+-keep,allowobfuscation,allowshrinking class com.google.gson.reflect.TypeToken
+-keep,allowobfuscation,allowshrinking class * extends com.google.gson.reflect.TypeToken
+
+# OkHttp optional dependencies
+-dontwarn org.bouncycastle.**
+-dontwarn org.conscrypt.**
+-dontwarn org.openjsse.**
+
+# Kotlin
+-dontwarn kotlin.**
+-keep class kotlin.** { *; }
+-keep class kotlin.Metadata { *; }
+-dontwarn kotlin.Unit
+-dontwarn kotlin.jvm.internal.**
+
+## ============================================
+## FFmpeg Kit
+## ============================================
+
+# Core FFmpeg Kit
+-keep class com.antonkarpenko.ffmpegkit.** { *; }
+-keep interface com.antonkarpenko.ffmpegkit.** { *; }
+-keepclassmembers class com.antonkarpenko.ffmpegkit.** { *; }
+-keepclasseswithmembernames class com.antonkarpenko.ffmpegkit.** { native <methods>; }
+
+# AbiDetect (critical for native library loading)
+-keep class com.antonkarpenko.ffmpegkit.AbiDetect { *; }
+-keepclassmembers class com.antonkarpenko.ffmpegkit.AbiDetect { *; }
+-keepclasseswithmembernames class com.antonkarpenko.ffmpegkit.AbiDetect { native <methods>; }
+
+# FFmpegKitConfig (critical for initialization)
+-keep class com.antonkarpenko.ffmpegkit.FFmpegKitConfig { *; }
+-keepclassmembers class com.antonkarpenko.ffmpegkit.FFmpegKitConfig { *; }
+-keepclasseswithmembernames class com.antonkarpenko.ffmpegkit.FFmpegKitConfig { native <methods>; }
+
+# Flutter Plugin
+-keep class com.antonkarpenko.ffmpegkit.FFmpegKitFlutterPlugin { *; }
+-keepclassmembers class com.antonkarpenko.ffmpegkit.FFmpegKitFlutterPlugin { *; }
+
+# Native methods (general)
+-keepclasseswithmembernames,includedescriptorclasses class * { native <methods>; }
+
+# Prevent plugin stripping
+-keep class * implements io.flutter.embedding.engine.plugins.FlutterPlugin { *; }
+
+## ============================================
+## NATIVE AND SERIALIZATION
+## ============================================
+
+# Native methods
+-keepclasseswithmembernames class * { native <methods>; }
+
+# Parcelable
+-keepclassmembers class * implements android.os.Parcelable { static ** CREATOR; }
+
+# Serializable
+-keepclassmembers class * implements java.io.Serializable {
+    static final long serialVersionUID;
+    private static final java.io.ObjectStreamField[] serialPersistentFields;
+    !static !transient <fields>;
+    !private <fields>;
+    !private <methods>;
+    private void writeObject(java.io.ObjectOutputStream);
+    private void readObject(java.io.ObjectInputStream);
+    java.lang.Object writeReplace();
+    java.lang.Object readResolve();
+}
+
+## ============================================
+## OTHER PLUGINS
+## ============================================
+
+-keep class com.dexterous.flutterlocalnotifications.** { *; }
+-keep class com.google.gson.* { *; }

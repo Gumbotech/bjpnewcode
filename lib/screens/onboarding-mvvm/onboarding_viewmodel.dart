@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 import 'package:auto_route/auto_route.dart';
 import 'package:bjpnew/const/platformsdetails.dart';
+import 'package:bjpnew/screens/template/templates_viewModel.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:bjpnew/global/403code.dart';
@@ -16,6 +17,8 @@ class OnboardingDetailsViewModel extends ChangeNotifier {
   final Prefs prefs = Prefs.instance;
   bool _isLoading = false;
   bool get isLoading => _isLoading;
+
+  TemplatesViewModel vm = new TemplatesViewModel();
 
   final TextEditingController _nameController = TextEditingController();
   TextEditingController get nameController => _nameController;
@@ -268,6 +271,21 @@ class OnboardingDetailsViewModel extends ChangeNotifier {
     } catch (e) {
       print('Error fetching user details: $e');
     }
+  }
+
+  Future<void> setParty(String selectedParty) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('selectedParty', selectedParty);
+    // await prefs.setString('selectedPartyLogo', partylogo);
+    print('Selected Party: $selectedParty');
+    // print('Selected logo: $partylogo');
+
+    //saving the new party leaders photo before calling it..
+    var data = await vm.fetchStateInfos();
+    List<dynamic> image = data['data'];
+    List<String> stringList =
+        image.map((element) => element.toString()).toList();
+    await prefs.setStringList('my_string_list', stringList);
   }
 
   void setPreferences() {

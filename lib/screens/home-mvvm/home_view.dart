@@ -65,6 +65,8 @@ class _HomeViewState extends State<HomeView> {
     });
   }
 
+  TemplatesViewModel viewm = TemplatesViewModel();
+
   Future<void> checkInstallTime() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     int? installTime = prefs.getInt('installTime');
@@ -264,7 +266,7 @@ class _HomeViewState extends State<HomeView> {
                         height: 10,
                       ),
                       Text(
-                        'Version- 0.0.6+19',
+                        'Version- 0.0.9+22',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 12,
@@ -1168,6 +1170,7 @@ class _HomeViewState extends State<HomeView> {
               showLeaderPhotos: true,
               isHOme: true,
               isBottomsheet: true,
+              viewModel: viewm,
               onImageAdded: () {
                 setState(() {});
               },
