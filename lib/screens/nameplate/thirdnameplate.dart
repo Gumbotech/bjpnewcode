@@ -187,9 +187,7 @@ class ThirdNamePlate extends StatelessWidget {
                 child: CircleAvatar(
                   radius: MediaQuery.of(context).size.height * 0.027,
                   backgroundColor: Colors.white,
-                  backgroundImage: AssetImage(viewModel.isBjp
-                      ? "Asset/Political Logos/BJP-Logo.png"
-                      : "Asset/Political Logos/Congress-Logo.png"),
+                  backgroundImage: viewModel.getPartyLogoProvider(),
                 ),
               ),
             ],

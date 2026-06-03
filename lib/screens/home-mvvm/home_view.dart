@@ -266,7 +266,7 @@ class _HomeViewState extends State<HomeView> {
                         height: 10,
                       ),
                       Text(
-                        'Version- 0.0.9+22',
+                        'Version- 0.0.10+23',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 12,

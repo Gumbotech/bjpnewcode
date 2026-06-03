@@ -131,10 +131,7 @@ class _FifthNamePlateState extends State<FifthNamePlate> {
                         child: CircleAvatar(
                           radius: MediaQuery.of(context).size.height * 0.045,
                           backgroundColor: Colors.white,
-                          // backgroundImage: NetworkImage(widget.logo),
-                          backgroundImage: AssetImage(viewModel.isBjp
-                              ? "Asset/Political Logos/BJP-Logo1.png"
-                              : "Asset/Political Logos/Congress-Logo.png"),
+                          backgroundImage: viewModel.getPartyLogoProvider(),
                         ),
                       ),
                     ),

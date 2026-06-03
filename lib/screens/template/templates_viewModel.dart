@@ -45,6 +45,9 @@ class TemplatesViewModel extends BaseViewModel {
   bool _showLeaderPhotos = false;
   bool _isBjp = true;
   bool get isBjp => _isBjp;
+  
+  String _selectedPartyLogo = '';
+  String get selectedPartyLogo => _selectedPartyLogo;
 
   bool get showLeaderPhotos => _showLeaderPhotos;
   void setShowLeaderPhotos(bool value) async {
@@ -118,6 +121,35 @@ class TemplatesViewModel extends BaseViewModel {
   Future checkParty() async {
     String? party = _prefs.getString('selectedParty');
     _isBjp = (party == 'BJP');
+    _selectedPartyLogo = _prefs.getString('selectedPartyLogo') ?? '';
+  }
+
+  ImageProvider getPartyLogoProvider() {
+    final logo = selectedPartyLogo;
+    if (logo.isNotEmpty && logo.startsWith('http')) {
+      return NetworkImage(logo);
+    }
+    return AssetImage(isBjp
+        ? 'Asset/Political Logos/BJP-Logo1.png'
+        : 'Asset/Political Logos/Congress-Logo.png');
+  }
+
+  Color getPartyColor() {
+    String party = _prefs.getString('selectedParty') ?? '';
+    switch (party) {
+      case 'BJP':
+        return Color(0xFFFF9933);
+      case 'CONGRESS':
+        return Color(0xFF008000);
+      case 'BSP':
+        return Color(0xFF2747B6);
+      case 'SP':
+        return Color(0xFF0E6C37);
+      case 'AAP':
+        return Color(0xFF1073AC);
+      default:
+        return isBjp ? Color(0xFFFF9933) : Color(0xFF008000);
+    }
   }
 
   Future fetchUserDetails({required bool isTestUser}) async {
@@ -201,7 +233,9 @@ class TemplatesViewModel extends BaseViewModel {
   }
 
   void setContainerColor({bool refresh = true}) {
-    switch (_selectedCategory) {
+    final String party = _prefs.getString('selectedParty') ?? '';
+    final String target = party.isNotEmpty ? party : _selectedCategory;
+    switch (target) {
       case 'BJP':
         {
           _containerColor = HexColor('#F97D09');
@@ -219,22 +253,22 @@ class TemplatesViewModel extends BaseViewModel {
         }
       case 'SP':
         {
-          containerColor = HexColor('#0e6c37');
+          _containerColor = HexColor('#0e6c37');
           break;
         }
       case 'AAP':
         {
-          containerColor = HexColor('#1073ac');
+          _containerColor = HexColor('#1073ac');
           break;
         }
       default:
-        containerColor = HexColor('#F97D09');
+        _containerColor = HexColor('#F97D09');
         break;
     }
     _mutedColor = HSLColor.fromColor(containerColor)
         .withLightness((HSLColor.fromColor(containerColor).lightness * 0.7)
             .clamp(0.0, 1.0))
-        .toColor();
+            .toColor();
     if (refresh) notifyListeners();
   }
 
@@ -728,97 +762,134 @@ class TemplatesViewModel extends BaseViewModel {
 
   var image = [];
 
+  // Future<Map<String, dynamic>> fetchStateInfos() async {
+  //   // final configUrl = Uri.parse(
+  //   //     'https://backend.designboxconsuting.com/poster/config/v1/config');
+  //   // try {
+  //   //   final response = await http.get(configUrl);
+  //   //   if (response.statusCode == 200) {
+  //   //     await Prefs.instance.setString('config', response.body);
+  //   //     print("config");
+  //   //     print(response.body);
+  //   final prefs = await SharedPreferences.getInstance();
+  //   //     final String? token = prefs.getString('token');
+  //   //     final String? userId = prefs.getString('userId');
+  //   //     print(userId);
+  //   //     print(token);
+  //   //   } else {
+  //   //     // Handle error
+  //   //     print('Failed to load config: ${response.statusCode}');
+  //   //   }
+  //   // } catch (e) {
+  //   //   // Handle network error
+  //   //   print('Failed to load config: $e');
+  //   // }
+
+  //   String? configJson = prefs.getString('config');
+  //   print(configJson);
+  //   if (configJson != null) {
+  //     Map<String, dynamic> config =
+  //         jsonDecode(utf8.decode(configJson.codeUnits));
+  //     List<dynamic> stateInfos = config['stateInfos'];
+  //     var stateName = prefs.getString('CategorySelected');
+  //     var partyName = prefs.getString('selectedParty');
+
+  //     final selectedStateInfo = stateInfos.firstWhere(
+  //       (info) => info["state"] == stateName,
+  //       orElse: () => null,
+  //     );
+
+  //     final selectedPartyInfo = selectedStateInfo["partyInfoList"].firstWhere(
+  //       (info) => info["partyId"] == partyName,
+  //       orElse: () => null,
+  //     );
+  //     if (selectedPartyInfo != null) {
+  //       image = selectedPartyInfo["leadersImgUrls"];
+  //     }
+  //     // if (selectedStateInfo != null) {
+  //     //   image = selectedStateInfo["leadersImgUrls"];
+  //     // }
+
+  //     List<File> savedFiles = await updateImages(image);
+  //     List<String> list = [];
+  //     // You can now use the list of savedFiles in your app
+  //     for (File file in savedFiles) {
+  //       // print('Saved file: ${file.path}');
+  //       list.add(file.path);
+  //     }
+
+  //     //new added
+  //     // await prefs.setStringList('my_string_list', list);
+
+  //     print('list :  $list');
+  //     notifyListeners();
+
+  //     return {"stateName": stateName, "data": list};
+  //   } else {
+  //     return {};
+  //   }
+  // }
+
   Future<Map<String, dynamic>> fetchStateInfos() async {
-    // final configUrl = Uri.parse(
-    //     'https://backend.designboxconsuting.com/poster/config/v1/config');
-    // try {
-    //   final response = await http.get(configUrl);
-    //   if (response.statusCode == 200) {
-    //     await Prefs.instance.setString('config', response.body);
-    //     print("config");
-    //     print(response.body);
     final prefs = await SharedPreferences.getInstance();
-    //     final String? token = prefs.getString('token');
-    //     final String? userId = prefs.getString('userId');
-    //     print(userId);
-    //     print(token);
-    //   } else {
-    //     // Handle error
-    //     print('Failed to load config: ${response.statusCode}');
-    //   }
-    // } catch (e) {
-    //   // Handle network error
-    //   print('Failed to load config: $e');
-    // }
 
-    String? configJson = prefs.getString('config');
-    print(configJson);
-    if (configJson != null) {
-      Map<String, dynamic> config =
+    final String? configJson = prefs.getString('config');
+    final String? stateName = prefs.getString('CategorySelected');
+    final String? partyName = prefs.getString('selectedParty');
+
+    // 1. Early exit if any required data is missing from SharedPreferences
+    if (configJson == null || stateName == null || partyName == null) {
+      return {};
+    }
+
+    try {
+      final Map<String, dynamic> config =
           jsonDecode(utf8.decode(configJson.codeUnits));
-      List<dynamic> stateInfos = config['stateInfos'];
-      var stateName = prefs.getString('CategorySelected');
-      var partyName = prefs.getString('selectedParty');
+      final List<dynamic>? stateInfos = config['stateInfos'];
 
-      final selectedStateInfo = stateInfos.firstWhere(
-        (info) => info["state"] == stateName,
-        orElse: () => null,
-      );
+      if (stateInfos == null || stateInfos.isEmpty) return {};
 
-      // final selectedPartyInfo = selectedStateInfo["partyInfoList"].firstWhere(
-      //   (info) => info["partyId"] == partyName,
-      //   orElse: () => null,
-      // );
-      // if (selectedPartyInfo != null) {
-      //   image = selectedPartyInfo["leadersImgUrls"];
-      // }
-      if (selectedStateInfo != null) {
-        image = selectedStateInfo["leadersImgUrls"];
+      // 2. Safely extract state info using Dart 3's firstOrNull
+      final selectedStateInfo = stateInfos
+          .where(
+            (info) => info["state"] == stateName,
+          )
+          .firstOrNull;
+
+      if (selectedStateInfo == null ||
+          selectedStateInfo["partyInfoList"] == null) {
+        return {};
       }
 
-      List<File> savedFiles = await updateImages(image);
-      List<String> list = [];
-      // You can now use the list of savedFiles in your app
-      for (File file in savedFiles) {
-        // print('Saved file: ${file.path}');
-        list.add(file.path);
+      // 3. Safely extract party info
+      final List<dynamic> partyInfoList = selectedStateInfo["partyInfoList"];
+      final selectedPartyInfo = partyInfoList
+          .where(
+            (info) => info["partyId"] == partyName,
+          )
+          .firstOrNull;
+
+      if (selectedPartyInfo == null ||
+          selectedPartyInfo["leadersImgUrls"] == null) {
+        return {};
       }
 
-      //new added
-      // await prefs.setStringList('my_string_list', list);
+      // 4. Assign to your class-level `image` variable and process
+      image = selectedPartyInfo["leadersImgUrls"];
+
+      final List<File> savedFiles = await updateImages(image);
+      final List<String> list = savedFiles.map((file) => file.path).toList();
 
       print('list :  $list');
       notifyListeners();
 
       return {
         "stateName": stateName,
-        "data": list
-        // print(stateName);
-        // String jsonString = jsonEncode(selectedStateInfo["leadersImgUrls"]);
-        // print(selectedStateInfo["leadersImgUrls"]);
-        // await prefs.setString('LeaderPhoto' ,jsonString );
-
-        /////////////////////////////////////////
-        // String? configJson = _prefs.getString('config');
-        // if (configJson != null) {
-        //   Map<String, dynamic> config =
-        //       jsonDecode(utf8.decode(configJson.codeUnits));
-        //   List<dynamic> stateInfos = config['stateInfos'];
-        //   var stateName = _prefs.getString('CategorySelected');
-
-        //   final selectedStateInfo = stateInfos.firstWhere(
-        //     (info) => info["state"] == stateName,
-        //     orElse: () => null,
-        //   );
-        //   print(stateName);
-        // //   print(selectedStateInfo["leadersImgUrls"]);
-        // var Leaderphoto = await prefs.getString("LeaderPhoto");
-        // List<dynamic> list = jsonDecode(Leaderphoto!);
-
-        //   image= list! ;
-        //   print(image);
+        "data": list,
       };
-    } else {
+    } catch (e) {
+      // 5. Catch jsonDecode errors or updateImages failures
+      print('Error parsing config or updating images: $e');
       return {};
     }
   }
@@ -1272,7 +1343,7 @@ class TemplatesViewModel extends BaseViewModel {
             child: FifthNamePlate(
               viewModel: this,
               logo: 'Asset/Political Logos/BJP-Logo.png',
-              color: isBjp ? Color(0xFFFF9933) : Color(0xFF008000),
+              color: getPartyColor(),
               fontfamily: selectedFontFamily,
             ),
           ),

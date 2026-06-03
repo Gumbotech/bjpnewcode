@@ -762,10 +762,7 @@ class _Template_right_1State extends State<Template_right_1> {
                                                       backgroundColor:
                                                           Colors.white,
                                                       backgroundImage:
-                                                          AssetImage(viewModel
-                                                                  .isBjp
-                                                              ? "Asset/Political Logos/BJP-Logo1.png"
-                                                              : "Asset/Political Logos/Congress-Logo.png")),
+                                                          viewModel.getPartyLogoProvider()),
                                                 ],
                                               ),
                                       //new birthday section..

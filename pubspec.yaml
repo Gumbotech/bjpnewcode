@@ -17,7 +17,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 0.0.9+22
+version: 0.0.10+23
 
 environment:
   sdk: '>=2.18.0 <4.0.0'
@@ -103,6 +103,7 @@ dependencies:
   android_play_install_referrer:
     git:
       url: https://github.com/kartikcy/android_play_install_referrer.git
+  palette_generator: ^0.3.3+7
   
  
   # video_player: ^2.8.4

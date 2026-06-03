@@ -273,12 +273,12 @@ class OnboardingDetailsViewModel extends ChangeNotifier {
     }
   }
 
-  Future<void> setParty(String selectedParty) async {
+  Future<void> setParty(String selectedParty, String selectedPartyLogo) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('selectedParty', selectedParty);
-    // await prefs.setString('selectedPartyLogo', partylogo);
+    await prefs.setString('selectedPartyLogo', selectedPartyLogo);
     print('Selected Party: $selectedParty');
-    // print('Selected logo: $partylogo');
+    print('Selected logo: $selectedPartyLogo');
 
     //saving the new party leaders photo before calling it..
     var data = await vm.fetchStateInfos();
@@ -294,5 +294,47 @@ class OnboardingDetailsViewModel extends ChangeNotifier {
     prefs.setString('Title', _titleController.text);
     prefs.setString('number', _numberController.text);
     prefs.setString('registerDate', DateTime.now().toString());
+  }
+
+  Future<List<Map<String, String>>> getSelectedStateParties() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      String? configJson = prefs.getString('config');
+      if (configJson != null) {
+        Map<String, dynamic> config =
+            jsonDecode(utf8.decode(configJson.codeUnits));
+        String state = prefs.getString('CategorySelected') ?? '';
+
+        List<dynamic> stateInfos = config['stateInfos'];
+        Map<String, dynamic>? selectedStateInfo = stateInfos.firstWhere(
+          (info) => info['state'] == state,
+          orElse: () => null,
+        );
+
+        if (selectedStateInfo == null && config['otherStateInfos'] != null) {
+          List<dynamic> otherStateInfos = config['otherStateInfos'];
+          selectedStateInfo = otherStateInfos.firstWhere(
+            (info) => info['state'] == state,
+            orElse: () => null,
+          );
+        }
+
+        if (selectedStateInfo != null) {
+          List<dynamic> parties = selectedStateInfo['partyInfoList'] ?? [];
+          List<Map<String, String>> partyInfoList = parties.map((party) {
+            return {
+              'partyName': (party['partyName'] ?? '') as String,
+              'partyLogo': (party['partyLogo'] ?? '') as String,
+              'partyId': (party['partyId'] ?? '') as String,
+            };
+          }).toList();
+          return partyInfoList;
+        }
+      }
+      return [];
+    } catch (e) {
+      print('Error fetching selected state parties: $e');
+      return [];
+    }
   }
 }
