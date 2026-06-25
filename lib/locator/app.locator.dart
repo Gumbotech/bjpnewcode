@@ -2,6 +2,8 @@ import 'package:bjpnew/service/session_management_services.dart';
 import 'package:bjpnew/service/video_cache_services.dart';
 import 'package:bjpnew/service/video_processer_servvice.dart';
 import 'package:bjpnew/service/video_processing_services.dart';
+import 'package:bjpnew/service/video_thumbnail_service.dart';
+import 'package:bjpnew/service/video_generation_service.dart';
 import 'package:get_it/get_it.dart';
 import 'package:bjpnew/screens/bottombar.dart/bottombarservice.dart';
 
@@ -21,6 +23,8 @@ void setupLocator() {
   locator.registerLazySingleton<VideoProcessingService>(() => VideoProcessingService());
   locator.registerLazySingleton<SessionManagementService>(() => SessionManagementService());
   locator.registerLazySingleton<VideoProcessorService>(() => VideoProcessorService());
+  locator.registerLazySingleton<VideoThumbnailService>(() => VideoThumbnailService());
+  locator.registerLazySingleton(() => VideoGenerationService());
   locator.registerLazySingleton(() => UserService());
 
   locator.registerLazySingleton<ImageSizeService>(() => ImageSizeService());

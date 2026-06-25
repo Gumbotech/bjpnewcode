@@ -90,6 +90,7 @@ dependencies:
   razorpay_flutter: ^1.4.0
   intl: ^0.19.0
   video_player: ^2.8.5
+  cached_video_player_plus: ^3.0.3
    
   ffmpeg_kit_flutter_new: ^4.1.0
   persistent_bottom_nav_bar: ^6.2.1

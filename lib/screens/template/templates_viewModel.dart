@@ -5,6 +5,9 @@ import 'dart:developer';
 import 'package:bjpnew/screens/nameplate/fifth_name_plate.dart';
 import 'package:bjpnew/service/android_optimization.dart';
 import 'package:bjpnew/service/video_processer_servvice.dart';
+import 'package:bjpnew/service/video_generation_service.dart';
+import 'package:bjpnew/screens/home-mvvm/home_viewmodel.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -384,6 +387,9 @@ class TemplatesViewModel extends BaseViewModel {
     required bool isTestUser,
     required Function setLoading,
     required ScreenshotController userController,
+    ScreenshotController? animController,
+    ScreenshotController? staticController,
+    PosterData? posterData,
     Function(String)? onProcessingStep,
     bool? isBirthday,
     String? birthdayPhoto,
@@ -435,9 +441,18 @@ class TemplatesViewModel extends BaseViewModel {
             final shouldUseOptimizedProcessor =
                 await _shouldUseAndroidOptimizedProcessor();
 
+            bool isAnimated = posterData != null && posterData.postType == "ANIMATED";
             String processedVideoPath;
 
-            if (shouldUseOptimizedProcessor) {
+            if (isAnimated) {
+              final currController = staticController ?? controller;
+              File? result = await generateAnimatedPoster(
+                posterData: posterData,
+                currController: currController,
+                animController: animController,
+              );
+              processedVideoPath = result?.path ?? '';
+            } else if (shouldUseOptimizedProcessor) {
               // Use Android 11 optimized processor
               onProcessingStep?.call("Initializing optimized processing...");
 
@@ -616,6 +631,46 @@ class TemplatesViewModel extends BaseViewModel {
         //     ),
         //   );
       }
+    }
+  }
+
+  Future<File?> generateAnimatedPoster({
+    required PosterData posterData,
+    required ScreenshotController currController,
+    required ScreenshotController? animController,
+  }) async {
+    try {
+      final animationElements =
+          posterData.elements?.values.where((e) => e.animation != null) ?? [];
+      Uint8List contactBytes = await currController.capture() ??
+          base64Decode(
+              "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7");
+
+      Uint8List? animBytes;
+      ElementAnimation? animConfig;
+
+      if (animationElements.isNotEmpty) {
+        animBytes = await animController?.capture();
+        animConfig = animationElements.first.animation;
+      }
+
+      final cachedFile =
+          await DefaultCacheManager().getFileFromCache(posterData.url);
+      final String path = cachedFile?.file.path ??
+          (await DefaultCacheManager().getSingleFile(posterData.url)).path;
+
+      final videoGenerationService = locator<VideoGenerationService>();
+      return await videoGenerationService.composeVideoWithAnimation(
+        videoPath: path,
+        contactStripBytes: contactBytes,
+        onSessionStarted: null,
+        animatedElementBytes: animBytes,
+        animConfig: animConfig,
+      );
+    } catch (e, stackTrace) {
+      debugPrint("Generation Error: $e");
+      debugPrintStack(stackTrace: stackTrace);
+      rethrow;
     }
   }
 
@@ -1229,9 +1284,122 @@ class TemplatesViewModel extends BaseViewModel {
     "Asset/Nameplates/Right_02.png",
     "Asset/Nameplates/Right_01.png",
   ];
+  List<String> _NormalimagesVideo = [
+    "Asset/Nameplates/centerNameplate.png",
+    'Asset/Nameplates/firstnormal.png', // Replace with your image URLs
+    'Asset/Nameplates/secondNormal.png',
+    'Asset/Nameplates/secondnameplate.jpeg',
+    "Asset/Nameplates/Right_02.png",
+    "Asset/Nameplates/Right_01.png",
+  ];
 
   int? get selectedIndex => _selectedIndex;
   List<String> get images => _images;
+  int? get selectedNormalIndexVideo => _selectedNormalIndexForVideo;
+  List<String> get NormalimagesVideo => _NormalimagesVideo;
+
+  Future<void> selectNormalIndexVideo(int index) async {
+    _selectedNormalIndexForVideo = index;
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setInt('selectedNormalIndexForVideo', index);
+    notifyListeners();
+  }
+
+  void incrementNamePlateIndex(String? categoryId, {bool isVideo = false}) {
+    int len = _images.length;
+    int normalVideoLen = _NormalimagesVideo.length;
+    bool isPolitical = (categoryId == "9af1a16a-7852-4a64-8d67-fd6e3987c9de");
+
+    if (!isPolitical) {
+      if (isVideoCategory || isVideo) {
+        if (_selectedNormalIndexForVideo != null) {
+          _selectedNormalIndexForVideo =
+              (_selectedNormalIndexForVideo! + 1) % normalVideoLen;
+          selectNormalIndexVideo(_selectedNormalIndexForVideo!);
+        }
+      }
+    } else {
+      if (_selectedIndex != null) {
+        _selectedIndex = (_selectedIndex! + 1) % len;
+        selectIndex(_selectedIndex!);
+      }
+    }
+  }
+
+  void decrementNamePlateIndex(String? categoryId, {bool isVideo = false}) {
+    int len = _images.length;
+    int normalVideoLen = _NormalimagesVideo.length;
+    bool isPolitical = (categoryId == "9af1a16a-7852-4a64-8d67-fd6e3987c9de");
+
+    if (!isPolitical) {
+      if (isVideoCategory || isVideo) {
+        if (_selectedNormalIndexForVideo != null) {
+          _selectedNormalIndexForVideo =
+              (_selectedNormalIndexForVideo! - 1 + normalVideoLen) %
+                  normalVideoLen;
+          selectNormalIndexVideo(_selectedNormalIndexForVideo!);
+        }
+      }
+    } else {
+      if (_selectedIndex != null) {
+        _selectedIndex = (_selectedIndex! - 1 + len) % len;
+        selectIndex(_selectedIndex!);
+      }
+    }
+  }
+
+  void nextDesign(String? categoryId, {bool isVideo = false}) {
+    incrementNamePlateIndex(categoryId, isVideo: isVideo);
+  }
+
+  void previousDesign(String? categoryId, {bool isVideo = false}) {
+    decrementNamePlateIndex(categoryId, isVideo: isVideo);
+  }
+
+  Widget getSelectedNormalWidgetVideo(
+      GlobalKey<State<StatefulWidget>> _stripKey, Color color, int index) {
+    switch (_selectedNormalIndexForVideo) {
+      case 0:
+        return Secondnameplate(
+          viewModel: this,
+          fontfamily: selectedFontFamily,
+        );
+      case 1:
+        return FirstNamePlate(
+          viewModel: this,
+          fontfamily: selectedFontFamily,
+        );
+      case 2:
+        return Secondnameplate(
+          viewModel: this,
+          fontfamily: selectedFontFamily,
+        );
+      case 3:
+        return ThirdNamePlate(
+          viewModel: this,
+          color: color,
+          fontfamily: selectedFontFamily,
+        );
+      case 4:
+        return FourthNamePlate(
+          viewModel: this,
+          isfourth: false,
+          fontfamily: selectedFontFamily,
+        );
+      case 5:
+        return FifthNamePlate(
+          viewModel: this,
+          logo: 'Asset/Political Logos/BJP-Logo.png',
+          color: getPartyColor(),
+          fontfamily: selectedFontFamily,
+        );
+      default:
+        return Secondnameplate(
+          viewModel: this,
+          fontfamily: selectedFontFamily,
+        );
+    }
+  }
 
   TemplatesViewModel() {
     _loadSelectedIndex();
@@ -1260,6 +1428,7 @@ class TemplatesViewModel extends BaseViewModel {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     // _selectedIndex = prefs.getInt('selectedIndex') ;
     _selectedIndex = prefs.getInt('selectedIndex') ?? 4;
+    _selectedNormalIndexForVideo = prefs.getInt('selectedNormalIndexForVideo') ?? 0;
     notifyListeners();
   }
 
@@ -1279,9 +1448,7 @@ class TemplatesViewModel extends BaseViewModel {
   bool get isVideoCategory =>
       selected_cat_id == 'a20073fd-6d51-4ef6-992b-6540d170f489';
 
-  int? get selectedNormalIndexVideo {
-    return _selectedNormalIndexForVideo;
-  }
+
 
   Widget getSelectedWidget(ScreenshotController _Stripcontroller,
       GlobalKey<State<StatefulWidget>> _stripKey, Color color) {

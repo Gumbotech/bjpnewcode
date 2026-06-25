@@ -31,6 +31,12 @@ import 'package:bjpnew/screens/settings-mvvm/pages/Terms.dart';
 import 'package:bjpnew/screens/settings-mvvm/pages/mandate.dart';
 import 'package:bjpnew/screens/settings-mvvm/settings_view.dart';
 import 'package:bjpnew/screens/template/template_right_1.dart';
+import 'package:bjpnew/screens/template/template_video.dart';
+import 'package:bjpnew/screens/template/template_custom.dart';
+import 'package:bjpnew/screens/template/template_frame.dart';
+import 'package:bjpnew/screens/template/poster_dynamic_video/poster_dynamic_video_view.dart';
+import 'package:bjpnew/screens/template/poster_dynamic_video/animated_video_item.dart';
+import 'package:bjpnew/enums/media_type.dart';
 import 'package:bjpnew/screens/template/templates_viewModel.dart';
 import 'package:bjpnew/services/support_email.dart';
 import 'package:share_plus/share_plus.dart';
@@ -986,8 +992,8 @@ class _HomeViewState extends State<HomeView> {
                   controller: viewModel.scrollController,
                   physics: const PageScrollPhysics(),
                   slivers: [
-                    const SliverPadding(
-                        padding: EdgeInsets.symmetric(vertical: 7)),
+                    // const SliverPadding(
+                    //     padding: EdgeInsets.symmetric(vertical: 7)),
 
                     // ───────────────────────── LOADING THE INITIAL PAGE ────────────────────────
                     if (viewModel.isBusy)
@@ -1141,11 +1147,114 @@ class _HomeViewState extends State<HomeView> {
     );
   }
 
+  Widget _getWidgetForMediaType(
+    PosterData posterData,
+    HomeViewModel viewModel,
+    BuildContext context,
+    bool isNetworkImage,
+    String imageUrl,
+  ) {
+    final mediaType = MediaTypeExtension.fromString(posterData.mediaType);
+    final postType = posterData.postType;
+
+    if (mediaType == MediaType.video) {
+      if (postType == "ANIMATED") {
+        return AnimatedVideoItem(
+          posterData: posterData,
+          premiumStatus: viewModel.premiumStatus,
+          viewModel: viewm,
+          isEditable: true,
+        );
+      } else {
+        return Template_video(
+          imageUrl: imageUrl,
+          premiumStatus: viewModel.premiumStatus,
+          showCTA: true,
+          isPoster: false,
+          selectedCategoryId: viewModel.selectedCategorypolitics,
+          isHttp: isNetworkImage,
+          showLeaderPhotos: true,
+          isHOme: true,
+          isBottomsheet: true,
+          viewModel: viewm,
+          posterData: posterData,
+          postType: postType,
+          coordinates: posterData.coordinates,
+          backgroundUrl: posterData.backgroundUrl,
+          onImageAdded: () {
+            setState(() {});
+          },
+        );
+      }
+    } else {
+      if (postType == "CUSTOM") {
+        return TemplateCustom(
+          imageUrl: imageUrl,
+          premiumStatus: viewModel.premiumStatus,
+          showCTA: true,
+          isPoster: true,
+          selectedCategoryId: viewModel.selectedCategorypolitics,
+          isHttp: isNetworkImage,
+          showLeaderPhotos: true,
+          isHOme: true,
+          isBottomsheet: true,
+          viewModel: viewm,
+          posterData: posterData,
+          postType: postType,
+          coordinates: posterData.coordinates,
+          backgroundUrl: posterData.backgroundUrl,
+          onImageAdded: () {
+            setState(() {});
+          },
+        );
+      } else if (postType == "FRAME" || postType == "Frame") {
+        return TemplateFrame(
+          imageUrl: imageUrl,
+          premiumStatus: viewModel.premiumStatus,
+          showCTA: true,
+          isPoster: true,
+          selectedCategoryId: viewModel.selectedCategorypolitics,
+          isHttp: isNetworkImage,
+          showLeaderPhotos: true,
+          isHOme: true,
+          isBottomsheet: true,
+          viewModel: viewm,
+          posterData: posterData,
+          postType: postType,
+          coordinates: posterData.coordinates,
+          backgroundUrl: posterData.backgroundUrl,
+          onImageAdded: () {
+            setState(() {});
+          },
+        );
+      } else {
+        return Template_right_1(
+          imageUrl: imageUrl,
+          premiumStatus: viewModel.premiumStatus,
+          showCTA: true,
+          isPoster: true,
+          selectedCategoryId: viewModel.selectedCategorypolitics,
+          isHttp: isNetworkImage,
+          showLeaderPhotos: true,
+          isHOme: true,
+          isBottomsheet: true,
+          viewModel: viewm,
+          posterData: posterData,
+          postType: postType,
+          coordinates: posterData.coordinates,
+          backgroundUrl: posterData.backgroundUrl,
+          onImageAdded: () {
+            setState(() {});
+          },
+        );
+      }
+    }
+  }
+
   Widget _buildTemplateItem(int index, BuildContext context,
       HomeViewModel viewModel, double screenHeight) {
-    String selectedCategoryId = viewModel.selectedCategorypolitics;
-    final imageUrl = viewModel.posters[index];
-    String imageUrlOrPath = viewModel.posters[index];
+    final posterData = viewModel.posters[index];
+    final imageUrlOrPath = posterData.url;
     bool isNetworkImage = imageUrlOrPath.startsWith('https://');
     log("IMage CHECKM: " + imageUrlOrPath);
 
@@ -1156,38 +1265,17 @@ class _HomeViewState extends State<HomeView> {
         fit: BoxFit.contain,
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
-            constraints: BoxConstraints(
-              maxWidth: MediaQuery.of(context).size.width,
-              // maxHeight: 700
-            ),
-            child: Template_right_1(
-              imageUrl: imageUrl,
-              premiumStatus: viewModel.premiumStatus,
-              showCTA: true,
-              isPoster: true,
-              selectedCategoryId: viewModel.selectedCategorypolitics,
-              isHttp: isNetworkImage,
-              showLeaderPhotos: true,
-              isHOme: true,
-              isBottomsheet: true,
-              viewModel: viewm,
-              onImageAdded: () {
-                setState(() {});
-              },
-            )
-            //   selectedCategoryId: selectedCategoryId,
-            //   imageUrl: imageUrl,
-            //   premiumStatus: viewModel.premiumStatus,
-            //   showCTA: true,
-            //   isHttp: true,
-            //   isHOme: true,
-
-            //   onImageAdded: () {
-            //     viewModel.rebuildUi();
-            //   },
-            //   isPoster: true,
-            // ),
-            ),
+          constraints: BoxConstraints(
+            maxWidth: MediaQuery.of(context).size.width,
+          ),
+          child: _getWidgetForMediaType(
+            posterData,
+            viewModel,
+            context,
+            isNetworkImage,
+            imageUrlOrPath,
+          ),
+        ),
       ),
     );
   }
@@ -1306,26 +1394,20 @@ class _HomeViewState extends State<HomeView> {
                     if (index == viewModel.posters.length) {
                       return const Center(child: CircularProgressIndicator());
                     } else {
-                      String imageUrlOrPath = viewModel.posters[index];
+                      final posterData = viewModel.posters[index];
+                      String imageUrlOrPath = posterData.url;
                       bool isNetworkImage =
                           imageUrlOrPath.startsWith('https://');
                       log("IMage CHECKM: " + imageUrlOrPath);
 
                       // bool showLeader = viewModel.selectedCategory ==
                       //     '9af1a16a-7852-4a64-8d67-fd6e3987c9de';
-                      return Template_right_1(
-                        imageUrl: imageUrlOrPath,
-                        premiumStatus: viewModel.premiumStatus,
-                        showCTA: true,
-                        isPoster: true,
-                        selectedCategoryId: viewModel.selectedCategorypolitics,
-                        isHttp: isNetworkImage,
-                        showLeaderPhotos: true,
-                        isHOme: true,
-                        isBottomsheet: true,
-                        onImageAdded: () {
-                          setState(() {});
-                        },
+                      return _getWidgetForMediaType(
+                        posterData,
+                        viewModel,
+                        context,
+                        isNetworkImage,
+                        imageUrlOrPath,
                       );
                     }
                   },

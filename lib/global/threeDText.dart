@@ -8,6 +8,9 @@ class ThreeDTextWidget extends StatelessWidget {
   final Color shadowColor;
   final double strokeWidth;
   final double depthOffset;
+  final int? maxLines;
+  final TextOverflow overflow;
+  final TextAlign textAlign;
 
   const ThreeDTextWidget({
     Key? key,
@@ -18,6 +21,9 @@ class ThreeDTextWidget extends StatelessWidget {
     this.shadowColor = Colors.black,
     this.strokeWidth = 4.0,
     this.depthOffset = 3.0,
+    this.maxLines,
+    this.overflow = TextOverflow.ellipsis,
+    this.textAlign = TextAlign.center,
   }) : super(key: key);
 
   @override
@@ -30,6 +36,9 @@ class ThreeDTextWidget extends StatelessWidget {
           offset: Offset(depthOffset, depthOffset),
           child: Text(
             text,
+            textAlign: textAlign,
+            maxLines: maxLines,
+            overflow: overflow,
             style: TextStyle(
               fontSize: fontSize,
               fontWeight: FontWeight.bold,
@@ -42,6 +51,9 @@ class ThreeDTextWidget extends StatelessWidget {
           offset: Offset(depthOffset - 1, depthOffset - 1),
           child: Text(
             text,
+            textAlign: textAlign,
+            maxLines: maxLines,
+            overflow: overflow,
             style: TextStyle(
               fontSize: fontSize + 1,
               fontWeight: FontWeight.bold,
@@ -52,6 +64,9 @@ class ThreeDTextWidget extends StatelessWidget {
         // Text outline (border)
         Text(
           text,
+          textAlign: textAlign,
+          maxLines: maxLines,
+          overflow: overflow,
           style: TextStyle(
             fontSize: fontSize,
             fontWeight: FontWeight.bold,
@@ -64,6 +79,9 @@ class ThreeDTextWidget extends StatelessWidget {
         // Main text color (top layer)
         Text(
           text,
+          textAlign: textAlign,
+          maxLines: maxLines,
+          overflow: overflow,
           style: TextStyle(
             fontSize: fontSize,
             fontWeight: FontWeight.bold,

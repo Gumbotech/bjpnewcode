@@ -19,10 +19,14 @@ import 'package:bjpnew/screens/nameplate/fourthNameplate.dart';
 import 'package:bjpnew/screens/nameplate/secondnameplate.dart';
 import 'package:bjpnew/screens/nameplate/thirdnameplate.dart';
 import 'package:bjpnew/screens/profile-mvvm/profile_viewmodel.dart';
+import 'package:bjpnew/global/framedata.dart';
+import 'package:bjpnew/global/posterdata.dart';
 import 'package:bjpnew/screens/template/edit_poster_button.dart';
 import 'package:bjpnew/screens/template/imageViewModel.dart';
+import 'package:bjpnew/screens/template/poster_dynamic_video/poster_dynamic_video_view.dart';
 import 'package:bjpnew/screens/template/template_left_1.dart';
 import 'package:bjpnew/screens/template/templates_viewModel.dart';
+import 'package:bjpnew/widgets/video_widget_new.dart';
 import 'package:bjpnew/services/download_share_image.dart';
 import 'package:bjpnew/services/photo_background_removal.dart';
 import 'package:bjpnew/services/user_image_operations.dart';
@@ -60,9 +64,10 @@ class Template_right_1 extends StatefulWidget {
   final String? birthdayName;
   final String selectedCategoryId;
   final TemplatesViewModel? viewModel;
-//   final VoidCallback? onLeaderImageAdded;
-//   final VoidCallback? onnamePlateLoaded;
-//  final VoidCallback?  onProfileDetailsChange;
+  final PosterData? posterData;
+  final String? postType;
+  final Map<String, dynamic>? coordinates;
+  final String? backgroundUrl;
 
   const Template_right_1({
     Key? key,
@@ -74,7 +79,6 @@ class Template_right_1 extends StatefulWidget {
     required this.premiumStatus,
     required this.showCTA,
     required this.selectedCategoryId,
-    // this.onLeaderImageAdded,
     this.onImageAdded,
     this.isBottomsheet,
     this.isBirthDay,
@@ -82,8 +86,10 @@ class Template_right_1 extends StatefulWidget {
     this.birthdayName,
     this.isBirthdayShare,
     this.birthdayPhoto,
-    // this.onnamePlateLoaded,
-    // this.onProfileDetailsChange
+    this.posterData,
+    this.postType,
+    this.coordinates,
+    this.backgroundUrl,
   }) : super(key: key);
 
   @override
@@ -187,6 +193,21 @@ class _Template_right_1State extends State<Template_right_1> {
 
   void _rebuildUI() {
     setState(() {});
+  }
+
+  Widget _buildMediaContent() {
+    if (widget.isHttp) {
+      return FadeInImage.memoryNetwork(
+        image: widget.imageUrl,
+        placeholder: kTransparentImage,
+      );
+    }
+
+    if (widget.imageUrl.startsWith('Asset/')) {
+      return Image.asset(widget.imageUrl, fit: BoxFit.cover);
+    }
+
+    return Image.file(File(widget.imageUrl), fit: BoxFit.cover);
   }
 
   @override
@@ -303,71 +324,35 @@ class _Template_right_1State extends State<Template_right_1> {
 
   void _handleShare(categoryName) async {
     try {
-      // For videos, we want to show the full-screen loading indicator
-      // For images, we just want to show the button loading indicator
-      bool isVideo = widget.imageUrl.startsWith('https://video');
-
-      // Determine media type and track Mixpanel event
-      String mediaType = isVideo ? 'video' : 'image';
-      String mediaUrl = widget.imageUrl;
-
-      // Show button loading indicator for all content types
       setShareButtonLoading(true);
 
-      // For videos, show the full-screen loading indicator
-      if (isVideo) {
-        // Show the full-screen loading indicator
-        setLoading(true);
-        setProcessingStep("Downloading video...");
-      }
-
       await viewm.conditionalButtonClick1(
-        controller: !isVideo ? _controller : _Stripcontroller,
+        controller: _controller,
         context: context,
         imageUrl: widget.imageUrl,
         isTestUser: false,
         premiumStatus: widget.premiumStatus,
-        isPoster: !isVideo,
+        isPoster: true,
         setLoading: setLoading,
         userController: _userscreenshotController,
         isBirthday: widget.isBirthDay,
         birthdayPhoto: _selectedImagePath,
         birthdayName: _nameController.text,
-        // coordinates: widget.coordinates,
-        // postType: widget.postType,
-        // backgroundUrl: widget.backgroundUrl,
         onProcessingStep: (step) {
-          // Update the processing step message
           setProcessingStep(step);
-
-          // Make sure the loading indicator is visible during all steps for videos
-          if (!_isLoading && isVideo) {
-            setLoading(true);
-          }
         },
       );
 
-      // Hide loading indicators after processing is complete
-      if (isVideo) {
-        // For videos, add a small delay so the user can see the completion message
-        await Future.delayed(Duration(milliseconds: 800));
-        setLoading(false);
-      }
-
       setShareButtonLoading(false);
     } catch (e) {
-      // Make sure loading indicators are hidden in case of error
       setLoading(false);
       setShareButtonLoading(false);
-      //debugPrint("Error sharing: $e");
-
-      // Show error dialog
       showDialog(
         context: context,
         builder: (BuildContext context) {
           return AlertDialog(
             title: Text('Error'),
-            content: Text('Failed to process video. Please try again.'),
+            content: Text('Failed to share poster. Please try again.'),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context),
@@ -378,13 +363,6 @@ class _Template_right_1State extends State<Template_right_1> {
         },
       );
     }
-  }
-
-  bool isVideoFile(String imageUrl) {
-    return imageUrl.endsWith('.mp4') ||
-        imageUrl.endsWith('.mov') ||
-        imageUrl.endsWith('.avi') ||
-        imageUrl.contains('https://videos');
   }
 
   var matchedData = [];
@@ -428,32 +406,7 @@ class _Template_right_1State extends State<Template_right_1> {
                                       ClipRRect(
                                         clipBehavior: Clip.hardEdge,
                                         child: widget.isPoster
-                                            ? isVideoFile(widget.imageUrl)
-                                                ? TemplateVideo(
-                                                    videoUrl: widget.imageUrl,
-                                                    premiumStatus: true,
-                                                    showCTA: false,
-                                                  )
-                                                : widget.isHttp
-                                                    ? FadeInImage.memoryNetwork(
-                                                        image: widget.imageUrl,
-                                                        placeholder:
-                                                            kTransparentImage,
-                                                      )
-                                                    : widget.imageUrl
-                                                            .startsWith(
-                                                                'Asset/')
-                                                        ? Image.asset(
-                                                            widget.imageUrl,
-                                                            fit: BoxFit.cover,
-                                                          )
-                                                        : TemplateVideo(
-                                                            videoUrl:
-                                                                widget.imageUrl,
-                                                            premiumStatus:
-                                                                false,
-                                                            showCTA: false,
-                                                          )
+                                            ? _buildMediaContent()
                                             : ClipRRect(
                                                 clipBehavior: Clip.hardEdge,
                                                 child:
@@ -478,9 +431,7 @@ class _Template_right_1State extends State<Template_right_1> {
                                               widget.showLeaderPhotos! ||
                                           widget.isBirthDay == false ||
                                           viewModel.showLeaderPhotos)
-                                        isVideoFile(widget.imageUrl)
-                                            ? SizedBox()
-                                            : Row(
+                                        Row(
                                                 children: [
                                                   Container(
                                                     child: Padding(
@@ -2097,83 +2048,19 @@ class _Template_right_1State extends State<Template_right_1> {
                 icon: Icon(Icons.share),
                 label: Text('Share Without Photo'),
                 onPressed: () async {
-                  // if (widget.premiumStatus) {
-                  //   await DownloadShareImage(controller: _controller)
-                  //       .downloadPremiumScreenshot();
-                  // } else {
-                  //   await DownloadShareImage()
-                  //       .nonPremiumShare(imageUrl: widget.imageUrl);
-                  // }
-
                   if (widget.premiumStatus) {
-                    // Check if it's a video URL and handle accordingly
-                    if (widget.imageUrl.startsWith('https://video')) {
-                      bool isVideo =
-                          widget.imageUrl.startsWith('https://video');
-
-                      // // Determine media type and track Mixpanel event
-                      // String mediaType = isVideo ? 'video' : 'image';
-                      // String mediaUrl = widget.imageUrl;
-                      // String categoryName = await viewModel
-                      //     .getCategoryNameById(widget.selectedCategoryId);
-
-                      setLoading(true);
-
-                      // Import the VideoProcessorService
-                      final videoProcessor = VideoProcessorService();
-                      //if centered image template then use this..
-                      bool isCentered = viewModel.showLeaderPhotos == false &&
-                          viewModel.isVideoCategory &&
-                          viewModel.selectedNormalIndexVideo == 0;
-                      // Process video with overlay
-                      final processedVideoPath =
-                          await videoProcessor.processVideoWithOverlay(
-                        videoUrl: widget.imageUrl,
-                        uiController: !isVideo ? _controller : _Stripcontroller,
-                        userPhotoController: _userscreenshotController,
-                        isCenteredImage: isCentered,
-                        onProgress: () {
-                          // Show progress indicator or update UI
-                          //debugPrint('Processing video...');
-                          // Make sure loading indicator is still visible
-                          setLoading(true);
-                        },
-                        onProcessingStep: (step) {
-                          // Forward the processing step message
-                          viewModel.notifyListeners();
-                          // Make sure loading indicator is still visible
-                          setLoading(true);
-                        },
-                      );
-                      setLoading(false);
-                      print(widget.imageUrl.runtimeType);
-                      print(processedVideoPath.runtimeType);
-                      await DownloadShareImage()
-                          .saveLocalVideoToDownloads(processedVideoPath);
-                      // For videos, download directly to gallery with toast
-                      // await DownloadShareImage().downloadVideoWithToast(imageUrl: processedVideoPath);
-                    } else {
-                      // For images, use screenshot method
-                      // await DownloadShareImage(controller: _controller)
-                      //     .downloadPremiumScreenshot();
-                      await DownloadShareImage()
-                          .nonPremiumShare(imageUrl: widget.imageUrl);
-                    }
+                    await DownloadShareImage().nonPremiumShare(imageUrl: widget.imageUrl);
                   } else {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (context) => PremiumView(
-                          // issharewithphoto: false,
                           imageUrl: widget.imageUrl,
-                          isPoster:
-                              !widget.imageUrl.startsWith('https://video'),
+                          isPoster: true,
                           isTestUser: false,
                           isBirthday: widget.isBirthDay,
                           birthdayName: _nameController.text,
                           birthdayPhoto: _selectedImagePath,
-                          // coordinates: widget.coordinates,
-                          // postType: widget.postType,
                         ),
                       ),
                     );
@@ -2184,21 +2071,6 @@ class _Template_right_1State extends State<Template_right_1> {
                 icon: Icon(Icons.download),
                 label: Text('Download Poster/Video'),
                 onPressed: () async {
-                  // await viewModel.conditionalButtonClick1(
-                  //   controller:
-                  //       widget.isPoster ? _controller : _Stripcontroller,
-                  //   context: context,
-                  //   imageUrl: widget.imageUrl,
-                  //   premiumStatus: widget.premiumStatus,
-                  //   isTestUser: false,
-                  //   isPoster: widget.isPoster,
-                  //   setLoading: setLoading,
-                  //   userController: _userscreenshotController,
-                  //   isBirthday: widget.isBirthDay,
-                  //   birthdayPhoto: _selectedImagePath,
-                  //   birthdayName: _nameController.text,
-                  // );
-                  // Implement email functionality here
                   Navigator.pop(context);
                   if (widget.isBirthDay != null) {
                     if (_selectedImagePath == null &&
@@ -2212,75 +2084,18 @@ class _Template_right_1State extends State<Template_right_1> {
                   }
 
                   if (widget.premiumStatus) {
-                    // Check if it's a video URL and handle accordingly
-                    if (widget.imageUrl.startsWith('https://video')) {
-                      bool isVideo =
-                          widget.imageUrl.startsWith('https://video');
-
-                      // // Determine media type and track Mixpanel event
-                      // String mediaType = isVideo ? 'video' : 'image';
-                      // String mediaUrl = widget.imageUrl;
-                      // String categoryName = await viewModel
-                      //     .getCategoryNameById(widget.selectedCategoryId);
-                      //debugPrint(widget.mixpanelScreenName);
-                      //debugPrint(categoryName);
-                      // Track the share event with Mixpanel
-
-                      setLoading(true);
-
-                      // Import the VideoProcessorService
-                      final videoProcessor = VideoProcessorService();
-
-                      bool isCentered = viewModel.showLeaderPhotos == false &&
-                          viewModel.isVideoCategory &&
-                          viewModel.selectedNormalIndexVideo == 0;
-                      // Process video with overlay
-                      final processedVideoPath =
-                          await videoProcessor.processVideoWithOverlay(
-                        videoUrl: widget.imageUrl,
-                        uiController: !isVideo ? _controller : _Stripcontroller,
-                        userPhotoController: _userscreenshotController,
-                        isCenteredImage: isCentered,
-                        onProgress: () {
-                          // Show progress indicator or update UI
-                          //debugPrint('Processing video...');
-                          // Make sure loading indicator is still visible
-                          setLoading(true);
-                        },
-                        onProcessingStep: (step) {
-                          // Forward the processing step message
-                          viewModel.notifyListeners();
-                          // Make sure loading indicator is still visible
-                          setLoading(true);
-                        },
-                      );
-                      setLoading(false);
-                      print(widget.imageUrl.runtimeType);
-                      print(processedVideoPath.runtimeType);
-                      await DownloadShareImage()
-                          .saveLocalVideoToDownloads(processedVideoPath);
-                      // For videos, download directly to gallery with toast
-                      // await DownloadShareImage().downloadVideoWithToast(imageUrl: processedVideoPath);
-                    } else {
-                      // For images, use screenshot method
-                      await DownloadShareImage(controller: _controller)
-                          .downloadPremiumScreenshot();
-                    }
+                    await DownloadShareImage(controller: _controller).downloadPremiumScreenshot();
                   } else {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (context) => PremiumView(
-                          // issharewithphoto: false,
                           imageUrl: widget.imageUrl,
-                          isPoster:
-                              !widget.imageUrl.startsWith('https://video'),
+                          isPoster: true,
                           isTestUser: false,
                           isBirthday: widget.isBirthDay,
                           birthdayName: _nameController.text,
                           birthdayPhoto: _selectedImagePath,
-                          // coordinates: widget.coordinates,
-                          // postType: widget.postType,
                         ),
                       ),
                     );

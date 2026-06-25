@@ -145,7 +145,7 @@ class PosterWidget extends StatelessWidget {
   }
 
   Widget _buildPositionedOverlay(
-      Map<String, dynamic> coords,
+      Map coords,
       double referenceWidth,
       double referenceHeight,
       double imageWidth,

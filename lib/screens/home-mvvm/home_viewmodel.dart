@@ -28,11 +28,298 @@ import '../../services/user_db_operations.dart';
 import '../../utils/Singletons/prefs_singleton.dart';
 import 'package:http/http.dart' as http;
 
+class PosterData {
+  final String url;
+  final String? postType;
+  final String? userId;
+  final Map<String, dynamic>? coordinates;
+  final String? backgroundUrl;
+  final dynamic postercordinate;
+  final String? mediaType;
+  final String? categoryId;
+  final Color? bottomColor;
+  final bool isBirthday;
+  final int? index;
+  final String? postid;
+  final Map<String, PosterElement>? elements;
+
+  PosterData({
+    required this.url,
+    this.postType,
+    this.postid,
+    this.userId,
+    this.coordinates,
+    this.index,
+    this.mediaType,
+    this.backgroundUrl,
+    this.categoryId,
+    this.bottomColor,
+    this.isBirthday = false,
+    this.postercordinate,
+    this.elements,
+  });
+
+  factory PosterData.fromJson(Map<String, dynamic> json) {
+    final String? postType = json['postType'];
+    final dynamic rawElements = json['elements'];
+    final dynamic rawCoordinates = json['coordinates'];
+
+    // 1. Parse elements if available
+    final Map<String, PosterElement>? elements = rawElements != null
+        ? Map<String, dynamic>.from(rawElements).map(
+            (key, val) => MapEntry(key, PosterElement.fromJson(val)),
+          )
+        : null;
+
+    // 2. Determine coordinates (use existing or synthesize from elements)
+    Map<String, dynamic>? coordinates = rawCoordinates != null
+        ? Map<String, dynamic>.from(rawCoordinates)
+        : null;
+
+    if (coordinates == null &&
+        elements != null &&
+        (postType == "ANIMATED" || postType == "CUSTOM")) {
+      coordinates = _synthesizeCoordinates(elements);
+    }
+
+    return PosterData(
+      url: json['url'] ?? json['imageUrl'] ?? '',
+      postid: (json['postId'] ?? json['posterId'] ?? json['postid'])?.toString(),
+      userId: json['userId']?.toString(),
+      postType: postType,
+      mediaType: json['mediaType'],
+      backgroundUrl: json['backgroundUrl'],
+      categoryId: json['categoryId'],
+      isBirthday: json['isBirthday'] ?? false,
+      coordinates: coordinates,
+      bottomColor: json['bottomColor'] != null
+          ? Color(json['bottomColor'])
+          : null,
+      elements: elements,
+    );
+  }
+
+  static Map<String, dynamic> _synthesizeCoordinates(
+      Map<String, PosterElement> elements) {
+    final Map<String, dynamic> coords = {};
+    for (final key in ['profilePicBox', 'nameBox', 'posterSize']) {
+      final element = elements[key];
+      if (element?.position != null) {
+        coords[key] = element!.position!.toMap();
+      }
+      if (key == 'nameBox' && element?.style != null) {
+        coords['nameBoxStyle'] = element!.style!.toMap();
+      }
+    }
+    return coords;
+  }
+
+  PosterData copyWith({
+    String? url,
+    String? postType,
+    String? userId,
+    Map<String, dynamic>? coordinates,
+    String? backgroundUrl,
+    String? mediaType,
+    String? categoryId,
+    Color? bottomColor,
+    bool? isBirthday,
+    int? index,
+    String? postid,
+    Map<String, PosterElement>? elements,
+  }) {
+    return PosterData(
+      url: url ?? this.url,
+      postType: postType ?? this.postType,
+      userId: userId ?? this.userId,
+      coordinates: coordinates ?? this.coordinates,
+      backgroundUrl: backgroundUrl ?? this.backgroundUrl,
+      mediaType: mediaType ?? this.mediaType,
+      categoryId: categoryId ?? this.categoryId,
+      bottomColor: bottomColor ?? this.bottomColor,
+      isBirthday: isBirthday ?? this.isBirthday,
+      index: index ?? this.index,
+      postid: postid ?? this.postid,
+      elements: elements ?? this.elements,
+    );
+  }
+}
+
+class PosterElement {
+  final String? mediaType;
+  final String? imageUrl;
+  final String? placeHolder;
+  final ElementPosition? position;
+  final ElementStyle? style;
+  final ElementAnimation? animation;
+  final int? zIndex;
+  final ElementShape? shape;
+
+  PosterElement({
+    this.mediaType,
+    this.imageUrl,
+    this.placeHolder,
+    this.position,
+    this.style,
+    this.animation,
+    this.zIndex,
+    this.shape,
+  });
+
+  factory PosterElement.fromJson(Map<String, dynamic> json) {
+    return PosterElement(
+      mediaType: json['mediaType'] ?? 'TEXT',
+      imageUrl: json['imageUrl'],
+      placeHolder: json['placeHolder'],
+      shape: ElementShape.fromString(json['shape']),
+      position: json['position'] != null
+          ? ElementPosition.fromJson(json['position'])
+          : null,
+      style: json['style'] != null
+          ? ElementStyle.fromJson(json['style'])
+          : null,
+      animation: json['animation'] != null
+          ? ElementAnimation.fromJson(json['animation'])
+          : null,
+      zIndex: json['zIndex'],
+    );
+  }
+}
+
+enum ElementShape {
+  defaultShape,
+  circular,
+  softCircular,
+  softRectangular;
+
+  static ElementShape fromString(String? value) {
+    switch (value?.toUpperCase()) {
+      case 'CIRCULAR':
+        return ElementShape.circular;
+      case 'SOFT_CIRCULAR':
+        return ElementShape.softCircular;
+      case 'SOFT_RECTANGULAR':
+        return ElementShape.softRectangular;
+      default:
+        return ElementShape.defaultShape;
+    }
+  }
+}
+
+class ElementStyle {
+  final String? fontColor;
+  final String? borderColor;
+  final double? fontSize;
+  final String? textFlow;
+  final int? maxLines;
+
+  ElementStyle({
+    this.fontColor,
+    this.borderColor,
+    this.fontSize,
+    this.textFlow,
+    this.maxLines,
+  });
+
+  factory ElementStyle.fromJson(Map<String, dynamic> json) {
+    return ElementStyle(
+      fontColor: json['fontColor'],
+      borderColor: json['borderColor'],
+      fontSize: (json['fontSize'] as num?)?.toDouble(),
+      textFlow: json['textFlow'],
+      maxLines: json['maxLines'] as int?,
+    );
+  }
+
+  Map<String, dynamic> toMap() => {
+        'borderColor': borderColor,
+        'fontColor': fontColor,
+        'fontSize': fontSize,
+        'textFlow': textFlow,
+        'maxLines': maxLines,
+      };
+}
+
+class ElementPosition {
+  final double? topLeftX;
+  final double? topLeftY;
+  final double? bottomRightX;
+  final double? bottomRightY;
+
+  ElementPosition({
+    this.topLeftX,
+    this.topLeftY,
+    this.bottomRightX,
+    this.bottomRightY,
+  });
+
+  factory ElementPosition.fromJson(Map<String, dynamic> json) {
+    return ElementPosition(
+      topLeftX: (json['topLeftX'] as num?)?.toDouble(),
+      topLeftY: (json['topLeftY'] as num?)?.toDouble(),
+      bottomRightX: (json['bottomRightX'] as num?)?.toDouble(),
+      bottomRightY: (json['bottomRightY'] as num?)?.toDouble(),
+    );
+  }
+
+  Map<String, dynamic> toMap() => {
+        'topLeftX': topLeftX,
+        'topLeftY': topLeftY,
+        'bottomRightX': bottomRightX,
+        'bottomRightY': bottomRightY,
+      };
+}
+
+class ElementAnimation {
+  final int? delayMs;
+  final int? durationMs;
+  final String? type;
+  final String? easing;
+  final String? direction;
+  final ElementOffset? offset;
+
+  ElementAnimation({
+    this.delayMs,
+    this.durationMs,
+    this.type,
+    this.easing,
+    this.direction,
+    this.offset,
+  });
+
+  factory ElementAnimation.fromJson(Map<String, dynamic> json) {
+    return ElementAnimation(
+      delayMs: json['delayMs'] as int?,
+      durationMs: json['durationMs'] as int?,
+      type: json['type'],
+      easing: json['easing'],
+      direction: json['direction'],
+      offset: json['offset'] != null
+          ? ElementOffset.fromJson(json['offset'])
+          : null,
+    );
+  }
+}
+
+class ElementOffset {
+  final double? fromX;
+  final double? fromY;
+
+  ElementOffset({this.fromX, this.fromY});
+
+  factory ElementOffset.fromJson(Map<String, dynamic> json) {
+    return ElementOffset(
+      fromX: (json['fromX'] as num?)?.toDouble(),
+      fromY: (json['fromY'] as num?)?.toDouble(),
+    );
+  }
+}
+
 class PosterApiResult {
-  final List<String> urls;
+  final List<PosterData> posters;
   final String? cursor;
 
-  PosterApiResult({required this.urls, this.cursor});
+  PosterApiResult({required this.posters, this.cursor});
 }
 
 class HomeViewModel extends BaseViewModel implements Initialisable {
@@ -80,8 +367,8 @@ class HomeViewModel extends BaseViewModel implements Initialisable {
   bool _hasMadeSelection = false;
   List<Map<String, String?>> _categories = []; // Store category details
   List<Map<String, String?>> get categories => _categories;
-  List<String> _posters = [];
-  List<String> get posters => _posters;
+  List<PosterData> _posters = [];
+  List<PosterData> get posters => _posters;
   String? _selectedCategoryId;
   String? get selectedCategoryId => _selectedCategoryId;
 
@@ -171,19 +458,14 @@ class HomeViewModel extends BaseViewModel implements Initialisable {
       );
 
       if (loadMore) {
-        _posters.addAll(result.urls);
-        print(_posters);
-        debugPrint(_posters.length.toString()); // Append for pagination
+        _posters.addAll(result.posters);
+        debugPrint(_posters.length.toString());
       } else {
-        _posters = result.urls;
-        debugPrint(_posters.length.toString()); // Replace for initial load
+        _posters = result.posters;
+        debugPrint(_posters.length.toString());
       }
 
-      // Debug: Print URLs to verify they're valid after cursor update
-      debugPrint('URLs after cursor update (${result.urls.length} items):');
-      for (int i = 0; i < result.urls.length && i < 5; i++) {
-        debugPrint('  [$i]: ${result.urls[i]}');
-      }
+      debugPrint('Posters after cursor update (${result.posters.length} items):');
 
       _nextCursor = result.cursor;
       _hasMore = result.cursor != null && result.cursor!.isNotEmpty;
@@ -216,7 +498,7 @@ class HomeViewModel extends BaseViewModel implements Initialisable {
 
     if (token == null || userId == null) {
       print('Token or userId not found in SharedPreferences');
-      return PosterApiResult(urls: []);
+      return PosterApiResult(posters: []);
     }
 
     final url = Uri.parse(
@@ -236,14 +518,12 @@ class HomeViewModel extends BaseViewModel implements Initialisable {
       final response = await http.get(url, headers: headers);
       if (response.statusCode == 200) {
         final jsonResponse = jsonDecode(response.body);
-        final urls = (jsonResponse['posts'] as List<dynamic>)
-            .map((post) => (post as Map<String, dynamic>)['url'] as String)
+        final posts = (jsonResponse['posts'] as List<dynamic>)
+            .map((post) => PosterData.fromJson(post as Map<String, dynamic>))
             .toList();
 
-        debugPrint(urls.toString());
-
         return PosterApiResult(
-          urls: urls,
+          posters: posts,
           cursor: jsonResponse['cursor'],
         );
       } else {
@@ -252,7 +532,7 @@ class HomeViewModel extends BaseViewModel implements Initialisable {
       }
     } catch (e) {
       debugPrint('Error: $e');
-      return PosterApiResult(urls: []);
+      return PosterApiResult(posters: []);
     }
   }
 
