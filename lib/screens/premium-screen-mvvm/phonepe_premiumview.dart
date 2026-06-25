@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:bjpnew/screens/home-mvvm/home_viewmodel.dart';
 import 'package:bjpnew/screens/settings-mvvm/pages/Terms.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -15,6 +16,12 @@ import 'premium_viewModel.dart';
 import 'suvichar_purchase_plans.dart';
 import 'trial_page_withoutcard.dart';
 
+import 'package:bjpnew/global/posterdata.dart';
+import 'package:bjpnew/enums/media_type.dart';
+import 'package:bjpnew/screens/template/poster_dynamic_video/animated_video_item.dart';
+import 'package:bjpnew/screens/template/template_video.dart';
+import 'package:bjpnew/screens/template/templates_viewModel.dart';
+
 @RoutePage()
 class PremiumView extends StatefulWidget {
   final String imageUrl;
@@ -27,6 +34,13 @@ class PremiumView extends StatefulWidget {
   // added some from suvichar API compatibility
   final bool issharewithphoto;
 
+  // New fields to support custom types and animated templates
+  final PosterData? posterData;
+  final String? postType;
+  final Map<String, dynamic>? coordinates;
+  final String? backgroundUrl;
+  final String? mediaType;
+
   const PremiumView({
     super.key,
     required this.imageUrl,
@@ -36,6 +50,11 @@ class PremiumView extends StatefulWidget {
     this.birthdayPhoto,
     this.isTestUser = false,
     this.issharewithphoto = true,
+    this.posterData,
+    this.postType,
+    this.coordinates,
+    this.backgroundUrl,
+    this.mediaType,
   });
 
   @override
@@ -43,6 +62,14 @@ class PremiumView extends StatefulWidget {
 }
 
 class _PremiumViewState extends State<PremiumView> {
+  final TemplatesViewModel viewm = TemplatesViewModel();
+
+  @override
+  void initState() {
+    super.initState();
+    viewm.initialize();
+  }
+
   @override
   Widget build(BuildContext context) {
     ThemeData themeData = Theme.of(context);
@@ -81,6 +108,89 @@ class _PremiumViewState extends State<PremiumView> {
             )));
   }
 
+  Widget _getWidgetForMediaType(
+    PremiumViewModel premiumViewModel,
+    BuildContext context,
+    bool isNetworkImage,
+    String imageUrl,
+  ) {
+    final String? rawMediaType = widget.posterData?.mediaType ?? widget.mediaType ?? (widget.isPoster ? 'IMAGE' : 'VIDEO');
+    final mediaType = MediaTypeExtension.fromString(rawMediaType);
+    final postType = widget.posterData?.postType ?? widget.postType ?? '';
+
+    if (mediaType == MediaType.video) {
+      if (postType == "ANIMATED") {
+        return AnimatedVideoItem(
+          posterData: widget.posterData ?? PosterData(
+            postid: '',
+            url: imageUrl,
+            mediaType: 'VIDEO',
+            postType: 'ANIMATED',
+          ),
+          premiumStatus: false,
+          viewModel: viewm,
+          isEditable: false,
+        );
+      } else {
+        return Template_video(
+          imageUrl: imageUrl,
+          premiumStatus: false,
+          showCTA: false,
+          isPoster: false,
+          selectedCategoryId: "",
+          isHttp: isNetworkImage,
+          showLeaderPhotos: true,
+          isHOme: true,
+          isBottomsheet: true,
+          viewModel: viewm,
+          posterData: widget.posterData,
+          postType: postType,
+          coordinates: widget.posterData?.coordinates ?? widget.coordinates,
+          backgroundUrl: widget.posterData?.backgroundUrl ?? widget.backgroundUrl,
+          onImageAdded: () {
+            setState(() {});
+          },
+        );
+      }
+    } else {
+      if (postType == "CUSTOM" || postType == "FRAME") {
+        return Template_right_1(
+          imageUrl: imageUrl,
+          premiumStatus: false,
+          showCTA: false,
+          isPoster: true,
+          selectedCategoryId: "",
+          isHttp: isNetworkImage,
+          showLeaderPhotos: true,
+          isHOme: true,
+          isBottomsheet: true,
+          viewModel: viewm,
+          posterData: widget.posterData,
+          postType: postType,
+          coordinates: widget.posterData?.coordinates ?? widget.coordinates,
+          backgroundUrl: widget.posterData?.backgroundUrl ?? widget.backgroundUrl,
+          onImageAdded: () {
+            setState(() {});
+          },
+        );
+      } else {
+        return Template_right_1(
+          selectedCategoryId: "",
+          imageUrl: widget.imageUrl,
+          showCTA: false,
+          premiumStatus: false,
+          isHttp: isNetworkImage,
+          isPoster: true,
+          isHOme: true,
+          isBirthdayShare: true,
+          isBirthDay: widget.isBirthday,
+          birthdayName: widget.birthdayName,
+          birthdayPhoto: widget.birthdayPhoto,
+        );
+      }
+    }
+  }
+
   Widget shareImage(PremiumViewModel viewModel) {
     String imageUrlOrPath = widget.imageUrl;
     bool isNetworkImage = imageUrlOrPath.startsWith('https://');
@@ -93,25 +203,12 @@ class _PremiumViewState extends State<PremiumView> {
             children: [
               Padding(
                 padding: const EdgeInsets.only(left: 18, right: 18),
-                child: widget.isPoster
-                    ? Template_right_1(
-                        selectedCategoryId: "",
-                        imageUrl: widget.imageUrl,
-                        showCTA: false,
-                        premiumStatus: false,
-                        isHttp: isNetworkImage,
-                        isPoster: true,
-                        isHOme: true,
-                        isBirthdayShare: true,
-                        isBirthDay: widget.isBirthday,
-                        birthdayName: widget.birthdayName,
-                        birthdayPhoto: widget.birthdayPhoto,
-                      )
-                    : TemplateVideo(
-                        videoUrl: widget.imageUrl,
-                        premiumStatus: false,
-                        showCTA: true,
-                      ),
+                child: _getWidgetForMediaType(
+                  viewModel,
+                  context,
+                  isNetworkImage,
+                  widget.imageUrl,
+                ),
               ),
             ],
           );

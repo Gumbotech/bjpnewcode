@@ -22,6 +22,7 @@ import 'package:bjpnew/screens/template/edit_poster_button.dart';
 import 'package:bjpnew/screens/edit-profile-mvvm/edit_profile_view.dart';
 import 'package:bjpnew/utils/utils.dart';
 import 'package:bjpnew/services/download_share_image.dart';
+import 'package:bjpnew/screens/premium-screen-mvvm/phonepe_premiumview.dart';
 
 class AnimatedVideoItem extends StatefulWidget {
   final PosterData posterData;
@@ -1050,10 +1051,18 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
   }
 
   void _showPremiumPrompt() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Upgrade to Premium to share/download animated posters!'),
-        backgroundColor: Colors.orange,
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => PremiumView(
+          imageUrl: widget.posterData.url,
+          isPoster: false,
+          isTestUser: false,
+          posterData: widget.posterData,
+          postType: widget.posterData.postType,
+          coordinates: widget.posterData.coordinates,
+          backgroundUrl: widget.posterData.backgroundUrl,
+        ),
       ),
     );
   }

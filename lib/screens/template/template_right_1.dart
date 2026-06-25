@@ -394,6 +394,10 @@ class _Template_right_1State extends State<Template_right_1> {
       setShareButtonLoading(true);
 
       await viewm.conditionalButtonClick1(
+        posterData: widget.posterData,
+        postType: widget.postType,
+        coordinates: widget.coordinates,
+        backgroundUrl: widget.backgroundUrl,
         controller: _controller,
         context: context,
         imageUrl: widget.imageUrl,
@@ -2107,6 +2111,10 @@ class _Template_right_1State extends State<Template_right_1> {
                           isBirthday: widget.isBirthDay,
                           birthdayName: _nameController.text,
                           birthdayPhoto: _selectedImagePath,
+                          posterData: widget.posterData,
+                          postType: widget.postType,
+                          coordinates: widget.coordinates,
+                          backgroundUrl: widget.backgroundUrl,
                         ),
                       ),
                     );
@@ -2136,6 +2144,10 @@ class _Template_right_1State extends State<Template_right_1> {
                       context,
                       MaterialPageRoute(
                         builder: (context) => PremiumView(
+                          posterData: widget.posterData,
+                          postType: widget.postType,
+                          coordinates: widget.coordinates,
+                          backgroundUrl: widget.backgroundUrl,
                           imageUrl: widget.imageUrl,
                           isPoster: true,
                           isTestUser: false,

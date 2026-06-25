@@ -419,16 +419,16 @@ class TemplatesViewModel extends BaseViewModel {
             context,
             MaterialPageRoute(
               builder: (context) => PremiumView(
-                // issharewithphoto: false,
                 imageUrl: imageUrl,
                 isPoster: isPoster,
                 isTestUser: isTestUser,
                 isBirthday: isBirthday,
                 birthdayName: birthdayName,
                 birthdayPhoto: birthdayPhoto,
-                // coordinates: coordinates,
-                // postType: postType,
-                // backgroundUrl: backgroundUrl,
+                coordinates: coordinates,
+                postType: postType,
+                backgroundUrl: backgroundUrl,
+                posterData: posterData,
               ),
             ),
           );
@@ -521,16 +521,16 @@ class TemplatesViewModel extends BaseViewModel {
               context,
               MaterialPageRoute(
                 builder: (context) => PremiumView(
-                  // issharewithphoto: false,
                   imageUrl: imageUrl,
                   isPoster: isPoster,
                   isTestUser: isTestUser,
                   isBirthday: isBirthday,
                   birthdayName: birthdayName,
                   birthdayPhoto: birthdayPhoto,
-                  // coordinates: coordinates,
-                  // postType: postType,
-                  // backgroundUrl: backgroundUrl,
+                  coordinates: coordinates,
+                  postType: postType,
+                  backgroundUrl: backgroundUrl,
+                  posterData: posterData,
                 ),
               ),
             );

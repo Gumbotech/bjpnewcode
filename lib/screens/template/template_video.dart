@@ -1646,6 +1646,10 @@ class _Template_videoState extends State<Template_video> {
                           isBirthday: widget.isBirthDay,
                           birthdayName: _nameController.text,
                           birthdayPhoto: _selectedImagePath,
+                          posterData: widget.posterData,
+                          postType: widget.postType,
+                          coordinates: widget.coordinates,
+                          backgroundUrl: widget.backgroundUrl,
                         ),
                       ),
                     );
