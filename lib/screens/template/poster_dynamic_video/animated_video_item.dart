@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
+import 'package:bjpnew/global/customloader.dart';
 import 'package:bjpnew/global/framedata.dart';
 import 'package:bjpnew/global/posterdata.dart';
 import 'package:bjpnew/screens/home-mvvm/home_viewmodel.dart';
@@ -62,54 +63,170 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
   }
 
   Future<void> _changeUserPhoto() async {
-    showDialog(
+    showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
-        return AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(15.0),
-          ),
-          title: Stack(
+        return SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Center(
-                child: Text(
-                  'Choose One Option',
-                  style: TextStyle(color: Colors.green),
-                ),
+              const SizedBox(height: 16),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text(
+                    'Choose One Option',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontFamily: 'Work-Sans',
+                      fontWeight: FontWeight.w600,
+                      color: Colors.orange,
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  ElevatedButton(
+                    onPressed: () async {
+                      Navigator.pop(context);
+                      var changedImage =
+                          await widget.viewModel.userImageChange(context);
+                      if (changedImage != null) {
+                        await _removeBackground(changedImage);
+                        setState(() {});
+                      }
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.orange,
+                    ),
+                    child: const Text(
+                      "Change Photo",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              Align(
-                alignment: Alignment.centerRight,
-                child: IconButton(
-                  icon: const Icon(Icons.close, color: Colors.grey),
-                  onPressed: () {
-                    Navigator.pop(context);
+              const SizedBox(height: 20),
+              Padding(
+                padding: const EdgeInsets.only(left: 20, right: 20),
+                child: FutureBuilder(
+                  future: UserImage().returnListFileAddress(),
+                  builder: (BuildContext context, AsyncSnapshot snapshot) {
+                    if (snapshot.hasData && snapshot.data != null) {
+                      List<File> returnedUserAddress = snapshot.data;
+                      returnedUserAddress =
+                          returnedUserAddress.reversed.toList();
+                      return Container(
+                        height: (MediaQuery.of(context).size.height * 0.25) *
+                            snapshot.data.length,
+                        child: GridView.builder(
+                          physics: const NeverScrollableScrollPhysics(),
+                          scrollDirection: Axis.vertical,
+                          shrinkWrap: true,
+                          itemCount: snapshot.data.length,
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            crossAxisSpacing: 12,
+                            mainAxisSpacing: 12,
+                          ),
+                          itemBuilder: (BuildContext gridContext, int index) {
+                            return GestureDetector(
+                              onTap: () async {
+                                final prefs =
+                                    await SharedPreferences.getInstance();
+                                await prefs.setInt('SelectedID', index);
+                                Navigator.pop(context);
+                                setState(() {});
+                                if (context.mounted) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text('Photo Updated'),
+                                      duration: Duration(seconds: 1),
+                                    ),
+                                  );
+                                }
+                              },
+                              child: Stack(
+                                children: [
+                                  Container(
+                                    height: MediaQuery.of(context).size.height *
+                                        0.25,
+                                    width: MediaQuery.of(context).size.height *
+                                        0.25,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      border: Border.all(
+                                        color: Colors.grey,
+                                        width: 3,
+                                        strokeAlign:
+                                            BorderSide.strokeAlignOutside,
+                                      ),
+                                      borderRadius: BorderRadius.circular(15),
+                                    ),
+                                    clipBehavior: Clip.hardEdge,
+                                    child: Image.file(
+                                      returnedUserAddress[index],
+                                      fit: BoxFit.contain,
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                              0.17,
+                                      width: MediaQuery.of(context).size.width *
+                                          0.17,
+                                      alignment: Alignment.topCenter,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+                      );
+                    } else {
+                      return const SizedBox();
+                    }
                   },
                 ),
               ),
-            ],
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ElevatedButton(
-                onPressed: () async {
-                  Navigator.pop(context);
-                  var changedImage = await widget.viewModel.userImageChange(context);
-                  if (changedImage != null) {
-                    await _removeBackground(changedImage);
-                    setState(() {});
-                  }
-                },
-                child: const Text('Change User Photo'),
+              const SizedBox(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  ElevatedButton.icon(
+                    icon: const Icon(Icons.swap_horiz),
+                    label: const Text('Change User Photo'),
+                    onPressed: () async {
+                      Navigator.pop(context);
+                      var changedImage =
+                          await widget.viewModel.userImageChange(context);
+                      if (changedImage != null) {
+                        await _removeBackground(changedImage);
+                        setState(() {});
+                      }
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.orange,
+                      foregroundColor: Colors.white,
+                    ),
+                  ),
+                  ElevatedButton.icon(
+                    icon: const Icon(Icons.photo_size_select_large),
+                    label: const Text('Change User Pic Size'),
+                    onPressed: () {
+                      Navigator.pop(context);
+                      _showImageSizeBottomSheet();
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.blue,
+                      foregroundColor: Colors.white,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 10),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  _showImageSizeBottomSheet();
-                },
-                child: const Text('Change User Pic Size'),
-              ),
+              const SizedBox(height: 16),
             ],
           ),
         );
@@ -130,7 +247,8 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text('Adjust Image Size', style: TextStyle(fontSize: 18)),
+                  const Text('Adjust Image Size',
+                      style: TextStyle(fontSize: 18)),
                   const SizedBox(height: 10),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -149,7 +267,8 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
                             });
                           },
                           onChangeEnd: (newValue) {
-                            widget.viewModel.changeImageSize(newValue.clamp(-30.0, 30.0));
+                            widget.viewModel
+                                .changeImageSize(newValue.clamp(-30.0, 30.0));
                             this.setState(() {});
                           },
                         ),
@@ -359,7 +478,8 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
                             elevation: 0,
-                            backgroundColor: const Color.fromARGB(255, 231, 231, 231),
+                            backgroundColor:
+                                const Color.fromARGB(255, 231, 231, 231),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(13),
                             ),
@@ -384,7 +504,8 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
                     SizedBox(
                       height: 180,
                       child: GridView.builder(
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 3,
                           crossAxisSpacing: 3,
                           mainAxisSpacing: 2,
@@ -393,7 +514,8 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
                         itemBuilder: (BuildContext context, int index) {
                           File imagePath = File(image[index]);
                           return FutureBuilder<bool>(
-                            future: widget.viewModel.isSelectedlocator(imagePath),
+                            future:
+                                widget.viewModel.isSelectedlocator(imagePath),
                             builder: (context, snapshot) {
                               bool isSelected = snapshot.data ?? false;
                               return GestureDetector(
@@ -418,7 +540,8 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
                                       fit: BoxFit.cover,
                                     ),
                                     border: isSelected
-                                        ? Border.all(color: Colors.green, width: 3.0)
+                                        ? Border.all(
+                                            color: Colors.green, width: 3.0)
                                         : null,
                                   ),
                                   child: Stack(
@@ -529,13 +652,14 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
 
   Future<void> _handleShare() async {
     if (_isProcessing) return;
-    
+
     final prefs = await SharedPreferences.getInstance();
     final int? selectedId = prefs.getInt('SelectedID');
     if (selectedId == null) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Please upload your photo first to share.')),
+          const SnackBar(
+              content: Text('Please upload your photo first to share.')),
         );
       }
       return;
@@ -561,7 +685,8 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
             });
           }
         },
-        userController: ScreenshotController(), // Required but unused for ANIMATED
+        userController:
+            ScreenshotController(), // Required but unused for ANIMATED
         animController: _animController,
         staticController: _staticController,
         posterData: widget.posterData,
@@ -592,13 +717,14 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
 
   Future<void> _handleDownload() async {
     if (_isProcessing) return;
-    
+
     final prefs = await SharedPreferences.getInstance();
     final int? selectedId = prefs.getInt('SelectedID');
     if (selectedId == null) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Please upload your photo first to download.')),
+          const SnackBar(
+              content: Text('Please upload your photo first to download.')),
         );
       }
       return;
@@ -621,10 +747,12 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
         setState(() {
           _processingStep = 'Saving video...';
         });
-        await DownloadShareImage().saveLocalVideoToDownloads(processedVideoPath);
+        await DownloadShareImage()
+            .saveLocalVideoToDownloads(processedVideoPath);
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Video saved to Downloads successfully!')),
+            const SnackBar(
+                content: Text('Video saved to Downloads successfully!')),
           );
         }
       } else {
@@ -666,7 +794,8 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
                 onPressed: () async {
                   Navigator.pop(context);
                   if (widget.premiumStatus) {
-                    await DownloadShareImage().nonPremiumShare(imageUrl: widget.posterData.url);
+                    await DownloadShareImage()
+                        .shareVideo(widget.posterData.url);
                   } else {
                     _showPremiumPrompt();
                   }
@@ -692,7 +821,8 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
     );
   }
 
-  Widget returnUploadPhoto(TemplatesViewModel viewModel, VoidCallback onloaded) {
+  Widget returnUploadPhoto(
+      TemplatesViewModel viewModel, VoidCallback onloaded) {
     return CustomSecondaryButton(
       showIcon: false,
       leadingIcon: 'Asset/Icons/Download-Icon.svg',
@@ -706,6 +836,7 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
   }
 
   Widget returnCTA(TemplatesViewModel viewModel, VoidCallback onloaded) {
+    final bool isAnimated = widget.posterData.postType == 'ANIMATED';
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
       child: LayoutBuilder(
@@ -722,7 +853,8 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
                     child: PrimaryButton(
                       iconPath: 'Asset/Icons/Whatsapp-Icon.svg',
                       isEnabled: !_isProcessing,
-                      isLoading: _isProcessing && _processingStep.contains('Share'),
+                      isLoading:
+                          _isProcessing && _processingStep.contains('Share'),
                       onTap: () async {
                         if (widget.premiumStatus) {
                           _handleShare();
@@ -735,53 +867,55 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
                       label: "| Share With Your Photo",
                     ),
                   ),
-                  if (isWideScreen) const SizedBox(width: 2),
-                  Expanded(
-                    flex: 1,
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 10, right: 10),
-                      child: IconButton(
-                        onPressed: () async {
-                          _showDownloadShareDialog();
-                        },
-                        icon: const Icon(
-                          Icons.download,
-                          color: Colors.white,
-                          size: 25,
+                  const SizedBox(width: 6),
+                  SizedBox(
+                    width: 56,
+                    height: 48,
+                    child: ElevatedButton(
+                      onPressed: () async {
+                        _showDownloadShareDialog();
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.blue,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
                         ),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.blue,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
+                        padding: EdgeInsets.zero,
+                      ),
+                      child: const Icon(
+                        Icons.download,
+                        color: Colors.white,
+                        size: 25,
                       ),
                     ),
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
-              if (_isProcessing)
-                Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Column(
+              if (!isAnimated) ...[
+                const SizedBox(height: 12),
+                if (_isProcessing)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Column(
+                      children: [
+                        const CircularProgressIndicator(),
+                        const SizedBox(height: 4),
+                        Text(
+                          _processingStep,
+                          style: const TextStyle(
+                              fontSize: 14, fontWeight: FontWeight.bold),
+                        ),
+                      ],
+                    ),
+                  )
+                else
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      const CircularProgressIndicator(),
-                      const SizedBox(height: 4),
-                      Text(
-                        _processingStep,
-                        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
-                      ),
+                      Expanded(child: returnUploadPhoto(viewModel, onloaded)),
                     ],
                   ),
-                )
-              else
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    Expanded(child: returnUploadPhoto(viewModel, onloaded)),
-                  ],
-                ),
+              ],
             ],
           );
         },
@@ -794,14 +928,25 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
     final postType = widget.posterData.postType ?? '';
     final mediaType = widget.posterData.mediaType ?? '';
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
+    return Stack(
       children: [
-        _buildContent(postType, mediaType),
-        if (widget.isEditable) ...[
-          const SizedBox(height: 8),
-          returnCTA(widget.viewModel, () => setState(() {})),
-        ],
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _buildContent(postType, mediaType),
+            if (widget.isEditable) ...[
+              const SizedBox(height: 8),
+              returnCTA(widget.viewModel, () => setState(() {})),
+            ],
+          ],
+        ),
+        if (_isProcessing)
+          Positioned.fill(
+            child: CustomLoader(
+              message: 'Processing Video..',
+              processingStep: _processingStep,
+            ),
+          ),
       ],
     );
   }
@@ -828,7 +973,11 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
         postType: postType,
         coordinates: widget.posterData.coordinates ?? {},
         viewModel: widget.viewModel,
-        userImageBuilder: (_) => FutureBuilder<ImageProvider>(
+        posterData: widget.posterData,
+        onTextTap: () {
+          if (widget.isEditable) _showUpEditPoster();
+        },
+        userImageBuilder: (viewModel) => FutureBuilder<ImageProvider>(
           future: _getUserImageProvider(),
           builder: (context, snapshot) {
             if (snapshot.hasData) {
@@ -877,7 +1026,9 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
       );
     }
 
-    if (mediaType == 'VIDEO' || widget.posterData.url.startsWith('https://video') || widget.posterData.url.endsWith('.mp4')) {
+    if (mediaType == 'VIDEO' ||
+        widget.posterData.url.startsWith('https://video') ||
+        widget.posterData.url.endsWith('.mp4')) {
       return TemplateVideoNew(
         postId: widget.posterData.postid ?? widget.posterData.url,
         videoUrl: widget.posterData.url,

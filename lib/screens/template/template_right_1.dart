@@ -196,6 +196,9 @@ class _Template_right_1State extends State<Template_right_1> {
   }
 
   Widget _buildMediaContent() {
+    if (widget.postType != null && widget.postType != "CREATIVE") {
+      return _buildPostTypeWidget();
+    }
     if (widget.isHttp) {
       return FadeInImage.memoryNetwork(
         image: widget.imageUrl,
@@ -208,6 +211,70 @@ class _Template_right_1State extends State<Template_right_1> {
     }
 
     return Image.file(File(widget.imageUrl), fit: BoxFit.cover);
+  }
+
+  Widget _buildPostTypeWidget() {
+    if (widget.postType == "CUSTOM") {
+      return _buildNonCreativePost();
+    }
+    return _buildFrame();
+  }
+
+  Widget _buildFrame() {
+    return GestureDetector(
+      onTap: () {
+        showCustomDialog(context, viewm);
+      },
+      child: FrameWidget(
+        imageUrl: widget.imageUrl,
+        backgroundurl: widget.backgroundUrl ?? '',
+        isHttp: true,
+        postType: widget.postType ?? '',
+        viewModel: viewm,
+        userImageBuilder: (viewModel) => _builduserimage(viewModel),
+      ),
+    );
+  }
+
+  Widget _buildNonCreativePost() {
+    return PosterWidget(
+      imageUrl: widget.imageUrl,
+      isHttp: true,
+      postType: widget.postType ?? '',
+      coordinates: widget.coordinates ?? {},
+      viewModel: viewm,
+      posterData: widget.posterData,
+      userImageBuilder: (viewModel) => _builduserimage(viewModel),
+    );
+  }
+
+  Widget _builduserimage(TemplatesViewModel viewModel) {
+    return GestureDetector(
+      onTap: () async {
+        showCustomDialog(context, viewModel);
+      },
+      child: FutureBuilder(
+          future: viewModel.leaderImage(),
+          builder: (context, snapshot) {
+            return Container(
+                alignment: Alignment.bottomRight,
+                height: MediaQuery.of(context).size.height *
+                    0.2 *
+                    viewModel.imageSizeFactor,
+                width: MediaQuery.of(context).size.width *
+                    0.37 *
+                    viewModel.imageSizeFactor,
+                child: snapshot.data != null
+                    ? Image(
+                        image: (snapshot.data as Image).image,
+                        alignment: Alignment.bottomRight,
+                        fit: BoxFit.contain,
+                        width: double.infinity,
+                        height: double.infinity,
+                      )
+                    : const SizedBox());
+          }),
+    );
   }
 
   @override
@@ -426,11 +493,13 @@ class _Template_right_1State extends State<Template_right_1> {
                                       //         videoUrl: widget.imageUrl,
                                       //         premiumStatus: false,
                                       //         showCTA: false)),
-                                      if (widget.isBirthDay == null &&
+                                      if ((widget.isBirthDay == null &&
                                               widget.showLeaderPhotos != null &&
                                               widget.showLeaderPhotos! ||
                                           widget.isBirthDay == false ||
-                                          viewModel.showLeaderPhotos)
+                                          viewModel.showLeaderPhotos) &&
+                                          widget.postType != "FRAME" &&
+                                          widget.postType != "CUSTOM")
                                         Row(
                                                 children: [
                                                   Container(
@@ -722,72 +791,46 @@ class _Template_right_1State extends State<Template_right_1> {
                                         ..._buildBirthdayWidgets(),
                                     ],
                                   ),
-                                  viewModel.getSelectedWidget(
-                                      _Stripcontroller, _stripKey, bottomColor)
+                                  widget.postType != null && widget.postType != "CREATIVE"
+                                      ? const SizedBox()
+                                      : viewModel.getSelectedWidget(
+                                          _Stripcontroller, _stripKey, bottomColor)
                                 ],
                               ),
-                              Positioned(
-                                  right: (MediaQuery.of(context).size.width) *
-                                      -.015,
-                                  bottom:
-                                      viewModel.getHeightForNamePlate(context),
-                                  child: Screenshot(
-                                    controller: _userscreenshotController,
-                                    child: GestureDetector(
-                                      onTap: () async {
-                                        showCustomDialog(context, viewModel);
-                                        // var changedImage = await viewModel
-                                        //     .userImageChange(context);
-                                        // if (changedImage != null) {
-                                        //   await removeBackground(
-                                        //       changedImage, false);
-                                        //   widget.onImageAdded?.call();
-                                        // }
-                                      },
-                                      child: FutureBuilder(
-                                          future: viewModel.leaderImage(),
-                                          builder: (context, snapshot) {
-                                            //  print(snapshot.data);
-
-                                            return Container(
-                                                //  color: Colors.red,
-                                                //  padding:EdgeInsets.only(left: MediaQuery.of(context).size.width*0.076),
-                                                alignment:
-                                                    Alignment.bottomRight,
-                                                height: MediaQuery.of(context)
-                                                        .size
-                                                        .height *
-                                                    0.2 *
-                                                    viewModel.imageSizeFactor,
-                                                width: MediaQuery.of(context)
-                                                        .size
-                                                        .width *
-                                                    0.37 *
-                                                    viewModel.imageSizeFactor,
-                                                // height:
-                                                //     selectedIndexFornamePlate ==
-                                                //             2
-                                                //         ? MediaQuery.of(context)
-                                                //                 .size
-                                                //                 .height *
-                                                //             .26
-                                                //         : MediaQuery.of(context)
-                                                //                 .size
-                                                //                 .height *
-                                                //             .2,
-                                                // width:
-                                                //     selectedIndexFornamePlate ==
-                                                //             2
-                                                //         ? MediaQuery.of(context)
-                                                //                 .size
-                                                //                 .width *
-                                                //             0.34
-                                                //         : MediaQuery.of(context)
-                                                //                 .size
-                                                //                 .width *
-
-                                                //              0.37,
-                                                child: snapshot.data
+                              widget.postType != null && widget.postType != "CREATIVE"
+                                  ? const SizedBox()
+                                  : Positioned(
+                                      right:
+                                          (MediaQuery.of(context).size.width) *
+                                              -.015,
+                                      bottom: viewModel
+                                          .getHeightForNamePlate(context),
+                                      child: Screenshot(
+                                        controller: _userscreenshotController,
+                                        child: GestureDetector(
+                                          onTap: () async {
+                                            showCustomDialog(context, viewModel);
+                                          },
+                                          child: FutureBuilder(
+                                              future: viewModel.leaderImage(),
+                                              builder: (context, snapshot) {
+                                                return Container(
+                                                    alignment:
+                                                        Alignment.bottomRight,
+                                                    height: MediaQuery.of(
+                                                                    context)
+                                                                .size
+                                                                .height *
+                                                            0.2 *
+                                                            viewModel
+                                                                .imageSizeFactor,
+                                                    width: MediaQuery.of(context)
+                                                                .size
+                                                                .width *
+                                                            0.37 *
+                                                            viewModel
+                                                                .imageSizeFactor,
+                                                    child: snapshot.data
                                                 // != null ? ClipRect(
                                                 //   child: Image(
                                                 //     image:(snapshot.data as Image).image,
@@ -1097,6 +1140,9 @@ class _Template_right_1State extends State<Template_right_1> {
 
   Widget returnUploadPhoto(
       TemplatesViewModel viewModel, VoidCallback onloaded) {
+    if (widget.postType != null && widget.postType != "CREATIVE") {
+      return const SizedBox();
+    }
     return CustomSecondaryButton(
       showIcon: false,
       leadingIcon: 'Asset/Icons/Download-Icon.svg',

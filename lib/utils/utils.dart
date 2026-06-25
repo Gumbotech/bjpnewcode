@@ -55,9 +55,19 @@ class Utils {
     return _placeholder();
   }
 
+  static Color? hexToColor(String? code) {
+    if (code == null) return null;
+    // Remove leading '#' if present.
+    final cleaned = code.replaceFirst('#', '');
+    // Add FF as opacity if only RGB.
+    final hex = cleaned.length == 6 ? 'FF$cleaned' : cleaned;
+    return Color(int.parse(hex, radix: 16));
+  }
+
   Widget _placeholder() => const Center(child: Text("Tap to select an image"));
 
   static bool _isDialogShowing = false;
+
   /// Show a loading alert dialog
   static void showLoaderDialog(BuildContext context,
       {String message = "Loading..."}) {
@@ -166,8 +176,7 @@ class Utils {
     }
   }
 
-
-static  Widget cachedNetworkImage({
+  static Widget cachedNetworkImage({
     required BuildContext context,
     required String imageUrl,
     double? aspectRatio,
@@ -219,7 +228,7 @@ static  Widget cachedNetworkImage({
     );
   }
 
-  static   Widget _defaultErrorWidget(
+  static Widget _defaultErrorWidget(
       BuildContext context, String url, dynamic error) {
     return Container(
       color: Colors.grey[300],

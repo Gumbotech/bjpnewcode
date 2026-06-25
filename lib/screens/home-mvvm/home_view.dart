@@ -32,8 +32,6 @@ import 'package:bjpnew/screens/settings-mvvm/pages/mandate.dart';
 import 'package:bjpnew/screens/settings-mvvm/settings_view.dart';
 import 'package:bjpnew/screens/template/template_right_1.dart';
 import 'package:bjpnew/screens/template/template_video.dart';
-import 'package:bjpnew/screens/template/template_custom.dart';
-import 'package:bjpnew/screens/template/template_frame.dart';
 import 'package:bjpnew/screens/template/poster_dynamic_video/poster_dynamic_video_view.dart';
 import 'package:bjpnew/screens/template/poster_dynamic_video/animated_video_item.dart';
 import 'package:bjpnew/enums/media_type.dart';
@@ -1187,67 +1185,25 @@ class _HomeViewState extends State<HomeView> {
         );
       }
     } else {
-      if (postType == "CUSTOM") {
-        return TemplateCustom(
-          imageUrl: imageUrl,
-          premiumStatus: viewModel.premiumStatus,
-          showCTA: true,
-          isPoster: true,
-          selectedCategoryId: viewModel.selectedCategorypolitics,
-          isHttp: isNetworkImage,
-          showLeaderPhotos: true,
-          isHOme: true,
-          isBottomsheet: true,
-          viewModel: viewm,
-          posterData: posterData,
-          postType: postType,
-          coordinates: posterData.coordinates,
-          backgroundUrl: posterData.backgroundUrl,
-          onImageAdded: () {
-            setState(() {});
-          },
-        );
-      } else if (postType == "FRAME" || postType == "Frame") {
-        return TemplateFrame(
-          imageUrl: imageUrl,
-          premiumStatus: viewModel.premiumStatus,
-          showCTA: true,
-          isPoster: true,
-          selectedCategoryId: viewModel.selectedCategorypolitics,
-          isHttp: isNetworkImage,
-          showLeaderPhotos: true,
-          isHOme: true,
-          isBottomsheet: true,
-          viewModel: viewm,
-          posterData: posterData,
-          postType: postType,
-          coordinates: posterData.coordinates,
-          backgroundUrl: posterData.backgroundUrl,
-          onImageAdded: () {
-            setState(() {});
-          },
-        );
-      } else {
-        return Template_right_1(
-          imageUrl: imageUrl,
-          premiumStatus: viewModel.premiumStatus,
-          showCTA: true,
-          isPoster: true,
-          selectedCategoryId: viewModel.selectedCategorypolitics,
-          isHttp: isNetworkImage,
-          showLeaderPhotos: true,
-          isHOme: true,
-          isBottomsheet: true,
-          viewModel: viewm,
-          posterData: posterData,
-          postType: postType,
-          coordinates: posterData.coordinates,
-          backgroundUrl: posterData.backgroundUrl,
-          onImageAdded: () {
-            setState(() {});
-          },
-        );
-      }
+      return Template_right_1(
+        imageUrl: imageUrl,
+        premiumStatus: viewModel.premiumStatus,
+        showCTA: true,
+        isPoster: true,
+        selectedCategoryId: viewModel.selectedCategorypolitics,
+        isHttp: isNetworkImage,
+        showLeaderPhotos: true,
+        isHOme: true,
+        isBottomsheet: true,
+        viewModel: viewm,
+        posterData: posterData,
+        postType: postType,
+        coordinates: posterData.coordinates,
+        backgroundUrl: posterData.backgroundUrl,
+        onImageAdded: () {
+          setState(() {});
+        },
+      );
     }
   }
 
@@ -1263,7 +1219,7 @@ class _HomeViewState extends State<HomeView> {
       width: MediaQuery.of(context).size.width,
       child: FittedBox(
         fit: BoxFit.contain,
-        alignment: Alignment.topCenter,
+        alignment: Alignment.center,
         child: ConstrainedBox(
           constraints: BoxConstraints(
             maxWidth: MediaQuery.of(context).size.width,

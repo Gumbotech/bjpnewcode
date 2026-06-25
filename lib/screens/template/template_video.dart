@@ -585,55 +585,160 @@ class _Template_videoState extends State<Template_video> {
   }
 
   void showCustomDialog(BuildContext context, TemplatesViewModel viewModel) {
-    showDialog(
+    showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
-        return AlertDialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(15.0),
-          ),
-          title: Stack(
+        return SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Center(
-                child: Text(
-                  'Choose One Option',
-                  style: TextStyle(color: Colors.green),
-                ),
+              const SizedBox(height: 16),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text(
+                    'Choose One Option',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontFamily: 'Work-Sans',
+                      fontWeight: FontWeight.w600,
+                      color: Colors.orange,
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                  ElevatedButton(
+                    onPressed: () async {
+                      Navigator.pop(context);
+                      var changedImage = await viewModel.userImageChange(context);
+                      if (changedImage != null) {
+                        await removeBackground(changedImage, false);
+                        widget.onImageAdded?.call();
+                      }
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.orange,
+                    ),
+                    child: const Text(
+                      "Change Photo",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              Align(
-                alignment: Alignment.centerRight,
-                child: IconButton(
-                  icon: Icon(Icons.close, color: Colors.grey),
-                  onPressed: () {
-                    Navigator.pop(context);
+              const SizedBox(height: 20),
+              Padding(
+                padding: const EdgeInsets.only(left: 20, right: 20),
+                child: FutureBuilder(
+                  future: UserImage().returnListFileAddress(),
+                  builder: (BuildContext context, AsyncSnapshot snapshot) {
+                    if (snapshot.hasData && snapshot.data != null) {
+                      List<File> returnedUserAddress = snapshot.data;
+                      returnedUserAddress = returnedUserAddress.reversed.toList();
+                      return Container(
+                        height: (MediaQuery.of(context).size.height * 0.25) *
+                            snapshot.data.length,
+                        child: GridView.builder(
+                          physics: const NeverScrollableScrollPhysics(),
+                          scrollDirection: Axis.vertical,
+                          shrinkWrap: true,
+                          itemCount: snapshot.data.length,
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            crossAxisSpacing: 12,
+                            mainAxisSpacing: 12,
+                          ),
+                          itemBuilder: (BuildContext gridContext, int index) {
+                            return GestureDetector(
+                              onTap: () async {
+                                final prefs = await SharedPreferences.getInstance();
+                                await prefs.setInt('SelectedID', index);
+                                widget.onImageAdded?.call();
+                                Navigator.pop(context);
+                                if (context.mounted) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text('Photo Updated'),
+                                      duration: Duration(seconds: 1),
+                                    ),
+                                  );
+                                }
+                              },
+                              child: Stack(
+                                children: [
+                                  Container(
+                                    height: MediaQuery.of(context).size.height * 0.25,
+                                    width: MediaQuery.of(context).size.height * 0.25,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      border: Border.all(
+                                        color: Colors.grey,
+                                        width: 3,
+                                        strokeAlign: BorderSide.strokeAlignOutside,
+                                      ),
+                                      borderRadius: BorderRadius.circular(15),
+                                    ),
+                                    clipBehavior: Clip.hardEdge,
+                                    child: Image.file(
+                                      returnedUserAddress[index],
+                                      fit: BoxFit.contain,
+                                      height: MediaQuery.of(context).size.height * 0.17,
+                                      width: MediaQuery.of(context).size.width * 0.17,
+                                      alignment: Alignment.topCenter,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+                      );
+                    } else {
+                      return const SizedBox();
+                    }
                   },
                 ),
               ),
-            ],
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ElevatedButton(
-                onPressed: () async {
-                  Navigator.pop(context);
-                  var changedImage = await viewModel.userImageChange(context);
-                  if (changedImage != null) {
-                    await removeBackground(changedImage, false);
-                    widget.onImageAdded?.call();
-                  }
-                  print("Change User Photo Pressed");
-                },
-                child: Text('Change User Photo'),
+              const SizedBox(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  ElevatedButton.icon(
+                    icon: const Icon(Icons.swap_horiz),
+                    label: const Text('Change User Photo'),
+                    onPressed: () async {
+                      Navigator.pop(context);
+                      var changedImage = await viewModel.userImageChange(context);
+                      if (changedImage != null) {
+                        await removeBackground(changedImage, false);
+                        widget.onImageAdded?.call();
+                      }
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.orange,
+                      foregroundColor: Colors.white,
+                    ),
+                  ),
+                  ElevatedButton.icon(
+                    icon: const Icon(Icons.photo_size_select_large),
+                    label: const Text('Change User Pic Size'),
+                    onPressed: () {
+                      Navigator.pop(context);
+                      _showImageSizeBottomSheet(context, viewModel);
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.blue,
+                      foregroundColor: Colors.white,
+                    ),
+                  ),
+                ],
               ),
-              SizedBox(height: 10),
-              ElevatedButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                  _showImageSizeBottomSheet(context, viewModel);
-                },
-                child: Text('Change User Pic Size'),
-              ),
+              const SizedBox(height: 16),
             ],
           ),
         );

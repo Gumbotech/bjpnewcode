@@ -88,7 +88,9 @@ class PosterDynamicVideoView extends StackedView<PosterDynamicVideoViewModel> {
                 ),
 
               // LAYER 1: Background Video / Image fallback
-              if (poster.url.isNotEmpty && (poster.url.endsWith('.mp4') || poster.url.startsWith('https://video')))
+              if (poster.url.isNotEmpty &&
+                  (poster.url.endsWith('.mp4') ||
+                      poster.url.startsWith('https://video')))
                 SmartVideoPlayer(
                   key: ValueKey('${poster.postid} '),
                   videoUrl: poster.url,
@@ -169,7 +171,7 @@ class PosterDynamicVideoView extends StackedView<PosterDynamicVideoViewModel> {
     final boxWidth =
         ((coords.bottomRightX ?? 0) - (coords.topLeftX ?? 0)) * scaleX;
     final bool shouldWrap = element.style?.textFlow == 'VERTICAL';
-    
+
     // The actual widget content (Image or Text)
     final content = _buildElementContent(
       context,
@@ -467,5 +469,6 @@ class PosterDynamicVideoView extends StackedView<PosterDynamicVideoViewModel> {
 
   @override
   void onViewModelReady(PosterDynamicVideoViewModel viewModel) =>
-      viewModel.initialize(posterData.postid ?? posterData.url, posterData, templatesViewModel);
+      viewModel.initialize(
+          posterData.postid ?? posterData.url, posterData, templatesViewModel);
 }

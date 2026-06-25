@@ -1,22 +1,30 @@
+import 'package:bjpnew/global/threeDText.dart';
+import 'package:bjpnew/screens/home-mvvm/home_viewmodel.dart';
 import 'package:bjpnew/screens/template/templates_viewModel.dart';
 import 'package:bjpnew/utils/utils.dart';
+import 'package:bjpnew/widgets/shaped_image_widget.dart';
 import 'package:flutter/material.dart';
- 
 
 class PosterWidget extends StatelessWidget {
   final String imageUrl;
   final bool isHttp;
   final String postType;
+  final String? userName;
+  final PosterData? posterData;
   final Map<String, dynamic> coordinates;
   final TemplatesViewModel viewModel;
   final Widget Function(TemplatesViewModel) userImageBuilder;
+  final VoidCallback? onTextTap;
 
   const PosterWidget({
     required this.imageUrl,
     required this.isHttp,
     required this.postType,
+    this.userName,
     required this.coordinates,
     required this.viewModel,
+    this.posterData,
+    this.onTextTap,
     required this.userImageBuilder,
     Key? key,
   }) : super(key: key);
@@ -30,9 +38,11 @@ class PosterWidget extends StatelessWidget {
       );
     }
 
+    final profilePicElement = posterData?.elements?['profilePicBox'];
+    final selectedShape = profilePicElement?.shape ?? ElementShape.defaultShape;
+
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Get poster dimensions from coordinates
         final posterSize = coordinates['posterSize'] ?? {};
         final posterWidth =
             (posterSize['bottomRightX'] as num?)?.toDouble() ?? 1051.0;
@@ -40,31 +50,81 @@ class PosterWidget extends StatelessWidget {
             (posterSize['bottomRightY'] as num?)?.toDouble() ?? 601.0;
         final aspectRatio = posterWidth / posterHeight;
 
-        // Calculate image dimensions while maintaining aspect ratio
         final maxWidth = constraints.maxWidth;
         final imageWidth = maxWidth;
         final imageHeight = imageWidth / aspectRatio;
 
-        // Get name box dimensions
-        final nameBox = coordinates['nameBox'] ?? {};
+        final Map<String, dynamic> nameBox = coordinates['nameBox'] ?? {};
         final nameBoxHeight =
             ((nameBox['bottomRightY'] as num?)?.toDouble() ?? 270.0) -
                 ((nameBox['topLeftY'] as num?)?.toDouble() ?? 222.0);
 
-        // Calculate optimal font size based on name box height (70% of height)
         final baseFontSize = nameBoxHeight * 0.7 * (imageHeight / posterHeight);
 
-        // Adjust for device text scaling
         final textScalingFactor =
             MediaQuery.of(context).textScaleFactor.clamp(0.85, 1.15);
         final scaledFontSize = baseFontSize * textScalingFactor;
+
+        final nameBoxStyle = coordinates['nameBoxStyle'] ?? {};
+        final bool shouldWrap = nameBoxStyle['textFlow'] == 'VERTICAL';
+        final int maxLines = (nameBoxStyle['maxLines'] as num?)?.toInt() ?? 1;
+        final fontColorHex = (nameBoxStyle['fontColor'] as String?);
+        final borderColorHex = (nameBoxStyle['borderColor'] as String?);
+
+        final textColor = Utils.hexToColor(fontColorHex) ?? Colors.black;
+        final borderColor = Utils.hexToColor(borderColorHex) ?? Colors.white;
+
+        Widget textContent;
+        if (shouldWrap) {
+          textContent = Align(
+            alignment: Alignment.topCenter,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.topCenter,
+              child: GestureDetector(
+                onTap: onTextTap,
+                child: SizedBox(
+                  width: imageWidth *
+                      (((nameBox['bottomRightX'] ?? 0) -
+                              (nameBox['topLeftX'] ?? 0)) /
+                          posterWidth),
+                  child: ThreeDTextWidget(
+                    text: userName ?? viewModel.userDetails[0],
+                    depthOffset: 2,
+                    maxLines: maxLines,
+                    fontSize: scaledFontSize * 1.5,
+                    textColor: textColor,
+                    borderColor: borderColor,
+                    textAlign: TextAlign.center,
+                    shadowColor: Colors.grey,
+                  ),
+                ),
+              ),
+            ),
+          );
+        } else {
+          textContent = Align(
+            alignment: const Alignment(-0.05, 0),
+            child: GestureDetector(
+              onTap: onTextTap,
+              child: ThreeDTextWidget(
+                text: userName ?? viewModel.userDetails[0],
+                depthOffset: 2,
+                maxLines: 1,
+                fontSize: scaledFontSize * 1.5,
+                textColor: textColor,
+                borderColor: borderColor,
+                shadowColor: Colors.grey,
+              ),
+            ),
+          );
+        }
 
         return SizedBox(
           width: imageWidth,
           height: imageHeight,
           child: Stack(
             children: [
-              // Background poster image
               Image.network(
                 imageUrl,
                 width: imageWidth,
@@ -72,71 +132,28 @@ class PosterWidget extends StatelessWidget {
                 fit: BoxFit.cover,
               ),
 
-              // Profile picture overlay
               _buildPositionedOverlay(
                 coordinates['profilePicBox'] ?? {},
                 posterWidth,
                 posterHeight,
                 imageWidth,
                 imageHeight,
-                child: userImageBuilder(viewModel),
+                child: ShapedImageWidget(
+                  shape: selectedShape,
+                  fit: BoxFit.cover,
+                  child: userImageBuilder(viewModel),
+                ),
               ),
 
-              _buildPositionedOverlay(
+              _buildPositionedOverlayText(
                 nameBox,
                 posterWidth,
                 posterHeight,
                 imageWidth,
                 imageHeight,
-                child: Align(
-                  alignment: const Alignment(-0.3, 0), // Center of left half
-                  child: Text(
-                    viewModel.userDetails[0],
-                    style: TextStyle(
-                      fontSize: scaledFontSize * 1.5,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.visible,
-                  ),
-                ),
+                shrinkToFit: shouldWrap,
+                child: textContent,
               ),
-
-              // Name text overlay - Fixed version
-              // _buildPositionedOverlay(
-              //   nameBox,
-              //   posterWidth,
-              //   posterHeight,
-              //   imageWidth,
-              //   imageHeight,
-              //   child: Container(
-              //     alignment: Alignment.bottomCenter,
-              //     margin: EdgeInsets.only(top: 10.0),
-              //     child: SizedBox(
-              //       width: ((nameBox['bottomRightX'] as num?)?.toDouble() ??
-              //               972.0) -
-              //           ((nameBox['topLeftX'] as num?)?.toDouble() ?? 568.0) *
-              //               (imageWidth / posterWidth),
-              //       child: SizedBox(
-              //         // fit: BoxFit.fitWidth,
-              //         // alignment: Alignment.centerLeft,
-              //         child: Center(
-              //           child: Text(
-              //             viewModel.userDetails[0],
-              //             style: TextStyle(
-              //               fontSize: scaledFontSize,
-              //               fontWeight: FontWeight.bold,
-              //               color: Colors.black,
-              //             ),
-              //             maxLines: 1,
-              //             overflow: TextOverflow.visible,
-              //           ),
-              //         ),
-              //       ),
-              //     ),
-              //   ),
-              // ),
             ],
           ),
         );
@@ -145,7 +162,7 @@ class PosterWidget extends StatelessWidget {
   }
 
   Widget _buildPositionedOverlay(
-      Map coords,
+      Map<String, dynamic> coords,
       double referenceWidth,
       double referenceHeight,
       double imageWidth,
@@ -156,11 +173,9 @@ class PosterWidget extends StatelessWidget {
     final right = (coords['bottomRightX'] as num?)?.toDouble() ?? left + 100.0;
     final bottom = (coords['bottomRightY'] as num?)?.toDouble() ?? top + 100.0;
 
-    // Calculate scaling factors
     final scaleX = imageWidth / referenceWidth;
     final scaleY = imageHeight / referenceHeight;
 
-    // Calculate position and size
     final scaledLeft = left * scaleX;
     final scaledTop = top * scaleY;
     final scaledWidth = (right - left) * scaleX;
@@ -172,6 +187,51 @@ class PosterWidget extends StatelessWidget {
       width: scaledWidth,
       height: scaledHeight,
       child: child,
+    );
+  }
+
+  Widget _buildPositionedOverlayText(
+    Map<String, dynamic> coords,
+    double referenceWidth,
+    double referenceHeight,
+    double imageWidth,
+    double imageHeight, {
+    required Widget child,
+    bool shrinkToFit = false,
+  }) {
+    final left = (coords['topLeftX'] as num?)?.toDouble() ?? 0.0;
+    final top = (coords['topLeftY'] as num?)?.toDouble() ?? 0.0;
+    final right = (coords['bottomRightX'] as num?)?.toDouble() ?? 0.0;
+    final bottom = (coords['bottomRightY'] as num?)?.toDouble() ?? 0.0;
+
+    final scaleX = imageWidth / referenceWidth;
+    final scaleY = imageHeight / referenceHeight;
+
+    final scaledLeft = left * scaleX;
+    final scaledTop = top * scaleY;
+    final boxWidth = (right - left) * scaleX;
+    final centerX = scaledLeft + boxWidth / 2;
+
+    if (shrinkToFit) {
+      return Positioned(
+        left: scaledLeft,
+        top: scaledTop,
+        width: boxWidth,
+        child: child,
+      );
+    }
+
+    return Positioned(
+      left: 0,
+      right: imageWidth - centerX * 2,
+      top: scaledTop,
+      child: Transform.translate(
+        offset: const Offset(-0.5, -0.5),
+        child: Align(
+          alignment: Alignment.center,
+          child: child,
+        ),
+      ),
     );
   }
 }
