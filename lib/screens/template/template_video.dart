@@ -18,6 +18,7 @@ import 'package:bjpnew/screens/nameplate/first_name_design.dart';
 import 'package:bjpnew/screens/nameplate/fourthNameplate.dart';
 import 'package:bjpnew/screens/nameplate/secondnameplate.dart';
 import 'package:bjpnew/screens/nameplate/thirdnameplate.dart';
+import 'package:bjpnew/screens/nameplate/fifth_name_plate.dart';
 import 'package:bjpnew/screens/profile-mvvm/profile_viewmodel.dart';
 import 'package:bjpnew/global/framedata.dart';
 import 'package:bjpnew/global/posterdata.dart';
@@ -271,25 +272,34 @@ class _Template_videoState extends State<Template_video> {
 
   void _handleShare(categoryName) async {
     try {
+      bool isVideo = (widget.imageUrl.startsWith('https://video') ||
+          widget.imageUrl.toLowerCase().endsWith('.mp4'));
+
       setShareButtonLoading(true);
-      setLoading(true);
-      setProcessingStep("Downloading video...");
+      if (isVideo) {
+        setLoading(true);
+        setProcessingStep("Preparing video...");
+      }
 
       await viewm.conditionalButtonClick1(
-        controller: _Stripcontroller,
+        controller: !isVideo ? _controller : _Stripcontroller,
         context: context,
         imageUrl: widget.imageUrl,
         isTestUser: false,
         premiumStatus: widget.premiumStatus,
-        isPoster: false,
+        isPoster: !isVideo,
         setLoading: setLoading,
         userController: _userscreenshotController,
         isBirthday: widget.isBirthDay,
         birthdayPhoto: _selectedImagePath,
         birthdayName: _nameController.text,
+        coordinates: widget.coordinates,
+        postType: widget.postType,
+        posterData: widget.posterData,
+        backgroundUrl: widget.backgroundUrl,
         onProcessingStep: (step) {
           setProcessingStep(step);
-          if (!_isLoading) {
+          if (!_isLoading && isVideo) {
             setLoading(true);
           }
         },
@@ -319,6 +329,61 @@ class _Template_videoState extends State<Template_video> {
     }
   }
 
+  Widget getSelectedTemplate(TemplatesViewModel viewModel) {
+    if (widget.isBirthDay != null && widget.isBirthDay!) {
+      return SizedBox();
+    }
+    switch (viewModel.selectedIndex) {
+      case 0:
+        return FirstNamePlate(viewModel: viewModel, fontfamily: viewModel.selectedFontFamily);
+      case 1:
+        return Secondnameplate(viewModel: viewModel, fontfamily: viewModel.selectedFontFamily);
+      case 2:
+        return ThirdNamePlate(viewModel: viewModel, color: bottomColor, fontfamily: viewModel.selectedFontFamily);
+      case 3:
+        return FourthNamePlate(viewModel: viewModel, isfourth: true, fontfamily: viewModel.selectedFontFamily);
+      case 4:
+        return FifthNamePlate(
+          viewModel: viewModel,
+          logo: 'Asset/Political Logos/BJP-Logo.png',
+          color: viewModel.getPartyColor(),
+          fontfamily: viewModel.selectedFontFamily,
+        );
+      default:
+        return ThirdNamePlate(viewModel: viewModel, fontfamily: viewModel.selectedFontFamily);
+    }
+  }
+
+  Widget getUserImageByNamePlateWrapper(TemplatesViewModel viewModel) {
+    return Positioned(
+      right: 0,
+      bottom: viewModel.getHeightForNamePlate(context),
+      child: Screenshot(
+        controller: _userscreenshotController,
+        child: GestureDetector(
+          onTap: () async {
+            showCustomDialog(context, viewModel, _rebuildUI);
+          },
+          child: FutureBuilder(
+            future: viewModel.leaderImage(),
+            builder: (context, snapshot) {
+              return Container(
+                alignment: Alignment.bottomRight,
+                height: MediaQuery.of(context).size.height *
+                    0.2 *
+                    viewModel.imageSizeFactor,
+                width: MediaQuery.of(context).size.width *
+                    0.37 *
+                    viewModel.imageSizeFactor,
+                child: snapshot.data,
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget politicalTemplate_id_left1(
       TemplatesViewModel viewModel, VoidCallback onloaded) {
     log("Video URL: " + widget.imageUrl);
@@ -341,97 +406,73 @@ class _Template_videoState extends State<Template_video> {
                 child: Stack(
                   alignment: Alignment.bottomCenter,
                   children: [
-                    Column(
-                      children: [
-                        Stack(
-                          children: [
-                            ClipRRect(
-                              clipBehavior: Clip.hardEdge,
-                              child: _buildMediaContent(),
-                            ),
-                            if (widget.isBirthDay == null &&
-                                    widget.showLeaderPhotos != null &&
-                                    widget.showLeaderPhotos! ||
-                                widget.isBirthDay == false ||
-                                viewModel.showLeaderPhotos)
-                              Row(
-                                children: [
-                                  Container(
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(top: 5),
-                                      child: ConstrainedBox(
-                                        constraints: BoxConstraints(
-                                          maxHeight: MediaQuery.of(context).size.height * 0.08,
-                                          maxWidth: MediaQuery.of(context).size.width,
-                                        ),
-                                        child: (firstImage != null &&
-                                                (widget.isBirthDay == null ||
-                                                    widget.isBirthDay == false) &&
-                                                viewModel.showLeaderPhotos)
-                                            ? ListView(
-                                                scrollDirection: Axis.horizontal,
-                                                shrinkWrap: true,
-                                                children: [
-                                                  Padding(
-                                                    padding: const EdgeInsets.symmetric(horizontal: 5),
-                                                    child: CircleAvatar(
-                                                      radius: 25,
-                                                      backgroundImage: FileImage(File(firstImage)),
-                                                    ),
-                                                  ),
-                                                  if (remainingImages != null)
-                                                    ...remainingImages.map((imageUrl) {
-                                                      return Padding(
-                                                        padding: const EdgeInsets.symmetric(horizontal: 5),
-                                                        child: CircleAvatar(
-                                                          radius: 20,
-                                                          backgroundImage: FileImage(File(imageUrl)),
-                                                        ),
-                                                      );
-                                                    }).toList(),
-                                                ],
-                                              )
-                                            : SizedBox(),
-                                      ),
-                                    ),
-                                  ),
-                                  ],
+                    ClipRRect(
+                      clipBehavior: Clip.hardEdge,
+                      child: _buildMediaContent(),
+                    ),
+                    if (widget.isBirthDay == null &&
+                            widget.showLeaderPhotos != null &&
+                            widget.showLeaderPhotos! ||
+                        widget.isBirthDay == false ||
+                        viewModel.showLeaderPhotos)
+                      Row(
+                        children: [
+                          Container(
+                            child: Padding(
+                              padding: const EdgeInsets.only(top: 5),
+                              child: ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  maxHeight: MediaQuery.of(context).size.height * 0.08,
+                                  maxWidth: MediaQuery.of(context).size.width,
+                                ),
+                                child: (firstImage != null &&
+                                        (widget.isBirthDay == null ||
+                                            widget.isBirthDay == false) &&
+                                        viewModel.showLeaderPhotos)
+                                    ? ListView(
+                                        scrollDirection: Axis.horizontal,
+                                        shrinkWrap: true,
+                                        children: [
+                                          Padding(
+                                            padding: const EdgeInsets.symmetric(horizontal: 5),
+                                            child: CircleAvatar(
+                                              radius: 25,
+                                              backgroundImage: FileImage(File(firstImage)),
+                                            ),
+                                          ),
+                                          if (remainingImages != null)
+                                            ...remainingImages.map((imageUrl) {
+                                              return Padding(
+                                                padding: const EdgeInsets.symmetric(horizontal: 5),
+                                                child: CircleAvatar(
+                                                  radius: 20,
+                                                  backgroundImage: FileImage(File(imageUrl)),
+                                                ),
+                                              );
+                                            }).toList(),
+                                        ],
+                                      )
+                                    : SizedBox(),
                               ),
-                            if (widget.isBirthDay != null && widget.isBirthDay!)
-                              ..._buildBirthdayWidgets(),
+                            ),
+                          ),
+                        ],
+                      ),
+                    if (widget.isBirthDay != null && widget.isBirthDay!)
+                      ..._buildBirthdayWidgets(),
+                    Screenshot(
+                      controller: _Stripcontroller,
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 200),
+                        child: Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            getSelectedTemplate(viewModel),
+                            getUserImageByNamePlateWrapper(viewModel),
                           ],
                         ),
-                        viewModel.getSelectedWidget(
-                            _Stripcontroller, _stripKey, bottomColor)
-                      ],
-                    ),
-                    Positioned(
-                      right: (MediaQuery.of(context).size.width) * -.015,
-                      bottom: viewModel.getHeightForNamePlate(context),
-                      child: Screenshot(
-                        controller: _userscreenshotController,
-                        child: GestureDetector(
-                          onTap: () async {
-                            showCustomDialog(context, viewModel);
-                          },
-                          child: FutureBuilder(
-                            future: viewModel.leaderImage(),
-                            builder: (context, snapshot) {
-                              return Container(
-                                alignment: Alignment.bottomRight,
-                                height: MediaQuery.of(context).size.height *
-                                    0.2 *
-                                    viewModel.imageSizeFactor,
-                                width: MediaQuery.of(context).size.width *
-                                    0.37 *
-                                    viewModel.imageSizeFactor,
-                                child: snapshot.data,
-                              );
-                            },
-                          ),
-                        ),
                       ),
-                    )
+                    ),
                   ],
                 ),
               ),
@@ -584,7 +625,7 @@ class _Template_videoState extends State<Template_video> {
     ];
   }
 
-  void showCustomDialog(BuildContext context, TemplatesViewModel viewModel) {
+  void showCustomDialog(BuildContext context, TemplatesViewModel viewModel, VoidCallback onloaded) {
     showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
@@ -615,6 +656,7 @@ class _Template_videoState extends State<Template_video> {
                       if (changedImage != null) {
                         await removeBackground(changedImage, false);
                         widget.onImageAdded?.call();
+                        onloaded();
                       }
                     },
                     style: ElevatedButton.styleFrom(
@@ -659,6 +701,7 @@ class _Template_videoState extends State<Template_video> {
                                 final prefs = await SharedPreferences.getInstance();
                                 await prefs.setInt('SelectedID', index);
                                 widget.onImageAdded?.call();
+                                onloaded();
                                 Navigator.pop(context);
                                 if (context.mounted) {
                                   ScaffoldMessenger.of(context).showSnackBar(
@@ -717,6 +760,7 @@ class _Template_videoState extends State<Template_video> {
                       if (changedImage != null) {
                         await removeBackground(changedImage, false);
                         widget.onImageAdded?.call();
+                        onloaded();
                       }
                     },
                     style: ElevatedButton.styleFrom(
@@ -729,7 +773,7 @@ class _Template_videoState extends State<Template_video> {
                     label: const Text('Change User Pic Size'),
                     onPressed: () {
                       Navigator.pop(context);
-                      _showImageSizeBottomSheet(context, viewModel);
+                      _showImageSizeBottomSheet(context, viewModel, onloaded);
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.blue,
@@ -819,10 +863,10 @@ class _Template_videoState extends State<Template_video> {
       TemplatesViewModel viewModel, VoidCallback onloaded) async {
     showModalBottomSheet(
         context: context,
-        builder: (BuildContext context) {
+        builder: (BuildContext sheetContext) {
           return Container(
-            width: MediaQuery.of(context).size.width,
-            height: MediaQuery.of(context).size.height * 0.35,
+            width: MediaQuery.of(sheetContext).size.width,
+            height: MediaQuery.of(sheetContext).size.height * 0.35,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
@@ -832,19 +876,20 @@ class _Template_videoState extends State<Template_video> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     EditButtons(
-                        width: MediaQuery.of(context).size.width * 0.5,
+                        width: MediaQuery.of(sheetContext).size.width * 0.5,
                         onTap: () async {
+                          Navigator.pop(sheetContext);
                           _showUploadLogoDialog(
                               context, image, viewModel, onloaded);
-                          Navigator.pop(context);
                         },
                         text: 'Add More Leader Photo'),
                     SizedBox(
                       width: 10,
                     ),
                     EditButtons(
-                        width: MediaQuery.of(context).size.width * 0.4,
+                        width: MediaQuery.of(sheetContext).size.width * 0.4,
                         onTap: () async {
+                          Navigator.pop(sheetContext);
                           Navigator.push(
                             context,
                             MaterialPageRoute(
@@ -867,21 +912,20 @@ class _Template_videoState extends State<Template_video> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     EditButtons(
-                        width: MediaQuery.of(context).size.width * 0.5,
+                        width: MediaQuery.of(sheetContext).size.width * 0.5,
                         onTap: () {
+                          Navigator.pop(sheetContext);
                           _showNamePlateDesigns(context, viewModel, onloaded);
-                          Navigator.pop(context);
                         },
                         text: 'Change Name Plate'),
                     SizedBox(
                       width: 10,
                     ),
                     EditButtons(
-                        width: MediaQuery.of(context).size.width * 0.4,
+                        width: MediaQuery.of(sheetContext).size.width * 0.4,
                         onTap: () async {
-                          Navigator.pop(context);
-                          await profileImageGrid(context, profileViewModel);
-                          widget.onImageAdded!.call();
+                          Navigator.pop(sheetContext);
+                          await profileImageGrid(context, profileViewModel, onloaded);
                         },
                         text: 'Change Your Photo')
                   ],
@@ -894,21 +938,20 @@ class _Template_videoState extends State<Template_video> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     EditButtons(
-                        width: MediaQuery.of(context).size.width * 0.4,
+                        width: MediaQuery.of(sheetContext).size.width * 0.4,
                         onTap: () async {
+                          Navigator.pop(sheetContext);
                           _showFontTypeDesigns(context, viewModel, onloaded);
-                          Navigator.pop(context);
                         },
                         text: 'Change Font Type'),
                     SizedBox(
                       width: 10,
                     ),
                     EditButtons(
-                        width: MediaQuery.of(context).size.width * 0.4,
+                        width: MediaQuery.of(sheetContext).size.width * 0.4,
                         onTap: () async {
-                          Navigator.pop(context);
-                          _showImageSizeBottomSheet(context, viewModel);
-                          widget.onImageAdded!.call();
+                          Navigator.pop(sheetContext);
+                          _showImageSizeBottomSheet(context, viewModel, onloaded);
                         },
                         text: 'Change Image size')
                   ],
@@ -917,11 +960,12 @@ class _Template_videoState extends State<Template_video> {
                   height: 20,
                 ),
                 EditButtons(
-                    width: MediaQuery.of(context).size.width * 0.4,
+                    width: MediaQuery.of(sheetContext).size.width * 0.4,
                     onTap: () async {
-                      Navigator.pop(context);
+                      Navigator.pop(sheetContext);
                       showfontsize(context, viewModel);
-                      widget.onImageAdded!.call();
+                      widget.onImageAdded?.call();
+                      onloaded();
                     },
                     text: 'Change Font size')
               ],
@@ -965,6 +1009,8 @@ class _Template_videoState extends State<Template_video> {
                     onChanged: (newFont) {
                       if (newFont != null) {
                         viewModel.updateFontFamily(newFont);
+                        widget.onImageAdded?.call();
+                        onloaded();
                         Navigator.pop(context);
                       }
                     },
@@ -977,7 +1023,7 @@ class _Template_videoState extends State<Template_video> {
   }
 
   Future<void> profileImageGrid(
-      BuildContext context, ProfileViewModel profileViewModel) async {
+      BuildContext context, ProfileViewModel profileViewModel, VoidCallback onloaded) async {
     showModalBottomSheet(
       context: context,
       builder: (BuildContext context) {
@@ -1004,7 +1050,8 @@ class _Template_videoState extends State<Template_video> {
                     ElevatedButton(
                       onPressed: () async {
                         await profileViewModel.userImageChange(context);
-                        widget.onImageAdded!.call();
+                        widget.onImageAdded?.call();
+                        onloaded();
                         Navigator.pop(context);
                       },
                       style: ElevatedButton.styleFrom(
@@ -1050,7 +1097,8 @@ class _Template_videoState extends State<Template_video> {
                             return GestureDetector(
                               onTap: () {
                                 profileViewModel.prefs.setInt('SelectedID', index);
-                                widget.onImageAdded!.call();
+                                widget.onImageAdded?.call();
+                                onloaded();
                                 Navigator.pop(context);
                                 ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                                   content: Text('Photo Updated'),
@@ -1318,7 +1366,8 @@ class _Template_videoState extends State<Template_video> {
                     return GestureDetector(
                       onTap: () {
                         viewModel.selectIndex(index);
-                        widget.onImageAdded!.call();
+                        widget.onImageAdded?.call();
+                        onloaded();
                         Navigator.pop(context);
                       },
                       child: Container(
@@ -1369,7 +1418,7 @@ class _Template_videoState extends State<Template_video> {
   }
 
   void _showImageSizeBottomSheet(
-      BuildContext context, TemplatesViewModel viewModel) {
+      BuildContext context, TemplatesViewModel viewModel, VoidCallback onloaded) {
     double initialSliderValue = (viewModel.imageSizeFactor - 1.0) * 100;
     showModalBottomSheet(
         context: context,
@@ -1400,8 +1449,10 @@ class _Template_videoState extends State<Template_video> {
                                 initialSliderValue = newValue;
                               });
                             },
-                            onChangeEnd: (newValue) {
-                              viewModel.changeImageSize(newValue.clamp(-30.0, 30.0));
+                            onChangeEnd: (newValue) async {
+                              await viewModel.changeImageSize(newValue.clamp(-30.0, 30.0));
+                              widget.onImageAdded?.call();
+                              onloaded();
                             },
                           ),
                         ),
@@ -1501,9 +1552,9 @@ class _Template_videoState extends State<Template_video> {
     );
   }
 
-  void showContactUsDialog(BuildContext context, TemplatesViewModel viewModel) {
+  void showContactUsDialog(BuildContext parentContext, TemplatesViewModel viewModel) {
     showDialog(
-      context: context,
+      context: parentContext,
       builder: (BuildContext context) {
         return AlertDialog(
           content: Column(
@@ -1514,50 +1565,29 @@ class _Template_videoState extends State<Template_video> {
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
               SizedBox(height: 30),
-              ElevatedButton.icon(
-                icon: Icon(Icons.share),
-                label: Text('Share Without Photo'),
-                onPressed: () async {
-                  if (widget.premiumStatus) {
-                    setLoading(true);
-                    final videoProcessor = VideoProcessorService();
-                    bool isCentered = viewModel.showLeaderPhotos == false &&
-                        viewModel.isVideoCategory &&
-                        viewModel.selectedNormalIndexVideo == 0;
-
-                    final processedVideoPath =
-                        await videoProcessor.processVideoWithOverlay(
-                      videoUrl: widget.imageUrl,
-                      uiController: _Stripcontroller,
-                      userPhotoController: _userscreenshotController,
-                      isCenteredImage: isCentered,
-                      onProgress: () {
-                        setLoading(true);
+              widget.isBirthDay == true
+                  ? SizedBox()
+                  : ElevatedButton.icon(
+                      icon: Icon(Icons.share),
+                      label: Text('Share Without Photo'),
+                      onPressed: () async {
+                        Navigator.pop(context);
+                        if (widget.isBirthDay != null) {
+                          if (_selectedImagePath == null &&
+                              _nameController.text.isEmpty) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                  content: Text(
+                                      'Add Birthday Photo and Enter name')),
+                            );
+                            return;
+                          }
+                        }
+                        await DownloadShareImage()
+                            .shareWithoutPhoto(imageUrl: widget.imageUrl);
                       },
-                      onProcessingStep: (step) {
-                        viewModel.notifyListeners();
-                        setLoading(true);
-                      },
-                    );
-                    setLoading(false);
-                    await DownloadShareImage().saveLocalVideoToDownloads(processedVideoPath);
-                  } else {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => PremiumView(
-                          imageUrl: widget.imageUrl,
-                          isPoster: false,
-                          isTestUser: false,
-                          isBirthday: widget.isBirthDay,
-                          birthdayName: _nameController.text,
-                          birthdayPhoto: _selectedImagePath,
-                        ),
-                      ),
-                    );
-                  }
-                },
-              ),
+                    ),
+              const SizedBox(height: 10),
               ElevatedButton.icon(
                 icon: Icon(Icons.download),
                 label: Text('Download Poster/Video'),
@@ -1566,44 +1596,52 @@ class _Template_videoState extends State<Template_video> {
                   if (widget.isBirthDay != null) {
                     if (_selectedImagePath == null &&
                         _nameController.text.isEmpty) {
-                      ScaffoldMessenger.of(context).showSnackBar(
+                      ScaffoldMessenger.of(parentContext).showSnackBar(
                         SnackBar(
                             content: Text('Add Birthday Photo and Enter name')),
                       );
-                      Navigator.pop(context);
+                      return;
                     }
                   }
 
                   if (widget.premiumStatus) {
-                    setLoading(true);
-                    final videoProcessor = VideoProcessorService();
-                    bool isCentered = viewModel.showLeaderPhotos == false &&
-                        viewModel.isVideoCategory &&
-                        viewModel.selectedNormalIndexVideo == 0;
+                    bool isVideo =
+                        widget.imageUrl.startsWith('https://video') ||
+                            widget.imageUrl.toLowerCase().endsWith('.mp4');
 
-                    final processedVideoPath =
-                        await videoProcessor.processVideoWithOverlay(
-                      videoUrl: widget.imageUrl,
-                      uiController: _Stripcontroller,
-                      userPhotoController: _userscreenshotController,
-                      isCenteredImage: isCentered,
-                      onProgress: () {
-                        setLoading(true);
-                      },
-                      onProcessingStep: (step) {
-                        viewModel.notifyListeners();
-                        setLoading(true);
-                      },
-                    );
-                    setLoading(false);
-                    await DownloadShareImage().saveLocalVideoToDownloads(processedVideoPath);
+                    if (isVideo) {
+                      setLoading(true);
+                      try {
+                        File? file = await viewModel.generateVideoPoster(
+                          url: widget.imageUrl,
+                          currController: _Stripcontroller,
+                          context: parentContext,
+                        );
+                        var processedVideoPath = file?.path ?? '';
+                        setLoading(false);
+
+                        await DownloadShareImage()
+                            .saveLocalVideoToDownloads(processedVideoPath);
+                      } catch (e) {
+                        setLoading(false);
+                        ScaffoldMessenger.of(parentContext).showSnackBar(
+                          SnackBar(
+                              content: Text(
+                                  'Error saving video. Please try again.')),
+                        );
+                      }
+                    } else {
+                      await DownloadShareImage(controller: _controller)
+                          .downloadPremiumScreenshot();
+                    }
                   } else {
                     Navigator.push(
-                      context,
+                      parentContext,
                       MaterialPageRoute(
                         builder: (context) => PremiumView(
                           imageUrl: widget.imageUrl,
-                          isPoster: false,
+                          isPoster: !(widget.imageUrl.startsWith('https://video') ||
+                              widget.imageUrl.toLowerCase().endsWith('.mp4')),
                           isTestUser: false,
                           isBirthday: widget.isBirthDay,
                           birthdayName: _nameController.text,

@@ -31,7 +31,7 @@ class UserImage {
       return newCroppedImage;
     } catch (e) {
       print(e);
-      throw e;
+      return null;
     }
   }
 

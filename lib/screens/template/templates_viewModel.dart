@@ -389,11 +389,14 @@ class TemplatesViewModel extends BaseViewModel {
     required ScreenshotController userController,
     ScreenshotController? animController,
     ScreenshotController? staticController,
-    PosterData? posterData,
-    Function(String)? onProcessingStep,
     bool? isBirthday,
     String? birthdayPhoto,
     String? birthdayName,
+    String? postType,
+    String? backgroundUrl,
+    Function(String)? onProcessingStep,
+    Map<String, dynamic>? coordinates,
+    PosterData? posterData,
   }) async {
     int? selectedID = await SharedPreferences.getInstance()
         .then((prefs) => prefs.getInt('SelectedID'));
@@ -437,10 +440,6 @@ class TemplatesViewModel extends BaseViewModel {
             // Make sure loading indicator is visible
             setLoading(true);
 
-            // Check if we should use Android optimized processor
-            final shouldUseOptimizedProcessor =
-                await _shouldUseAndroidOptimizedProcessor();
-
             bool isAnimated = posterData != null && posterData.postType == "ANIMATED";
             String processedVideoPath;
 
@@ -452,44 +451,13 @@ class TemplatesViewModel extends BaseViewModel {
                 animController: animController,
               );
               processedVideoPath = result?.path ?? '';
-            } else if (shouldUseOptimizedProcessor) {
-              // Use Android 11 optimized processor
-              onProcessingStep?.call("Initializing optimized processing...");
-
-              final optimizedProcessor = AndroidOptimizedVideoProcessor();
-              processedVideoPath =
-                  await optimizedProcessor.processVideoOptimized(
-                videoUrl: imageUrl,
-                uiController: controller,
-                userPhotoController: userController,
-                isCenteredImage: isCentered,
-                onProcessingStep: (step) {
-                  onProcessingStep?.call(step);
-                  setLoading(true);
-                },
-                timeout:
-                    Duration(minutes: 4), // Extended timeout for Android 11
-              );
             } else {
-              // Use standard video processor with overlay-aware caching
-              final videoProcessor = locator<VideoProcessorService>();
-
-              // No need to clear entire cache - the overlay-aware system will handle it
-              // Only clear cache for this specific video if needed
-              // await videoProcessor.clearCacheForVideo(imageUrl);
-              processedVideoPath = await videoProcessor.processVideoWithOverlay(
-                videoUrl: imageUrl,
-                uiController: controller,
-                userPhotoController: userController,
-                isCenteredImage: isCentered,
-                onProgress: () {
-                  setLoading(true);
-                },
-                onProcessingStep: (step) {
-                  onProcessingStep?.call(step);
-                  setLoading(true);
-                },
+              File? file = await generateVideoPoster(
+                url: imageUrl,
+                currController: controller,
+                context: context,
               );
+              processedVideoPath = file?.path ?? '';
             }
 
             // Final processing step message
@@ -666,6 +634,35 @@ class TemplatesViewModel extends BaseViewModel {
         onSessionStarted: null,
         animatedElementBytes: animBytes,
         animConfig: animConfig,
+      );
+    } catch (e, stackTrace) {
+      debugPrint("Generation Error: $e");
+      debugPrintStack(stackTrace: stackTrace);
+      rethrow;
+    }
+  }
+
+  Future<File?> generateVideoPoster({
+    required String url,
+    required ScreenshotController currController,
+    required BuildContext context,
+  }) async {
+    try {
+      Uint8List contactBytes = await currController.capture() ??
+          base64Decode(
+              "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7");
+
+      final cachedFile = await DefaultCacheManager().getFileFromCache(url);
+      final String path = cachedFile?.file.path ??
+          (await DefaultCacheManager().getSingleFile(url)).path;
+
+      final videoGenerationService = locator<VideoGenerationService>();
+      return await videoGenerationService.composeVideo(
+        videoPath: path,
+        contactStripBytes: contactBytes,
+        onSessionStarted: null,
+        contactHeight: 10,
+        screenWidth: MediaQuery.of(context).size.width,
       );
     } catch (e, stackTrace) {
       debugPrint("Generation Error: $e");
