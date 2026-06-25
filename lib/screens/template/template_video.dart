@@ -395,14 +395,7 @@ class _Template_videoState extends State<Template_video> {
                                       ),
                                     ),
                                   ),
-                                  Spacer(),
-                                  if (widget.isBirthDay == null ||
-                                      widget.isBirthDay == false)
-                                    CircleAvatar(
-                                      radius: 25,
-                                      backgroundImage: viewModel.getPartyLogoProvider(),
-                                    ),
-                                ],
+                                  ],
                               ),
                             if (widget.isBirthDay != null && widget.isBirthDay!)
                               ..._buildBirthdayWidgets(),

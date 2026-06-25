@@ -178,14 +178,35 @@ class _TemplateFrameState extends State<TemplateFrame> {
     setState(() {});
   }
 
-  Widget _buildMediaContent() {
+  Widget _buildMediaContent(TemplatesViewModel viewModel) {
     return FrameWidget(
       imageUrl: widget.imageUrl,
       backgroundurl: widget.backgroundUrl ?? '',
       isHttp: true,
       postType: widget.postType ?? '',
-      viewModel: widget.viewModel ?? TemplatesViewModel(),
-      userImageBuilder: (viewModel) => const SizedBox(),
+      viewModel: viewModel,
+      userImageBuilder: (viewModel) {
+        return GestureDetector(
+          onTap: () {
+            showCustomDialog(context, viewModel);
+          },
+          child: FutureBuilder(
+            future: viewModel.leaderImage(),
+            builder: (context, snapshot) {
+              return Container(
+                alignment: Alignment.bottomRight,
+                height: MediaQuery.of(context).size.height *
+                    0.2 *
+                    viewModel.imageSizeFactor,
+                width: MediaQuery.of(context).size.width *
+                    0.37 *
+                    viewModel.imageSizeFactor,
+                child: snapshot.data,
+              );
+            },
+          ),
+        );
+      },
     );
   }
 
@@ -318,10 +339,6 @@ class _TemplateFrameState extends State<TemplateFrame> {
   Widget politicalTemplate_id_left1(
       TemplatesViewModel viewModel, VoidCallback onloaded) {
     log("Frame URL: " + widget.imageUrl);
-    List<dynamic> imageData = viewModel.imageData;
-    String? firstImage = imageData.isNotEmpty ? imageData.first : null;
-    List<dynamic>? remainingImages =
-        imageData.length > 1 ? imageData.sublist(1) : null;
 
     return Column(
       children: [
@@ -337,104 +354,12 @@ class _TemplateFrameState extends State<TemplateFrame> {
                 child: Stack(
                   alignment: Alignment.bottomCenter,
                   children: [
-                    Column(
-                      children: [
-                        Stack(
-                          children: [
-                            ClipRRect(
-                              clipBehavior: Clip.hardEdge,
-                              child: _buildMediaContent(),
-                            ),
-                            if (widget.isBirthDay == null &&
-                                    widget.showLeaderPhotos != null &&
-                                    widget.showLeaderPhotos! ||
-                                widget.isBirthDay == false ||
-                                viewModel.showLeaderPhotos)
-                              Row(
-                                children: [
-                                  Container(
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(top: 5),
-                                      child: ConstrainedBox(
-                                        constraints: BoxConstraints(
-                                          maxHeight: MediaQuery.of(context).size.height * 0.08,
-                                          maxWidth: MediaQuery.of(context).size.width,
-                                        ),
-                                        child: (firstImage != null &&
-                                                (widget.isBirthDay == null ||
-                                                    widget.isBirthDay == false) &&
-                                                viewModel.showLeaderPhotos)
-                                            ? ListView(
-                                                scrollDirection: Axis.horizontal,
-                                                shrinkWrap: true,
-                                                children: [
-                                                  Padding(
-                                                    padding: const EdgeInsets.symmetric(horizontal: 5),
-                                                    child: CircleAvatar(
-                                                      radius: 25,
-                                                      backgroundImage: FileImage(File(firstImage)),
-                                                    ),
-                                                  ),
-                                                  if (remainingImages != null)
-                                                    ...remainingImages.map((imageUrl) {
-                                                      return Padding(
-                                                        padding: const EdgeInsets.symmetric(horizontal: 5),
-                                                        child: CircleAvatar(
-                                                          radius: 20,
-                                                          backgroundImage: FileImage(File(imageUrl)),
-                                                        ),
-                                                      );
-                                                    }).toList(),
-                                                ],
-                                              )
-                                            : SizedBox(),
-                                      ),
-                                    ),
-                                  ),
-                                  Spacer(),
-                                  if (widget.isBirthDay == null ||
-                                      widget.isBirthDay == false)
-                                    CircleAvatar(
-                                      radius: 25,
-                                      backgroundImage: viewModel.getPartyLogoProvider(),
-                                    ),
-                                ],
-                              ),
-                            if (widget.isBirthDay != null && widget.isBirthDay!)
-                              ..._buildBirthdayWidgets(),
-                          ],
-                        ),
-                        viewModel.getSelectedWidget(
-                            _Stripcontroller, _stripKey, bottomColor)
-                      ],
+                    ClipRRect(
+                      clipBehavior: Clip.hardEdge,
+                      child: _buildMediaContent(viewModel),
                     ),
-                    Positioned(
-                      right: (MediaQuery.of(context).size.width) * -.015,
-                      bottom: viewModel.getHeightForNamePlate(context),
-                      child: Screenshot(
-                        controller: _userscreenshotController,
-                        child: GestureDetector(
-                          onTap: () async {
-                            showCustomDialog(context, viewModel);
-                          },
-                          child: FutureBuilder(
-                            future: viewModel.leaderImage(),
-                            builder: (context, snapshot) {
-                              return Container(
-                                alignment: Alignment.bottomRight,
-                                height: MediaQuery.of(context).size.height *
-                                    0.2 *
-                                    viewModel.imageSizeFactor,
-                                width: MediaQuery.of(context).size.width *
-                                    0.37 *
-                                    viewModel.imageSizeFactor,
-                                child: snapshot.data,
-                              );
-                            },
-                          ),
-                        ),
-                      ),
-                    )
+                    if (widget.isBirthDay != null && widget.isBirthDay!)
+                      ..._buildBirthdayWidgets(),
                   ],
                 ),
               ),

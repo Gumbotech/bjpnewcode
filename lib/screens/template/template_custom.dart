@@ -185,7 +185,27 @@ class _TemplateCustomState extends State<TemplateCustom> {
       postType: widget.postType ?? '',
       coordinates: widget.coordinates ?? {},
       viewModel: widget.viewModel ?? TemplatesViewModel(),
-      userImageBuilder: (viewModel) => const SizedBox(),
+      userImageBuilder: (viewModel) {
+        return GestureDetector(
+          onTap: () {
+            showCustomDialog(context, viewModel);
+          },
+          child: FutureBuilder(
+            future: viewModel.leaderImage(),
+            builder: (context, snapshot) {
+              if (snapshot.hasData && snapshot.data is Image) {
+                return Image(
+                  image: (snapshot.data as Image).image,
+                  fit: BoxFit.cover,
+                  width: double.infinity,
+                  height: double.infinity,
+                );
+              }
+              return const SizedBox();
+            },
+          ),
+        );
+      },
     );
   }
 
@@ -391,50 +411,45 @@ class _TemplateCustomState extends State<TemplateCustom> {
                                       ),
                                     ),
                                   ),
-                                  Spacer(),
-                                  if (widget.isBirthDay == null ||
-                                      widget.isBirthDay == false)
-                                    CircleAvatar(
-                                      radius: 25,
-                                      backgroundImage: viewModel.getPartyLogoProvider(),
-                                    ),
-                                ],
+                                  ],
                               ),
                             if (widget.isBirthDay != null && widget.isBirthDay!)
                               ..._buildBirthdayWidgets(),
                           ],
                         ),
-                        viewModel.getSelectedWidget(
-                            _Stripcontroller, _stripKey, bottomColor)
+                        if (widget.postType != "CUSTOM")
+                          viewModel.getSelectedWidget(
+                              _Stripcontroller, _stripKey, bottomColor)
                       ],
                     ),
-                    Positioned(
-                      right: (MediaQuery.of(context).size.width) * -.015,
-                      bottom: viewModel.getHeightForNamePlate(context),
-                      child: Screenshot(
-                        controller: _userscreenshotController,
-                        child: GestureDetector(
-                          onTap: () async {
-                            showCustomDialog(context, viewModel);
-                          },
-                          child: FutureBuilder(
-                            future: viewModel.leaderImage(),
-                            builder: (context, snapshot) {
-                              return Container(
-                                alignment: Alignment.bottomRight,
-                                height: MediaQuery.of(context).size.height *
-                                    0.2 *
-                                    viewModel.imageSizeFactor,
-                                width: MediaQuery.of(context).size.width *
-                                    0.37 *
-                                    viewModel.imageSizeFactor,
-                                child: snapshot.data,
-                              );
+                    if (widget.postType != "CUSTOM")
+                      Positioned(
+                        right: (MediaQuery.of(context).size.width) * -.015,
+                        bottom: viewModel.getHeightForNamePlate(context),
+                        child: Screenshot(
+                          controller: _userscreenshotController,
+                          child: GestureDetector(
+                            onTap: () async {
+                              showCustomDialog(context, viewModel);
                             },
+                            child: FutureBuilder(
+                              future: viewModel.leaderImage(),
+                              builder: (context, snapshot) {
+                                return Container(
+                                  alignment: Alignment.bottomRight,
+                                  height: MediaQuery.of(context).size.height *
+                                      0.2 *
+                                      viewModel.imageSizeFactor,
+                                  width: MediaQuery.of(context).size.width *
+                                      0.37 *
+                                      viewModel.imageSizeFactor,
+                                  child: snapshot.data,
+                                );
+                              },
+                            ),
                           ),
                         ),
-                      ),
-                    )
+                      )
                   ],
                 ),
               ),

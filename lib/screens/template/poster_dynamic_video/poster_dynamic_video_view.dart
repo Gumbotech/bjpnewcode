@@ -370,7 +370,13 @@ class PosterDynamicVideoView extends StackedView<PosterDynamicVideoViewModel> {
     // 3. Click Handling
     return editable
         ? GestureDetector(
-            onTap: () => viewModel.onElementTapped(key, element, context),
+            onTap: () {
+              if (key == 'profilePicBox' && onImageTap != null) {
+                onImageTap!();
+              } else {
+                viewModel.onElementTapped(key, element, context);
+              }
+            },
             behavior: HitTestBehavior.opaque,
             child: content,
           )
