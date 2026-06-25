@@ -185,7 +185,7 @@ class PosterDynamicVideoViewModel extends ReactiveViewModel {
     if (position == null) return 16.0;
     final h = (position.bottomRightY ?? 270) - (position.topLeftY ?? 222);
     final scaleFactor = MediaQuery.of(context).textScaleFactor.clamp(0.85, 1.15);
-    return h * 0.7 * (renderedHeight / posterHeight) * scaleFactor;
+    return h * 1 * (renderedHeight / posterHeight) * scaleFactor;
   }
 
   Color? _hexToColor(String? hexString) {

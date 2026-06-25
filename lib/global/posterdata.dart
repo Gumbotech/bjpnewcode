@@ -59,7 +59,7 @@ class PosterWidget extends StatelessWidget {
             ((nameBox['bottomRightY'] as num?)?.toDouble() ?? 270.0) -
                 ((nameBox['topLeftY'] as num?)?.toDouble() ?? 222.0);
 
-        final baseFontSize = nameBoxHeight * 0.7 * (imageHeight / posterHeight);
+        final baseFontSize = nameBoxHeight * 1 * (imageHeight / posterHeight);
 
         final textScalingFactor =
             MediaQuery.of(context).textScaleFactor.clamp(0.85, 1.15);
@@ -104,7 +104,7 @@ class PosterWidget extends StatelessWidget {
           );
         } else {
           textContent = Align(
-            alignment: const Alignment(-0.05, 0),
+            // alignment: const Alignment(-0.05, 0),
             child: GestureDetector(
               onTap: onTextTap,
               child: ThreeDTextWidget(

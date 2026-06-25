@@ -341,8 +341,10 @@ class _Template_videoState extends State<Template_video> {
       case 2:
         return ThirdNamePlate(viewModel: viewModel, color: bottomColor, fontfamily: viewModel.selectedFontFamily);
       case 3:
-        return FourthNamePlate(viewModel: viewModel, isfourth: true, fontfamily: viewModel.selectedFontFamily);
+        return FourthNamePlate(viewModel: viewModel, isfourth: false, fontfamily: viewModel.selectedFontFamily);
       case 4:
+        return FourthNamePlate(viewModel: viewModel, isfourth: true, fontfamily: viewModel.selectedFontFamily);
+      case 5:
         return FifthNamePlate(
           viewModel: viewModel,
           logo: 'Asset/Political Logos/BJP-Logo.png',
