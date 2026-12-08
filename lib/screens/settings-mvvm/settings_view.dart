@@ -1,10 +1,11 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:bjpnew/global/custom_toast.dart';
 import 'package:bjpnew/screens/home-mvvm/home_view.dart';
 import 'package:bjpnew/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:lottie/lottie.dart';
+import 'package:bjpnew/widgets/status_animation_widget.dart';
 import 'package:bjpnew/global/bjp_card.dart';
 import 'package:bjpnew/global/primary_button.dart';
 import 'package:bjpnew/route/route.gr.dart';
@@ -141,10 +142,7 @@ class _SettingsViewState extends State<SettingsView> {
             ),
             child: Row(
               children: [
-                SvgPicture.asset(
-                  'Asset/SVG/PremiumCrown.svg',
-                  height: 64,
-                ),
+                const Icon(LucideIcons.crown, size: 28, color: Colors.amber),
                 SizedBox(
                   width: 12,
                 ),
@@ -216,10 +214,7 @@ class _SettingsViewState extends State<SettingsView> {
                   content: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      LottieBuilder.asset(
-                        'Asset/Lottie/alert.json',
-                        height: 84,
-                      ),
+                      const AppStatusIcon.alert(size: 72),
                       SizedBox(
                         height: 24,
                       ),
@@ -303,10 +298,7 @@ class _SettingsViewState extends State<SettingsView> {
                   content: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      LottieBuilder.asset(
-                        'Asset/Lottie/alert.json',
-                        height: 84,
-                      ),
+                      const AppStatusIcon.alert(size: 72),
                       SizedBox(
                         height: 24,
                       ),
@@ -389,10 +381,7 @@ class _SettingsViewState extends State<SettingsView> {
                   content: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      LottieBuilder.asset(
-                        'Asset/Lottie/alert.json',
-                        height: 84,
-                      ),
+                      const AppStatusIcon.alert(size: 72),
                       SizedBox(
                         height: 24,
                       ),
@@ -480,7 +469,7 @@ class _SettingsViewState extends State<SettingsView> {
                     SizedBox(
                       width: 150,
                       height: 150,
-                      child: Lottie.asset('Asset/Lottie/success-lottie.json'),
+                      child: const AppStatusIcon.success(size: 72),
                     ),
                     Text('ऑटोपे कैंसिल कर दिया गया है',
                         textAlign: TextAlign.center,

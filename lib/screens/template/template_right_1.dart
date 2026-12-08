@@ -943,7 +943,7 @@ class _Template_right_1State extends State<Template_right_1> {
                 border: Border.all(color: Colors.grey),
                 image: DecorationImage(
                   // image: _selectedImagePath == null
-                  //     ? AssetImage('Asset/SVG/ImagePlaceholder.svg')
+                  //     ? AssetImage('Asset/Images/db_birthday_card.jpeg')
                   //         as ImageProvider
                   //     : FileImage(File(_selectedImagePath!)),
                   image: Utils().loadImageP(_selectedImagePath),
@@ -1149,7 +1149,7 @@ class _Template_right_1State extends State<Template_right_1> {
     }
     return CustomSecondaryButton(
       showIcon: false,
-      leadingIcon: 'Asset/Icons/Download-Icon.svg',
+      leadingIcon: 'download',
       bgcolor: Colors.grey,
       onPressed: () async {
         _showUpEditPoster(context, viewModel, onloaded);
@@ -1994,7 +1994,7 @@ class _Template_right_1State extends State<Template_right_1> {
                   Expanded(
                     flex: 3,
                     child: PrimaryButton(
-                      iconPath: 'Asset/Icons/Whatsapp-Icon.svg',
+                      iconPath: 'Asset/Icons/db_whatsapp_share.svg',
                       isEnabled: true,
                       isLoading: _isShareButtonLoading,
                       onTap: () async {

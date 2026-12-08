@@ -4,7 +4,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:bjpnew/const/platformsdetails.dart';
 import 'package:flutter/material.dart';
 import 'package:bjpnew/screens/premium-screen-mvvm/payment.dart';
-import 'package:bjpnew/screens/premium-screen-mvvm/premium_paymentLive.dart';
 import 'package:bjpnew/screens/upi-mvvm/upi-viewModel.dart';
 import 'package:bjpnew/services/phonePe.dart';
 import 'package:shared_preferences/shared_preferences.dart';

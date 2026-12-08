@@ -157,7 +157,7 @@ class _YourFriendsBdayViewRemoteState extends State<YourFriendsBdayViewRemote>
           padding: const EdgeInsets.fromLTRB(14, 0, 14, 12),
           child: CustomSecondaryButton(
             showIcon: false,
-            leadingIcon: 'Asset/Icons/Download-Icon.svg',
+            leadingIcon: 'download',
             bgcolor: Colors.grey,
             onPressed: () {
               if (widget.passSeeMoreUserData != null) {
@@ -173,7 +173,7 @@ class _YourFriendsBdayViewRemoteState extends State<YourFriendsBdayViewRemote>
     );
   }
 
-  List localBirthday = ['Asset/Images/ss.jpeg'];
+  List localBirthday = ['Asset/Images/db_birthday_card.jpeg'];
   void _showTodayBirthdayPopup(List<Birthday> todayBirthdays, {String? title}) {
     final List<ScreenshotController> controllers = List.generate(
       todayBirthdays.length,
@@ -310,7 +310,7 @@ class _YourFriendsBdayViewRemoteState extends State<YourFriendsBdayViewRemote>
             //             SizedBox(
             //               height: 40,
             //               child: PrimaryButton(
-            //                 iconPath: 'Asset/Icons/Whatsapp-Icon.svg',
+            //                 iconPath: 'Asset/Icons/db_whatsapp_share.svg',
             //                 isEnabled: true,
             //                 isLoading: false,
             //                 onTap: () async {
@@ -578,7 +578,7 @@ class _YourFriendsBdayViewRemoteState extends State<YourFriendsBdayViewRemote>
         }
       }
     }
-    return const AssetImage('Asset/SVG/ImagePlaceholder.svg');
+    return const AssetImage('Asset/Images/db_birthday_card.jpeg');
   }
 
   Widget loadImage(String? imagePath) {

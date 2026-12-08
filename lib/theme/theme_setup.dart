@@ -1,10 +1,13 @@
+// DesignBoxConsulting (bjpnewcode)
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:hexcolor/hexcolor.dart';
 
 List<ThemeData> getThemes() {
   return [
     ThemeData(
         useMaterial3: true,
+        textTheme: GoogleFonts.poppinsTextTheme(),
         colorScheme: ColorScheme(
             brightness: Brightness.light,
             //background colors
@@ -32,6 +35,7 @@ List<ThemeData> getThemes() {
             shadow: HexColor('#000000'))),
     ThemeData(
         useMaterial3: true,
+        textTheme: GoogleFonts.poppinsTextTheme(ThemeData.dark().textTheme),
         colorScheme: ColorScheme.fromSeed(
             seedColor: HexColor("#F97D09"), brightness: Brightness.dark)),
   ];

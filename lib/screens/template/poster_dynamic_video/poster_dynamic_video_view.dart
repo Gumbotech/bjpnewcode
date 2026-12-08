@@ -402,7 +402,7 @@ class PosterDynamicVideoView extends StackedView<PosterDynamicVideoViewModel> {
             );
           }
           return ShapedImageWidget(
-            image: const AssetImage('Asset/Images/RemoveBackground.jpg'),
+            image: const AssetImage('Asset/Images/db_remove_bg.jpg'),
             fit: BoxFit.cover,
             shape: shape ?? ElementShape.defaultShape,
           );

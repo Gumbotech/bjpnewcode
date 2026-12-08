@@ -14,7 +14,7 @@ import 'package:http/http.dart' as http;
 class CreatePosterViewModel extends BaseViewModel {
   //  String? selectedImagePath;
   List<String> localImages = [];
-  // List<String> localBirthday = ['Asset/Images/birthday.jpeg'];
+  // List<String> localBirthday = ['Asset/Images/db_birthday_card.jpeg'];
   List<String> localBirthday = [];
   List<String> reversedImageData = [];
   List<String> reversedBirthDay = [];

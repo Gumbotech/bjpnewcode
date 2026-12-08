@@ -190,7 +190,7 @@ class FirstNamePlate extends StatelessWidget {
                       child: Row(
                       children: [
                         Image.asset(
-                          'Asset/Icons/fb.png',
+                          'Asset/Icons/db_social_fb.png',
                           height: 15,
                           width: 15,
                         ),
@@ -211,7 +211,7 @@ class FirstNamePlate extends StatelessWidget {
                       child: Row(
                       children: [
                         Image.asset(
-                          'Asset/Icons/in.png',
+                          'Asset/Icons/db_social_in.png',
                           height: 15,
                           width: 15,
                         ),
@@ -230,7 +230,7 @@ class FirstNamePlate extends StatelessWidget {
                       child: Row(
                       children: [
                         Image.asset(
-                          'Asset/Icons/Twitter X.png',
+                          'Asset/Icons/db_social_x.png',
                           height: 15,
                           width: 15,
                         ),

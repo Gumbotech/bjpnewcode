@@ -347,7 +347,7 @@ class _Template_videoState extends State<Template_video> {
       case 5:
         return FifthNamePlate(
           viewModel: viewModel,
-          logo: 'Asset/Political Logos/BJP-Logo.png',
+          logo: 'Asset/Political Logos/db_bjp_logo.png',
           color: viewModel.getPartyColor(),
           fontfamily: viewModel.selectedFontFamily,
         );
@@ -851,7 +851,7 @@ class _Template_videoState extends State<Template_video> {
       TemplatesViewModel viewModel, VoidCallback onloaded) {
     return CustomSecondaryButton(
       showIcon: false,
-      leadingIcon: 'Asset/Icons/Download-Icon.svg',
+      leadingIcon: 'download',
       bgcolor: Colors.grey,
       onPressed: () async {
         _showUpEditPoster(context, viewModel, onloaded);
@@ -1487,7 +1487,7 @@ class _Template_videoState extends State<Template_video> {
                   Expanded(
                     flex: 3,
                     child: PrimaryButton(
-                      iconPath: 'Asset/Icons/Whatsapp-Icon.svg',
+                      iconPath: 'Asset/Icons/db_whatsapp_share.svg',
                       isEnabled: true,
                       isLoading: _isShareButtonLoading,
                       onTap: () async {

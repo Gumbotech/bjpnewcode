@@ -60,7 +60,7 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
     } catch (e) {
       debugPrint('AnimatedVideoItem: Error loading user image: $e');
     }
-    return const AssetImage('Asset/Images/RemoveBackground.jpg');
+    return const AssetImage('Asset/Images/db_remove_bg.jpg');
   }
 
   Future<void> _changeUserPhoto() async {
@@ -826,7 +826,7 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
       TemplatesViewModel viewModel, VoidCallback onloaded) {
     return CustomSecondaryButton(
       showIcon: false,
-      leadingIcon: 'Asset/Icons/Download-Icon.svg',
+      leadingIcon: 'download',
       bgcolor: Colors.grey,
       onPressed: () async {
         _showUpEditPoster();
@@ -852,7 +852,7 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
                   Expanded(
                     flex: 3,
                     child: PrimaryButton(
-                      iconPath: 'Asset/Icons/Whatsapp-Icon.svg',
+                      iconPath: 'Asset/Icons/db_whatsapp_share.svg',
                       isEnabled: !_isProcessing,
                       isLoading:
                           _isProcessing && _processingStep.contains('Share'),

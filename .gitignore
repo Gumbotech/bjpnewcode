@@ -55,6 +55,7 @@ android/local.properties
 android/key.properties
 *.keystore
 *.jks
+*.pem
 .env*
 
 # IDE - Personal settings (Keep launch.json if you want to share debug configs)
@@ -92,3 +93,8 @@ android/.settings/
 android/app/.cxx/
 android/build/
 android/.gradle/
+
+# Local IDE & crash logs
+.history/
+hs_err_pid*.log
+flutter_*.log

@@ -1,3 +1,4 @@
+import 'package:bjpnew/widgets/status_animation_widget.dart';
  import 'package:flutter/material.dart';
 
 class CustomLoader extends StatelessWidget {
@@ -69,7 +70,7 @@ class CustomLoader extends StatelessWidget {
                           ),
                         ),
                       ),
-               Image.asset('Asset/Lottie/loadergif.gif'),
+               const AppStatusIcon.processing(size: 48),
      
                     // Processing step text (if available)
                     

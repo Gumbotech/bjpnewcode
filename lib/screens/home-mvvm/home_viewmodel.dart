@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'dart:convert';
 import 'dart:developer';
 
@@ -11,7 +12,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:in_app_update/in_app_update.dart';
-import 'package:lottie/lottie.dart';
+import 'package:bjpnew/widgets/status_animation_widget.dart';
 import 'package:path/path.dart';
 import 'package:bjpnew/global/primary_button.dart';
 import 'package:bjpnew/locator/app.locator.dart';
@@ -450,8 +451,7 @@ class HomeViewModel extends BaseViewModel implements Initialisable {
     notifyListeners();
 
     try {
-      // await saveSanghPolimart(); // Save sangh as Polimart before fetching data
-
+      
       final result = await fetchPostersFromApi(
         categoryId,
         cursor: loadMore ? _nextCursor : null,
@@ -637,7 +637,7 @@ class HomeViewModel extends BaseViewModel implements Initialisable {
   }
 
   Future<void> shareOnWhatsapp() async {
-    String imageUrl = "Asset/Logo/Poster-App-Logo.png";
+    String imageUrl = "Asset/Logo/db_app_logo.png";
 
     // Call the nonPremiumShare method with the image URL
     await DownloadShareImage().nonPremiumShare(imageUrl: imageUrl);
@@ -823,14 +823,8 @@ class HomeViewModel extends BaseViewModel implements Initialisable {
                 children: [
                   Stack(
                     children: [
-                      LottieBuilder.asset(
-                        'Asset/Lottie/birthdayAnim.json',
-                        height: 250,
-                      ),
-                      LottieBuilder.asset(
-                        'Asset/Lottie/confetti.json',
-                        height: 250,
-                      ),
+                      const AppStatusIcon.celebration(size: 96),
+                      const SizedBox.shrink(),
                     ],
                   ),
                   Text(
@@ -938,10 +932,7 @@ class HomeViewModel extends BaseViewModel implements Initialisable {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    LottieBuilder.asset(
-                      'Asset/Lottie/alert.json',
-                      height: 84,
-                    ),
+                    const AppStatusIcon.alert(size: 72),
                     SizedBox(
                       height: 12,
                     ),
@@ -1103,17 +1094,10 @@ class HomeViewModel extends BaseViewModel implements Initialisable {
                   child: Container(
                     alignment: Alignment.topRight,
                     width: MediaQuery.of(context).size.width,
-                    child: SvgPicture.asset(
-                      'Asset/Icons/cross.svg',
-                      height: 36,
-                    ),
+                    child: const Icon(LucideIcons.x, size: 26, color: Colors.black54),
                   ),
                 ),
-                LottieBuilder.asset(
-                  'Asset/Lottie/PlayStore-rating.json',
-                  height: 64,
-                  repeat: false,
-                ),
+                const AppStatusIcon.rating(size: 64),
                 SizedBox(
                   height: 24,
                 ),

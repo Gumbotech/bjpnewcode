@@ -1,0 +1,84 @@
+{
+    "project_info":  {
+                         "project_number":  "1006460606645",
+                         "project_id":  "bjp-poster-92c44",
+                         "storage_bucket":  "bjp-poster-92c44.appspot.com"
+                     },
+    "client":  [
+                   {
+                       "client_info":  {
+                                           "mobilesdk_app_id":  "1:1006460606645:android:edc068c02475a865ee06fc",
+                                           "android_client_info":  {
+                                                                       "package_name":  "com.postersforb.BB"
+                                                                   }
+                                       },
+                       "oauth_client":  [
+                                            {
+                                                "client_id":  "1006460606645-5gav483eus8k8skrjon3dc39sdidot4u.apps.googleusercontent.com",
+                                                "client_type":  1,
+                                                "android_info":  {
+                                                                     "package_name":  "com.postersforb.BB",
+                                                                     "certificate_hash":  "0961a2913a9b26812ca528193ea89dc318563df2"
+                                                                 }
+                                            },
+                                            {
+                                                "client_id":  "1006460606645-sui0m3916324tpg7mi5k4ki6a1jg1tts.apps.googleusercontent.com",
+                                                "client_type":  1,
+                                                "android_info":  {
+                                                                     "package_name":  "com.postersforb.BB",
+                                                                     "certificate_hash":  "a71b82ed654aa4a18d5caa8c923fe4df0a9a2f98"
+                                                                 }
+                                            },
+                                            {
+                                                "client_id":  "1006460606645-4nb3i3vuk2okuns77pcq8ft3p3j5bbe9.apps.googleusercontent.com",
+                                                "client_type":  3
+                                            }
+                                        ],
+                       "api_key":  [
+                                       {
+                                           "current_key":  "AIzaSyCON6ivo19WVWDuosmFpEq2w32bIgakSdo"
+                                       }
+                                   ],
+                       "services":  {
+                                        "appinvite_service":  {
+                                                                  "other_platform_oauth_client":  [
+                                                                                                      {
+                                                                                                          "client_id":  "1006460606645-3hup012nv2cej32ad859bf20anvbeq7j.apps.googleusercontent.com",
+                                                                                                          "client_type":  3
+                                                                                                      }
+                                                                                                  ]
+                                                              }
+                                    }
+                   },
+                   {
+                       "client_info":  {
+                                           "mobilesdk_app_id":  "1:1006460606645:android:2cdf44bd77b95433ee06fc",
+                                           "android_client_info":  {
+                                                                       "package_name":  "com.postersforb.BB"
+                                                                   }
+                                       },
+                       "oauth_client":  [
+                                            {
+                                                "client_id":  "1006460606645-4nb3i3vuk2okuns77pcq8ft3p3j5bbe9.apps.googleusercontent.com",
+                                                "client_type":  3
+                                            }
+                                        ],
+                       "api_key":  [
+                                       {
+                                           "current_key":  "AIzaSyCON6ivo19WVWDuosmFpEq2w32bIgakSdo"
+                                       }
+                                   ],
+                       "services":  {
+                                        "appinvite_service":  {
+                                                                  "other_platform_oauth_client":  [
+                                                                                                      {
+                                                                                                          "client_id":  "1006460606645-3hup012nv2cej32ad859bf20anvbeq7j.apps.googleusercontent.com",
+                                                                                                          "client_type":  3
+                                                                                                      }
+                                                                                                  ]
+                                                              }
+                                    }
+                   }
+               ],
+    "configuration_version":  "1"
+}

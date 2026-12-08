@@ -79,7 +79,7 @@ class _YourFriendsBdayViewState extends State<YourFriendsBdayView> {
     }
   }
 
-  List localBirthday = ['Asset/Images/ss.jpeg'];
+  List localBirthday = ['Asset/Images/db_birthday_card.jpeg'];
   void _showTodayBirthdayPopup(List<Birthday> todayBirthdays) {
     final List<ScreenshotController> controllers = List.generate(
       todayBirthdays.length,
@@ -160,7 +160,7 @@ class _YourFriendsBdayViewState extends State<YourFriendsBdayView> {
                                             birthday.imagePath!.isNotEmpty)
                                         ? FileImage(File(birthday.imagePath!))
                                         : const AssetImage(
-                                                'Asset/SVG/ImagePlaceholder.svg')
+                                                'Asset/Images/db_birthday_card.jpeg')
                                             as ImageProvider,
                                     fit: BoxFit.cover,
                                   ),
@@ -201,7 +201,7 @@ class _YourFriendsBdayViewState extends State<YourFriendsBdayView> {
                     SizedBox(
                       height: 40,
                       child: PrimaryButton(
-                        iconPath: 'Asset/Icons/Whatsapp-Icon.svg',
+                        iconPath: 'Asset/Icons/db_whatsapp_share.svg',
                         isEnabled: true,
                         isLoading: false,
                         onTap: () async {
@@ -564,7 +564,7 @@ class _YourFriendsBdayViewState extends State<YourFriendsBdayView> {
         backgroundImage:
             (birthday.imagePath != null && birthday.imagePath!.isNotEmpty)
                 ? FileImage(File(birthday.imagePath!))
-                : AssetImage('Asset/SVG/ImagePlaceholder.svg') as ImageProvider,
+                : AssetImage('Asset/Images/db_birthday_card.jpeg') as ImageProvider,
       ),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,

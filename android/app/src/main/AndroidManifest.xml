@@ -41,7 +41,7 @@
 
        <meta-data
            android:name="com.google.firebase.messaging.default_notification_channel_id"
-           android:value="high_importance_channel" />
+           android:value="designbox_notifications" />
 
         <activity
             android:name=".MainActivity"
@@ -83,9 +83,9 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
-                    android:scheme="posterapp-political"
+                    android:scheme="bharatposter-bb"
                     android:host="poster"
-                    /> <!-- Replace "myapp" with your custom scheme -->
+                    />
             </intent-filter>
 
         </activity>

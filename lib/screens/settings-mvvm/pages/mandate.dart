@@ -1,10 +1,11 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class Mnadate extends StatelessWidget {
   const Mnadate({Key? key}) : super(key: key);
-  final String url = 'https://youtu.be/ZkpwDqHAbeY?si=2xdmUZKpYwh_pFgJ';
+  final String url = 'https://youtu.be/ZkpwDqHAbeY';
 
   void _launchURL() async {
     if (await canLaunch(url)) {
@@ -29,10 +30,7 @@ class Mnadate extends StatelessWidget {
             ),
             GestureDetector(
                 onTap: () => Navigator.pop(context),
-                child: SvgPicture.asset(
-                  'Asset/Icons/ArrowLeft.svg',
-                  height: 36,
-                )),
+                child: const Icon(LucideIcons.arrowLeft, size: 24)),
             SizedBox(
               height: 50,
             ),

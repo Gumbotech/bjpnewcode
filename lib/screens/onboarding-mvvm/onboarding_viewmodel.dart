@@ -9,7 +9,7 @@ import 'package:bjpnew/global/403code.dart';
 import 'package:bjpnew/route/route.gr.dart';
 import 'package:bjpnew/screens/onboarding-mvvm/upload_image.dart';
 import 'package:bjpnew/utils/Singletons/prefs_singleton.dart';
-import 'package:lottie/lottie.dart';
+import 'package:bjpnew/widgets/status_animation_widget.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
@@ -203,10 +203,7 @@ class OnboardingDetailsViewModel extends ChangeNotifier {
     return ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Row(
         children: [
-          LottieBuilder.asset(
-            'Asset/Lottie/warning1.json',
-            height: 36,
-          ),
+          const AppStatusIcon.alert(size: 72),
           SizedBox(
             width: 12,
           ),

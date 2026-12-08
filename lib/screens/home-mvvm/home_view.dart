@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'dart:developer';
 import 'dart:io';
 import 'package:auto_route/auto_route.dart';
@@ -18,7 +19,7 @@ import 'package:flutter_launcher_icons/xml_templates.dart';
 
 import 'package:flutter_svg/svg.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:lottie/lottie.dart';
+import 'package:bjpnew/widgets/status_animation_widget.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:bjpnew/global/primary_button.dart';
 import 'package:bjpnew/route/route.gr.dart';
@@ -282,8 +283,7 @@ class _HomeViewState extends State<HomeView> {
                 ListTile(
                   title: Row(
                     children: [
-                      SvgPicture.asset('Asset/Icons/PrivateIcon.svg',
-                          height: 30),
+                      const Icon(LucideIcons.crown, size: 26, color: Colors.black87),
                       const SizedBox(width: 8),
                       Text('Premium Status',
                           style: TextStyle(
@@ -311,8 +311,7 @@ class _HomeViewState extends State<HomeView> {
                       //   admin_panel_settings_rounded,
                       //   size: 30,
                       // ),
-                      SvgPicture.asset('Asset/Icons/PrivateIcon.svg',
-                          height: 30),
+                      const Icon(LucideIcons.crown, size: 26, color: Colors.black87),
                       const SizedBox(width: 8),
                       Text('ID Card/Edit Photo',
                           style: TextStyle(
@@ -334,8 +333,7 @@ class _HomeViewState extends State<HomeView> {
                 ListTile(
                   title: Row(
                     children: [
-                      SvgPicture.asset('Asset/Icons/PrivateIcon.svg',
-                          height: 30),
+                      const Icon(LucideIcons.crown, size: 26, color: Colors.black87),
                       const SizedBox(width: 8),
                       Text('Select State',
                           style: TextStyle(
@@ -359,8 +357,7 @@ class _HomeViewState extends State<HomeView> {
                       //   size: 36,
                       //   color: themeData.colorScheme.onBackground,
                       // ),
-                      SvgPicture.asset('Asset/Icons/PrivateIcon.svg',
-                          height: 30),
+                      const Icon(LucideIcons.crown, size: 26, color: Colors.black87),
                       const SizedBox(width: 8),
                       Text('Privacy Policy',
                           style: TextStyle(
@@ -387,7 +384,7 @@ class _HomeViewState extends State<HomeView> {
                       //   size: 36,
                       //   color: themeData.colorScheme.onBackground,
                       // ),
-                      SvgPicture.asset('Asset/Icons/Document.svg', height: 30),
+                      const Icon(LucideIcons.fileText, size: 26, color: Colors.black87),
                       const SizedBox(width: 8),
                       Text('Terms and Condition',
                           style: TextStyle(
@@ -414,7 +411,7 @@ class _HomeViewState extends State<HomeView> {
                       //   size: 36,
                       //   color: themeData.colorScheme.onBackground,
                       // ),
-                      SvgPicture.asset('Asset/Icons/Document.svg', height: 30),
+                      const Icon(LucideIcons.fileText, size: 26, color: Colors.black87),
                       const SizedBox(width: 8),
                       Text('Legal Agreement',
                           style: TextStyle(
@@ -441,7 +438,7 @@ class _HomeViewState extends State<HomeView> {
                       //   size: 36,
                       //   color: themeData.colorScheme.onBackground,
                       // ),
-                      SvgPicture.asset('Asset/Icons/Document.svg', height: 30),
+                      const Icon(LucideIcons.fileText, size: 26, color: Colors.black87),
                       const SizedBox(width: 8),
                       Text('Cancellation Policy',
                           style: TextStyle(
@@ -468,7 +465,7 @@ class _HomeViewState extends State<HomeView> {
                       //   size: 36,
                       //   color: themeData.colorScheme.onBackground,
                       // ),
-                      SvgPicture.asset('Asset/Icons/Document.svg', height: 30),
+                      const Icon(LucideIcons.fileText, size: 26, color: Colors.black87),
                       const SizedBox(width: 8),
                       Text('Subscription Mandate',
                           style: TextStyle(
@@ -493,7 +490,7 @@ class _HomeViewState extends State<HomeView> {
                       //   size: 36,
                       //   color: themeData.colorScheme.onBackground,
                       // ),
-                      SvgPicture.asset('Asset/Icons/AboutUs.svg', height: 30),
+                      const Icon(LucideIcons.info, size: 26, color: Colors.black87),
                       const SizedBox(width: 8),
                       Text('About Us',
                           style: TextStyle(
@@ -520,8 +517,7 @@ class _HomeViewState extends State<HomeView> {
                       //   size: 36,
                       //   color: themeData.colorScheme.onBackground,
                       // ),
-                      SvgPicture.asset('Asset/Icons/SupportIcon.svg',
-                          height: 30),
+                      const Icon(LucideIcons.headset, size: 26, color: Colors.black87),
                       const SizedBox(width: 8),
                       Text('Support',
                           style: TextStyle(
@@ -544,8 +540,7 @@ class _HomeViewState extends State<HomeView> {
                       //   size: 36,
                       //   color: themeData.colorScheme.onBackground,
                       // ),
-                      SvgPicture.asset('Asset/Icons/SupportIcon.svg',
-                          height: 30),
+                      const Icon(LucideIcons.headset, size: 26, color: Colors.black87),
                       const SizedBox(width: 8),
                       Text('Logout',
                           style: TextStyle(
@@ -573,8 +568,7 @@ class _HomeViewState extends State<HomeView> {
                       //   size: 36,
                       //   color: themeData.colorScheme.onBackground,
                       // ),
-                      SvgPicture.asset('Asset/Icons/SupportIcon.svg',
-                          height: 30),
+                      const Icon(LucideIcons.headset, size: 26, color: Colors.black87),
                       const SizedBox(width: 8),
                       Text('Delete Your Account',
                           style: TextStyle(
@@ -639,7 +633,7 @@ class _HomeViewState extends State<HomeView> {
                   child: Row(
                     children: [
                       SvgPicture.asset(
-                        'Asset/Icons/Whatsapp-Icon.svg',
+                        'Asset/Icons/db_whatsapp_share.svg',
                         color: Colors.green,
                         height: MediaQuery.of(context).size.height * 0.03,
                       ),
@@ -726,10 +720,7 @@ class _HomeViewState extends State<HomeView> {
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                LottieBuilder.asset(
-                  'Asset/Lottie/alert.json',
-                  height: 84,
-                ),
+                const AppStatusIcon.alert(size: 72),
                 SizedBox(
                   height: 24,
                 ),
@@ -790,10 +781,7 @@ class _HomeViewState extends State<HomeView> {
                           content: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              LottieBuilder.asset(
-                                'Asset/Lottie/alert.json',
-                                height: 84,
-                              ),
+                              const AppStatusIcon.alert(size: 72),
                               SizedBox(
                                 height: 24,
                               ),
@@ -1499,10 +1487,7 @@ class _HomeViewState extends State<HomeView> {
       );
     } else {
       return Container(
-          child: SvgPicture.asset(
-        'Asset/SVG/ImagePlaceholder.svg',
-        fit: BoxFit.contain,
-      ));
+          child: const Icon(LucideIcons.image, size: 64, color: Colors.grey));
     }
   }
 

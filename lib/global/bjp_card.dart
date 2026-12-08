@@ -81,7 +81,7 @@ class BJPCard extends StatelessWidget {
               //   radius: 40,
               //   backgroundColor: Colors.white,
               //   backgroundImage: AssetImage(
-              //     'Asset/Political Logos/BJP-Logo.png',
+              //     'Asset/Political Logos/db_bjp_logo.png',
               //   ),
               // ),
               // ),
@@ -106,7 +106,7 @@ class BJPCard extends StatelessWidget {
                         image: DecorationImage(
                           image: userImage != null
                               ? FileImage(userImage!)
-                              : AssetImage('Asset/Images/RemoveBackground.jpg')
+                              : AssetImage('Asset/Images/db_remove_bg.jpg')
                                   as ImageProvider,
                         )),
                     // Replace with actual image URL or asset
@@ -187,7 +187,7 @@ class BJPCard extends StatelessWidget {
           //           radius: 25,
           //           backgroundColor: Colors.white,
           //           backgroundImage: AssetImage(
-          //             'Asset/Logo/Poster-App-Logo.png',
+          //             'Asset/Logo/db_app_logo.png',
           //           ),
           //         ),
           //       ),
@@ -241,7 +241,7 @@ class BJPCard extends StatelessWidget {
 //                   radius: 40,
 //                   backgroundColor: Colors.white,
 //                   backgroundImage: AssetImage(
-//                     'Asset/Political Logos/BJP-Logo.png',
+//                     'Asset/Political Logos/db_bjp_logo.png',
 //                   ),
 //                 ),
 //               ),
@@ -260,7 +260,7 @@ class BJPCard extends StatelessWidget {
 //                     radius: 50,
 //                     backgroundImage: userImage != null
 //                         ? FileImage(userImage!)
-//                         : AssetImage('Asset/Images/RemoveBackground.jpg')
+//                         : AssetImage('Asset/Images/db_remove_bg.jpg')
 //                             as ImageProvider, // Replace with actual image URL or asset
 //                   ),
 //                   SizedBox(width: 18),
@@ -330,7 +330,7 @@ class BJPCard extends StatelessWidget {
 //                     radius: 25,
 //                     backgroundColor: Colors.white,
 //                     backgroundImage: AssetImage(
-//                       'Asset/Logo/Poster-App-Logo.png',
+//                       'Asset/Logo/db_app_logo.png',
 //                     ),
 //                   ),
 //                 ),

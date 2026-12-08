@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'dart:io';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
@@ -140,10 +141,7 @@ class _ProfileViewState extends State<ProfileView> {
       );
     } else {
       return Container(
-          child: SvgPicture.asset(
-        'Asset/SVG/ImagePlaceholder.svg',
-        fit: BoxFit.contain,
-      ));
+          child: const Icon(LucideIcons.image, size: 64, color: Colors.grey));
     }
   }
 
@@ -159,10 +157,7 @@ class _ProfileViewState extends State<ProfileView> {
             onTap: () {
               AutoRouter.of(context).pop();
             },
-            child: SvgPicture.asset(
-              'Asset/Icons/Arrow-Back-BG.svg',
-              width: 36,
-            ),
+            child: const Icon(LucideIcons.arrowLeft, size: 24),
           ),
           Spacer(),
           // GestureDetector(
@@ -206,10 +201,7 @@ class _ProfileViewState extends State<ProfileView> {
             onTap: () {
               AutoRouter.of(context).push(SettingsViewRoute());
             },
-            child: SvgPicture.asset(
-              'Asset/Icons/Settings-Icon.svg',
-              width: 36,
-            ),
+            child: const Icon(LucideIcons.settings, size: 24),
           ),
         ],
       ),

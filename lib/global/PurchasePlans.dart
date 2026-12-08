@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hexcolor/hexcolor.dart';
@@ -129,7 +130,7 @@ class PurchasePlans extends StatelessWidget {
                     : SizedBox(),
                 Spacer(),
                 isSelected
-                    ? SvgPicture.asset('Asset/Icons/TickCircle.svg', height: 32)
+                    ? const Icon(LucideIcons.circleCheck, size: 28, color: Colors.green)
                     : Container(
                         height: 32,
                         width: 32,

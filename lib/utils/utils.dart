@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:bjpnew/global/primary_button.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
+import 'package:bjpnew/widgets/status_animation_widget.dart';
 import 'package:transparent_image/transparent_image.dart';
 
 String decodeUtf8(String input) {
@@ -30,7 +30,7 @@ class Utils {
         }
       }
     }
-    return const AssetImage('Asset/SVG/ImagePlaceholder.svg');
+    return const AssetImage('Asset/Images/db_birthday_card.jpeg');
   }
 
   Widget loadImage(String? imagePath) {
@@ -122,7 +122,7 @@ class Utils {
               children: [
                 SizedBox(
                   height: 164,
-                  child: Lottie.asset('Asset/Lottie/success-lottie.json'),
+                  child: const AppStatusIcon.success(size: 72),
                 ),
                 Text(
                   title,

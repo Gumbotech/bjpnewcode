@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -19,10 +20,7 @@ class REFUNDDocument extends StatelessWidget {
                 ),
                 GestureDetector(
                     onTap: () => Navigator.pop(context),
-                    child: SvgPicture.asset(
-                      'Asset/Icons/ArrowLeft.svg',
-                      height: 36,
-                    )),
+                    child: const Icon(LucideIcons.arrowLeft, size: 24)),
                 SizedBox(
                   height: 36,
                 ),

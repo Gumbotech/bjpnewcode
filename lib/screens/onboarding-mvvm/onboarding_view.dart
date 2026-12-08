@@ -1,7 +1,7 @@
 // OnboardingDetailsView.dart
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
+import 'package:bjpnew/widgets/status_animation_widget.dart';
 import 'package:bjpnew/global/TextField.dart';
 import 'package:bjpnew/global/primary_button.dart';
 import 'package:bjpnew/screens/onboarding-mvvm/onboarding_viewmodel.dart';
@@ -66,7 +66,7 @@ class _OnboardingDetailsState extends State<OnboardingDetailsView> {
             const SizedBox(height: 20),
             CustomTextField(
               label: 'Enter Name',
-              hint: 'eg. Ramesh Sharma',
+              hint: 'e.g. Amit Kumar',
               controller: viewModel.nameController,
               onChanged: (value) {
                 viewModel.nameController.text = value;
@@ -77,7 +77,7 @@ class _OnboardingDetailsState extends State<OnboardingDetailsView> {
             CustomTextField(
               label: 'Position',
               controller: viewModel.titleController,
-              hint: 'eg. Jila Parishad',
+              hint: 'e.g. Mandal Adhyaksh',
               onChanged: (value) {
                 viewModel.titleController.text = value;
               },
@@ -116,10 +116,7 @@ class _OnboardingDetailsState extends State<OnboardingDetailsView> {
       content: Container(
         child: Row(
           children: [
-            LottieBuilder.asset(
-              'Asset/Lottie/warning1.json',
-              height: 36,
-            ),
+            const AppStatusIcon.alert(size: 28, color: Colors.white),
             SizedBox(width: 12),
             Text(
               'Enter a valid phone number..',
@@ -138,10 +135,7 @@ class _OnboardingDetailsState extends State<OnboardingDetailsView> {
       content: Container(
         child: Row(
           children: [
-            LottieBuilder.asset(
-              'Asset/Lottie/warning1.json',
-              height: 36,
-            ),
+            const AppStatusIcon.alert(size: 28, color: Colors.white),
             SizedBox(width: 12),
             Text(
               'Fill mandatory fields..',

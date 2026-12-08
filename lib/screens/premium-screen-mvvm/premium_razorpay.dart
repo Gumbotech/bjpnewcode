@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 // // import 'package:auto_route/auto_route.dart';
 // // import 'package:flutter/material.dart';
 // // import 'package:flutter_svg/svg.dart';
@@ -199,7 +200,7 @@
 // //           alignment: Alignment.bottomCenter);
 // //     } else {
 // //       return Container(
-// //           child: SvgPicture.asset('Asset/SVG/ImagePlaceholder.svg'));
+// //           child: const Icon(LucideIcons.image, size: 64, color: Colors.grey));
 // //     }
 // //   }
 // // }
@@ -293,8 +294,8 @@
 
 //                     Map res = {};
 
-//                     var apikey = 'rzp_live_iRa27vt623Fx0c';
-//                     var secretkey = 'rgGMZpOwRJBtZaQPpi1Kex8R';
+//                     var apikey = '';
+//                     var secretkey = '';
 //                     var headers = {
 //                       'Content-Type': 'application/json',
 //                       'Authorization': 'Basic ' +
@@ -517,7 +518,7 @@
 //           alignment: Alignment.bottomCenter);
 //     } else {
 //       return Container(
-//           child: SvgPicture.asset('Asset/SVG/ImagePlaceholder.svg'));
+//           child: const Icon(LucideIcons.image, size: 64, color: Colors.grey));
 //     }
 //   }
 // }

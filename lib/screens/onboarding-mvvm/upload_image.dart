@@ -2,6 +2,7 @@ import 'dart:collection';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:bjpnew/global/custom_toast.dart';
 import 'package:bjpnew/global/primary_button.dart';
 import 'package:bjpnew/route/route.dart';
@@ -40,6 +41,7 @@ class _UploadImageState extends State<UploadImage> {
             ),
             textAlign: TextAlign.center,
           ),
+          const SizedBox(height: 24),
           GestureDetector(
             onTap: () async {
               var changedImage = await viewModel.userImageChange(context);
@@ -48,15 +50,83 @@ class _UploadImageState extends State<UploadImage> {
                 setState(() {});
               }
             },
-            child: FutureBuilder(
+            child: FutureBuilder<Widget>(
                 future: viewModel.leaderImage(),
                 builder: (context, snapshot) {
-                  // print(snapshot.data);
-                  return Container(
-                    alignment: Alignment.bottomRight,
-                    height: 180,
-                    width: 180,
-                    child: snapshot.data,
+                  final hasImage = viewModel.selectedID != null &&
+                      snapshot.hasData &&
+                      snapshot.data is Image;
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Stack(
+                        clipBehavior: Clip.none,
+                        alignment: Alignment.center,
+                        children: [
+                          Container(
+                            alignment: Alignment.center,
+                            height: 168,
+                            width: 168,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Colors.grey.shade100,
+                              border: Border.all(
+                                color: themeData.colorScheme.primary
+                                    .withOpacity(0.45),
+                                width: 2,
+                              ),
+                            ),
+                            clipBehavior: Clip.antiAlias,
+                            child: hasImage
+                                ? snapshot.data!
+                                : Icon(
+                                    LucideIcons.userRound,
+                                    size: 76,
+                                    color: Colors.grey.shade400,
+                                  ),
+                          ),
+                          Positioned(
+                            bottom: 6,
+                            right: 6,
+                            child: Container(
+                              height: 44,
+                              width: 44,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: themeData.colorScheme.primary,
+                                border: Border.all(
+                                  color: Colors.white,
+                                  width: 3,
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.15),
+                                    blurRadius: 6,
+                                    offset: const Offset(0, 2),
+                                  ),
+                                ],
+                              ),
+                              child: Icon(
+                                hasImage ? LucideIcons.pencil : LucideIcons.plus,
+                                color: Colors.white,
+                                size: 22,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        hasImage
+                            ? 'Tap to change photo'
+                            : 'Tap to upload profile photo',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.grey.shade600,
+                        ),
+                      ),
+                    ],
                   );
                 }),
           ),

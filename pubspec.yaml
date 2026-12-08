@@ -43,7 +43,8 @@ dependencies:
   firebase_auth: ^4.2.7
   firebase_database: ^10.0.14
   google_sign_in: ^6.0.2
-  lottie: ^2.2.0
+  google_fonts: ^6.2.1
+  lucide_icons_flutter: ^3.1.9
   firebase_core: ^2.5.0
   cloud_firestore: ^4.4.3
   shared_preferences: ^2.0.17
@@ -103,7 +104,7 @@ dependencies:
   
   android_play_install_referrer:
     git:
-      url: https://github.com/kartikcy/android_play_install_referrer.git
+      url: https://github.com/designboxcoin/android_play_install_referrer.git
   palette_generator: ^0.3.3+7
   
  
@@ -119,7 +120,7 @@ dev_dependencies:
   stacked_generator: 
    
 flutter_icons:
-  image_path: "Asset/Logo/Poster-App-Logo.png"
+  image_path: "Asset/Logo/db_app_logo.png"
   android: true
   ios: false
 
@@ -144,63 +145,12 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - Asset/Images/
-    - Asset/Fonts/
     - Asset/Icons/
     - Asset/Logo/
-    - Asset/Lottie/
-    - Asset/SVG/
     - Asset/Political Logos/
     - Asset/Nameplates/
 
-
-  # An image asset can refer to one or more resolution-specific "variants", see
-  # https://flutter.dev/assets-and-images/#resolution-aware
-
-  # For details regarding adding assets from package dependencies, see
-  # https://flutter.dev/assets-and-images/#from-packages
-
-  # To add custom fonts to your application, add a fonts section here,
-  # in this "flutter" section. Each entry in this list should have a
-  # "family" key with the font family name, and a "fonts" key with a
-  # list giving the asset and other descriptors for the font. For
-  # example:
-  fonts:
-    - family: Work-Sans
-      fonts:
-        - asset: Asset/Fonts/WorkSans-Bold.ttf
-          weight: 700
-        - asset: Asset/Fonts/WorkSans-ExtraBold.ttf
-          weight: 900
-        - asset: Asset/Fonts/WorkSans-Medium.ttf
-          weight: 500
-        - asset: Asset/Fonts/WorkSans-Regular.ttf
-          weight: 300
-
-    - family: Arya
-      fonts:
-        - asset: Asset/Fonts/Arya-Bold.ttf
-        - asset: Asset/Fonts/Arya-Regular.ttf
-
-    - family: Mukta
-      fonts:
-        - asset: Asset/Fonts/Mukta-Regular.ttf
-          weight: 400
-        - asset: Asset/Fonts/Mukta-Medium.ttf
-          weight: 600
-        - asset: Asset/Fonts/Mukta-Bold.ttf
-          weight: 800
-          
-    - family: Anek
-      fonts:
-        - asset: Asset/Fonts/AnekTelugu-VariableFont_wdth,wght.ttf
-    
-    - family: Baloo2
-      fonts:
-        - asset: Asset/Fonts/Baloo2-Regular.ttf
-    
-    - family: AnekTelugu
-      fonts:
-        - asset: Asset/Fonts/AnekTelugu-Light.ttf
+  # Fonts are loaded via google_fonts (no shared .ttf assets bundled).
 
 
   #       - asset: fonts/Schyler-Italic.ttf

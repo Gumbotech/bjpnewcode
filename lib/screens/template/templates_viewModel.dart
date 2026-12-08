@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:developer';
@@ -15,7 +16,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:hexcolor/hexcolor.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:lottie/lottie.dart';
+import 'package:bjpnew/widgets/status_animation_widget.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'package:bjpnew/global/processvideo.dart';
@@ -181,10 +182,7 @@ class TemplatesViewModel extends BaseViewModel {
       );
     } else {
       return Container(
-          child: SvgPicture.asset(
-        'Asset/SVG/ImagePlaceholder.svg',
-        fit: BoxFit.contain,
-      ));
+          child: const Icon(LucideIcons.image, size: 64, color: Colors.grey));
     }
   }
 
@@ -209,10 +207,7 @@ class TemplatesViewModel extends BaseViewModel {
       );
     } else {
       return Container(
-          child: SvgPicture.asset(
-        'Asset/SVG/ImagePlaceholder.svg',
-        fit: BoxFit.contain,
-      ));
+          child: const Icon(LucideIcons.image, size: 64, color: Colors.grey));
     }
   }
 
@@ -228,10 +223,7 @@ class TemplatesViewModel extends BaseViewModel {
       );
     } else {
       return Container(
-          child: SvgPicture.asset(
-        'Asset/SVG/ImagePlaceholder.svg',
-        fit: BoxFit.contain,
-      ));
+          child: const Icon(LucideIcons.image, size: 64, color: Colors.grey));
     }
   }
 
@@ -780,11 +772,7 @@ class TemplatesViewModel extends BaseViewModel {
               child: SingleChildScrollView(
                   child: ListBody(
                 children: [
-                  LottieBuilder.asset(
-                    'Asset/Lottie/alert.json',
-                    height: 84,
-                    width: 84,
-                  ),
+                  const AppStatusIcon.alert(size: 72),
                   Text(
                     'Please upload photo!',
                     textAlign: TextAlign.center,
@@ -1265,29 +1253,29 @@ class TemplatesViewModel extends BaseViewModel {
   ///name plate
   int? _selectedIndex;
   List<String> _images = [
-    'Asset/Nameplates/firstnameplate.jpeg', // Replace with your image URLs
-    'Asset/Nameplates/secondnameplate.jpeg',
-    'Asset/Nameplates/third.jpeg',
-    'Asset/Nameplates/fourthnameplate.jpeg',
-    'Asset/Nameplates/fifthnameplate.jpeg',
-    'Asset/Nameplates/fifthCustomNameplate.jpg'
+    'Asset/Nameplates/db_np_1.jpeg', // Replace with your image URLs
+    'Asset/Nameplates/db_np_2.jpeg',
+    'Asset/Nameplates/db_np_3.jpeg',
+    'Asset/Nameplates/db_np_4.jpeg',
+    'Asset/Nameplates/db_np_5.jpeg',
+    'Asset/Nameplates/db_np_5_custom.jpg'
   ];
 
   int? _selectedNormalIndexForVideo;
   List<String> _Normalimages = [
-    'Asset/Nameplates/firstnormal.png', // Replace with your image URLs
-    'Asset/Nameplates/secondNormal.png',
-    'Asset/Nameplates/secondnameplate.jpeg',
-    "Asset/Nameplates/Right_02.png",
-    "Asset/Nameplates/Right_01.png",
+    'Asset/Nameplates/db_np_1.jpeg',
+    'Asset/Nameplates/db_np_2.jpeg',
+    'Asset/Nameplates/db_np_3.jpeg',
+    'Asset/Nameplates/db_np_4.jpeg',
+    'Asset/Nameplates/db_np_5.jpeg',
   ];
   List<String> _NormalimagesVideo = [
-    "Asset/Nameplates/centerNameplate.png",
-    'Asset/Nameplates/firstnormal.png', // Replace with your image URLs
-    'Asset/Nameplates/secondNormal.png',
-    'Asset/Nameplates/secondnameplate.jpeg',
-    "Asset/Nameplates/Right_02.png",
-    "Asset/Nameplates/Right_01.png",
+    'Asset/Nameplates/db_np_1.jpeg',
+    'Asset/Nameplates/db_np_2.jpeg',
+    'Asset/Nameplates/db_np_3.jpeg',
+    'Asset/Nameplates/db_np_4.jpeg',
+    'Asset/Nameplates/db_np_5.jpeg',
+    'Asset/Nameplates/db_np_5_custom.jpg',
   ];
 
   int? get selectedIndex => _selectedIndex;
@@ -1386,7 +1374,7 @@ class TemplatesViewModel extends BaseViewModel {
       case 5:
         return FifthNamePlate(
           viewModel: this,
-          logo: 'Asset/Political Logos/BJP-Logo.png',
+          logo: 'Asset/Political Logos/db_bjp_logo.png',
           color: getPartyColor(),
           fontfamily: selectedFontFamily,
         );
@@ -1506,7 +1494,7 @@ class TemplatesViewModel extends BaseViewModel {
             key: _stripKey,
             child: FifthNamePlate(
               viewModel: this,
-              logo: 'Asset/Political Logos/BJP-Logo.png',
+              logo: 'Asset/Political Logos/db_bjp_logo.png',
               color: getPartyColor(),
               fontfamily: selectedFontFamily,
             ),

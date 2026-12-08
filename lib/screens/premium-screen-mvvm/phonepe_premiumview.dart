@@ -1,3 +1,4 @@
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'dart:io';
 
 import 'package:auto_route/auto_route.dart';
@@ -13,7 +14,7 @@ import 'package:transparent_image/transparent_image.dart';
 
 import 'package:bjpnew/services/user_image_operations.dart';
 import 'premium_viewModel.dart';
-import 'suvichar_purchase_plans.dart';
+import 'bharat_purchase_plans.dart';
 import 'trial_page_withoutcard.dart';
 
 import 'package:bjpnew/global/posterdata.dart';
@@ -31,7 +32,6 @@ class PremiumView extends StatefulWidget {
   final String? birthdayPhoto;
   final String? birthdayName;
 
-  // added some from suvichar API compatibility
   final bool issharewithphoto;
 
   // New fields to support custom types and animated templates
@@ -478,11 +478,11 @@ class _PremiumViewState extends State<PremiumView> {
             alignment: Alignment.bottomCenter);
       } catch (e) {
         return Container(
-            child: SvgPicture.asset('Asset/SVG/ImagePlaceholder.svg'));
+            child: const Icon(LucideIcons.image, size: 64, color: Colors.grey));
       }
     } else {
       return Container(
-          child: SvgPicture.asset('Asset/SVG/ImagePlaceholder.svg'));
+          child: const Icon(LucideIcons.image, size: 64, color: Colors.grey));
     }
   }
 }

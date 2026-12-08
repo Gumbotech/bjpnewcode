@@ -4,7 +4,7 @@
 // import 'package:facebook_app_events/facebook_app_events.dart';
 // import 'package:firebase_auth/firebase_auth.dart';
 // import 'package:flutter/material.dart';
-// import 'package:lottie/lottie.dart';
+// import 'package:bjpnew/widgets/status_animation_widget.dart';
 // import 'package:bjpnew/route/route.gr.dart';
 // import 'package:stacked/stacked.dart';
 // import 'package:url_launcher/url_launcher.dart';
@@ -134,7 +134,7 @@
 //                   SizedBox(
 //                     width: 150,
 //                     height: 150,
-//                     child: Lottie.asset('Asset/Lottie/success-lottie.json'),
+//                     child: const AppStatusIcon.success(size: 72),
 //                   ),
 //                   Text(
 //                     'The payment was successful',
@@ -182,7 +182,7 @@
 //                   SizedBox(
 //                     width: 100,
 //                     height: 100,
-//                     child: Lottie.asset('Asset/Lottie/error-lottie.json'),
+//                     child: const AppStatusIcon.error(size: 72),
 //                   ),
 //                   Text('किसी कारणवश आपका पेमेंट पूरा नहीं हो पाया है',
 //                     textAlign: TextAlign.center,
@@ -238,7 +238,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:facebook_app_events/facebook_app_events.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
+import 'package:bjpnew/widgets/status_animation_widget.dart';
 import 'package:bjpnew/route/route.gr.dart';
 import 'package:bjpnew/services/user_db_operations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -472,7 +472,7 @@ class PaymentInitViewModel extends BaseViewModel {
                   SizedBox(
                     width: 150,
                     height: 150,
-                    child: Lottie.asset('Asset/Lottie/success-lottie.json'),
+                    child: const AppStatusIcon.success(size: 72),
                   ),
                   Text(
                     'The payment was successful',
@@ -522,7 +522,7 @@ class PaymentInitViewModel extends BaseViewModel {
                   SizedBox(
                     width: 100,
                     height: 100,
-                    child: Lottie.asset('Asset/Lottie/error-lottie.json'),
+                    child: const AppStatusIcon.error(size: 72),
                   ),
                   Text(
                     'किसी कारणवश आपका पेमेंट पूरा नहीं हो पाया है',

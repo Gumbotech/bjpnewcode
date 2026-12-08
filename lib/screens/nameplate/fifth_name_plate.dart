@@ -204,17 +204,17 @@ class _FifthNamePlateState extends State<FifthNamePlate> {
                                 if (viewModel.facebookId.isNotEmpty
                                     && viewModel.checkbox5 == true
                                     )
-                                  _iconTextAsset('Asset/Icons/fb.png',
+                                  _iconTextAsset('Asset/Icons/db_social_fb.png',
                                       viewModel.facebookId),
                                 if (viewModel.instaId.isNotEmpty
                                     && viewModel.checkbox7 == true
                                     )
                                   _iconTextAsset(
-                                      'Asset/Icons/in.png', viewModel.instaId),
+                                      'Asset/Icons/db_social_in.png', viewModel.instaId),
                                 if (viewModel.twitterId.isNotEmpty
                                     && viewModel.checkbox6 == true
                                     )
-                                  _iconTextAsset('Asset/Icons/Twitter X.png',
+                                  _iconTextAsset('Asset/Icons/db_social_x.png',
                                       viewModel.twitterId),
                               ],
                             );

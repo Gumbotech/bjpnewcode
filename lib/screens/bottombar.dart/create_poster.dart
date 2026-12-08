@@ -31,7 +31,7 @@ class _CreatePosterViewState extends State<CreatePosterView> {
   bool isPoster = true;
   bool isBirthday = false;
   bool isFriendsBirthday = false;
-  // List localBirthday = ['Asset/Images/ss.jpeg'];
+  // List localBirthday = ['Asset/Images/db_birthday_card.jpeg'];
   List localBirthday = [];
   final ScreenshotController _userScreenshotController = ScreenshotController();
   late UserDetailService userDetailService;
@@ -147,7 +147,7 @@ class _CreatePosterViewState extends State<CreatePosterView> {
   }
 
   void _shareReferralLink(String userId, String name, String dob) {
-    String baseUrl = "https://gumbotech.github.io/posterforb_referral/";
+    String baseUrl = "https://referral-poster-for-bharat.designboxconsuting.com/";
 
     String encodedName = Uri.encodeComponent(name);
     String encodedDob = Uri.encodeComponent(dob);
@@ -332,7 +332,7 @@ class _CreatePosterViewState extends State<CreatePosterView> {
   Widget _buildBirthdayContent(CreatePosterViewModel viewModel) {
     localBirthday = viewModel.localBirthday;
     if (viewModel.localBirthday.isEmpty) {
-      localBirthday = ['Asset/Images/ss.jpeg'];
+      localBirthday = ['Asset/Images/db_birthday_card.jpeg'];
     }
 
     return localBirthday.isNotEmpty

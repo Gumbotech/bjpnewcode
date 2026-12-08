@@ -33,7 +33,7 @@ class BirthdayPosterView extends StatefulWidget {
 
 class _BirthdayPosterViewState extends State<BirthdayPosterView>
     with SingleTickerProviderStateMixin {
-  // List localBirthday = ['Asset/Images/ss.jpeg'];
+  // List localBirthday = ['Asset/Images/db_birthday_card.jpeg'];
   List localBirthday = [];
   final ScreenshotController _userScreenshotController = ScreenshotController();
   late UserDetailService userDetailService;
@@ -411,10 +411,10 @@ late SharedPreferences prefs;
   Widget _buildBirthdayContent(CreatePosterViewModel viewModel) {
     localBirthday = viewModel.localBirthday;
     // if (viewModel.localBirthday.isEmpty) {
-    //   localBirthday = ['Asset/Images/ss.jpeg'];
+    //   localBirthday = ['Asset/Images/db_birthday_card.jpeg'];
     // }
     if (localBirthday.isEmpty) {
-      localBirthday = ['Asset/Images/ss.jpeg'];
+      localBirthday = ['Asset/Images/db_birthday_card.jpeg'];
     }
 
     Birthday? selectedBirthday = seeMoreBirthday != null

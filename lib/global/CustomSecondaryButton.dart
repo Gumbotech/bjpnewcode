@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 // ignore: must_be_immutable
 class CustomSecondaryButton extends StatelessWidget {
@@ -36,7 +37,16 @@ class CustomSecondaryButton extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            if (showIcon) SvgPicture.asset(leadingIcon, height: 28, width: 28),
+            if (showIcon)
+              leadingIcon.endsWith('.svg')
+                  ? SvgPicture.asset(leadingIcon, height: 28, width: 28)
+                  : Icon(
+                      leadingIcon.contains('download')
+                          ? LucideIcons.download
+                          : LucideIcons.share2,
+                      size: 24,
+                      color: Colors.black87,
+                    ),
             SizedBox(width: showIcon ? 10 : 0),
             Text(buttonText,
                 style: TextStyle(

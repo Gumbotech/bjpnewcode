@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
+import 'package:bjpnew/widgets/status_animation_widget.dart';
 import 'package:bjpnew/global/primary_button.dart';
 import 'package:bjpnew/screens/payment-init-mvvm/payment_init_viewmodel.dart';
 import 'package:stacked/stacked.dart';
@@ -112,8 +112,7 @@ class _PaymentInitViewState extends State<PaymentInitView> {
               child: SingleChildScrollView(
                 child: Column(
                   children: [
-                    Lottie.asset('Asset/Lottie/error-lottie.json',
-                        height: 44, fit: BoxFit.fill),
+                    const AppStatusIcon.error(size: 72),
                     SizedBox(
                       height: 32,
                     ),
