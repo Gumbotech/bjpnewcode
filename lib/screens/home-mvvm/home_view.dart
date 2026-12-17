@@ -634,7 +634,10 @@ class _HomeViewState extends State<HomeView> {
                     children: [
                       SvgPicture.asset(
                         'Asset/Icons/db_whatsapp_share.svg',
-                        color: Colors.green,
+                        colorFilter: const ColorFilter.mode(
+                          Colors.green,
+                          BlendMode.srcIn,
+                        ),
                         height: MediaQuery.of(context).size.height * 0.03,
                       ),
                       Text(

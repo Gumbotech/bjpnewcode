@@ -1519,21 +1519,28 @@ class _Template_videoState extends State<Template_video> {
                   Expanded(
                     flex: 1,
                     child: Padding(
-                      padding: const EdgeInsets.only(left: 10, right: 10),
-                      child: IconButton(
+                      padding: const EdgeInsets.only(left: 10),
+                      child: SizedBox(
+                        height: 48,
+                        child: ElevatedButton(
                           onPressed: () async {
                             showContactUsDialog(context, viewModel);
                           },
-                          icon: Icon(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.blue,
+                            elevation: 0,
+                            padding: EdgeInsets.zero,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          child: const Icon(
                             Icons.download,
                             color: Colors.white,
                             size: 25,
                           ),
-                          style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.blue,
-                              shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(10))),
-                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ],

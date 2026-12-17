@@ -868,25 +868,31 @@ class _AnimatedVideoItemState extends State<AnimatedVideoItem> {
                       label: "| Share With Your Photo",
                     ),
                   ),
-                  const SizedBox(width: 6),
-                  SizedBox(
-                    width: 56,
-                    height: 48,
-                    child: ElevatedButton(
-                      onPressed: () async {
-                        _showDownloadShareDialog();
-                      },
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blue,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
+                  if (isWideScreen) SizedBox(width: 2),
+                  Expanded(
+                    flex: 1,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 10),
+                      child: SizedBox(
+                        height: 48,
+                        child: ElevatedButton(
+                          onPressed: () async {
+                            _showDownloadShareDialog();
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.blue,
+                            elevation: 0,
+                            padding: EdgeInsets.zero,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          child: const Icon(
+                            Icons.download,
+                            color: Colors.white,
+                            size: 25,
+                          ),
                         ),
-                        padding: EdgeInsets.zero,
-                      ),
-                      child: const Icon(
-                        Icons.download,
-                        color: Colors.white,
-                        size: 25,
                       ),
                     ),
                   ),
